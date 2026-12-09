@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+.DS_Store
+Thumbs.db
+
+# Android build & local SDK config
+android_app/.gradle/
+android_app/app/build/
+android_app/build/
+android_app/local.properties
+android_app/.idea/
+*.iml
+
+# Runtime generated learner completions
+uploads/completed/*
+!uploads/completed/.gitkeep

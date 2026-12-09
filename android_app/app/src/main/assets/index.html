@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Color &amp; Learn - Vui học từ vựng &amp; Tô màu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="static/vendor/tailwind.js"></script>
+  <style>
+    :root {
+      --surface-paper: #faf5ec;
+      --surface-card: #ffffff;
+      --surface-warm: #ffe2d1;
+      --surface-cool: #ddf5ff;
+      --surface-growth: #e3f3d8;
+      --surface-done: #dff3d8;
+      --surface-studio-panel: #d7effc;
+      --surface-hero: #392416;
+      --text-body: #392416;
+      --text-secondary: #695647;
+      --text-warm: #6b3910;
+      --text-cool: #10426b;
+      --text-growth: #1e5e32;
+      --border-subtle: #e8d9c9;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Inter', 'Nunito', system-ui, -apple-system, sans-serif;
+      background: var(--surface-paper);
+      color: var(--text-body);
+    }
+
+    .app-shell {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--surface-paper);
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      background: var(--surface-paper);
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .screen.hidden-screen {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none !important;
+      transform: scale(0.99);
+    }
+
+    .screen.hidden-screen * {
+      pointer-events: none !important;
+    }
+
+    .v2-container {
+      width: 100%;
+      max-width: 1280px;
+      height: 100%;
+      margin: 0 auto;
+      padding: clamp(12px, 2.2vh, 28px) clamp(14px, 3vw, 40px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1.7vh, 20px);
+    }
+
+    .v2-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-label {
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: var(--text-warm);
+    }
+
+    .v2-btn-white {
+      background: var(--surface-card);
+      color: var(--text-body);
+      border: 1px solid #ede2d4;
+      border-radius: 16px;
+      min-height: 48px;
+      padding: 0 22px;
+      font-weight: 600;
+      font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(57, 36, 22, 0.04);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      text-decoration: none;
+    }
+
+    .v2-btn-white:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(57, 36, 22, 0.08);
+    }
+
+    .v2-btn-white:active {
+      transform: scale(0.98);
+    }
+
+    .v2-btn-dark {
+      background: var(--surface-hero);
+      color: #ffffff;
+      border: none;
+      border-radius: 16px;
+      min-height: 48px;
+      padding: 0 24px;
+      font-weight: 600;
+      font-size: clamp(0.92rem, 1.35vw, 1.08rem);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(57, 36, 22, 0.18);
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+
+    .v2-btn-dark:hover {
+      background: #2b1a0f;
+      transform: translateY(-1px);
+    }
+
+    .v2-btn-dark:active {
+      transform: scale(0.98);
+    }
+
+    /* Screen 0: Onboarding Guide (01.1, 01.2, 01.3) */
+    .onboard-hero-box {
+      flex: 1;
+      min-height: 0;
+      border-radius: 28px;
+      padding: clamp(20px, 3.6vw, 48px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.95fr);
+      align-items: center;
+      gap: clamp(20px, 3vw, 44px);
+      transition: background-color 0.25s ease;
+      overflow-y: auto;
+    }
+
+    .onboard-art-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: clamp(18px, 2.6vw, 28px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 8px 22px rgba(57, 36, 22, 0.05);
+      min-height: clamp(250px, 46vh, 420px);
+    }
+
+    .onboard-sample-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+    }
+
+    .onboard-sample-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 10px 6px;
+      border-radius: 16px;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .onboard-stars {
+      align-self: flex-end;
+      display: flex;
+      gap: 2px;
+    }
+
+    /* Screen 1: Main Menu (02 · Các hoạt động) */
+    .menu-scroll-area {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(12px, 1.8vh, 20px);
+      padding-right: 2px;
+      scrollbar-width: thin;
+      scrollbar-color: #d6c5b3 transparent;
+    }
+
+    .menu-section-label {
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: var(--text-warm);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .menu-cards-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(10px, 1.4vw, 16px);
+    }
+
+    .menu-bottom-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: clamp(10px, 1.4vw, 16px);
+    }
+
+    .menu-cards-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(10px, 1.4vw, 16px);
+    }
+
+    .activity-card-v2 {
+      border-radius: 24px;
+      padding: clamp(12px, 1.5vw, 18px);
+      min-height: clamp(104px, 12vw, 134px);
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.4vw, 16px);
+      cursor: pointer;
+      border: 2px solid transparent;
+      text-align: left;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .activity-card-v2:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(57, 36, 22, 0.08);
+      border-color: rgba(57, 36, 22, 0.14);
+    }
+
+    .activity-card-v2:active {
+      transform: scale(0.985);
+    }
+
+    .activity-thumb {
+      width: clamp(66px, 7.6vw, 98px);
+      height: clamp(56px, 6.4vw, 83px);
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(57, 36, 22, 0.06);
+    }
+
+    .activity-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Screen 2: Theme Library */
+    .lib-banner {
+      border-radius: 24px;
+      padding: clamp(14px, 2.2vh, 22px) clamp(18px, 2.4vw, 26px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .lib-grid-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 4px 4px 16px;
+      scrollbar-width: thin;
+      scrollbar-color: #d6c5b3 transparent;
+    }
+
+    .lib-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(12px, 1.5vw, 18px);
+    }
+
+    .lib-card {
+      background: var(--surface-card);
+      border-radius: 24px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid #f2e8dc;
+      box-shadow: 0 6px 16px rgba(57, 36, 22, 0.04);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .lib-card:hover {
+      transform: translateY(-4px);
+      border-color: #e4cbb0;
+      box-shadow: 0 12px 24px rgba(57, 36, 22, 0.09);
+    }
+
+    .lib-card.is-done {
+      border-color: #86efac;
+    }
+
+    .lib-preview-box {
+      width: 100%;
+      aspect-ratio: 1 / 0.88;
+      background: var(--surface-paper);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 12px;
+      position: relative;
+    }
+
+    .lib-preview-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lib-card-reset {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 4;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #fecdd3;
+      color: #e11d48;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.85rem;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      transition: transform 0.15s ease, background 0.15s;
+    }
+
+    .lib-card-reset:hover {
+      background: #ffe4e6;
+      transform: scale(1.1);
+    }
+
+    /* Screen 3 & 4: Studio & Done */
+    .studio-grid {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      gap: clamp(14px, 2vw, 24px);
+      align-items: stretch;
+    }
+
+    .studio-left {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      background: var(--surface-card);
+      border-radius: 24px;
+      padding: clamp(14px, 2vw, 22px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(57, 36, 22, 0.04);
+      border: 1px solid #f0e6d8;
+    }
+
+    .studio-right {
+      width: clamp(325px, 29vw, 375px);
+      flex-shrink: 0;
+      background: var(--surface-studio-panel);
+      border-radius: 24px;
+      padding: clamp(14px, 1.8vw, 22px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .canvas-stage-frame {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      background: #ffffff;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(226, 214, 199, 0.42) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 214, 199, 0.42) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: center center;
+    }
+
+    .canvas-stage-frame canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    #colorCanvas { z-index: 1; cursor: crosshair; }
+    #lineArtCanvas { z-index: 2; pointer-events: none; }
+    #fxCanvas { z-index: 5; pointer-events: none; }
+
+    .swatch-tile {
+      background: #ffffff;
+      border-radius: 10px;
+      min-height: 62px;
+      padding: 6px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.16s, box-shadow 0.16s;
+      position: relative;
+    }
+
+    .swatch-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(16, 66, 107, 0.12);
+    }
+
+    .swatch-tile.active {
+      border-color: #10426b;
+      box-shadow: 0 4px 12px rgba(16, 66, 107, 0.18);
+      background: #f8fdff;
+    }
+
+    .swatch-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+    }
+
+    .rainbow-dot {
+      background: conic-gradient(from 0deg, #ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899, #ef4444);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .swatch-tile input[type="color"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .tool-chip {
+      padding: 7px 6px;
+      border-radius: 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--text-body);
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tool-chip.active {
+      border-color: #10426b;
+      background: #e6f4fe;
+      color: #10426b;
+    }
+
+    body.is-drawing-active .studio-right,
+    body.is-drawing-active .v2-topbar,
+    body.is-drawing-active .studio-footer,
+    body.is-drawing-active .canvas-tools-row {
+      pointer-events: none !important;
+    }
+
+    .toast-pill {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: var(--surface-hero);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 80;
+      box-shadow: 0 10px 25px rgba(57, 36, 22, 0.24);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .toast-pill.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .flash-overlay {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 90;
+      transition: opacity 0.32s ease-out;
+    }
+
+    .flash-overlay.flash {
+      opacity: 0.9;
+      transition: none;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1100px) {
+      .lib-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .studio-right {
+        width: 312px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .lib-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .studio-grid {
+        flex-direction: column;
+      }
+      .studio-left {
+        min-height: 46vh;
+      }
+      .studio-right {
+        width: 100%;
+        flex-shrink: 0;
+        max-height: 38vh;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .menu-scroll-area {
+        justify-content: flex-start;
+      }
+      .menu-cards-row-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .menu-bottom-split,
+      .onboard-hero-box {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .menu-cards-row-3,
+      .menu-cards-row-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .lib-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <div class="flash-overlay" id="flashOverlay"></div>
+    <div class="toast-pill" id="toastPill">Đã lưu!</div>
+
+    <!-- ================================================================
+         SCREEN 0: ONBOARDING GUIDE (C&L v2 / 01.1, 01.2, 01.3)
+         ================================================================ -->
+    <section class="screen hidden-screen" id="screen0">
+      <div class="v2-container">
+        <header class="v2-topbar">
+          <div class="brand-label">COLOR &amp; LEARN</div>
+          <div class="font-bold text-[13px] tracking-wider text-[#695647]" id="onboardTopStep">HƯỚNG DẪN · 01 / 03</div>
+        </header>
+
+        <div class="onboard-hero-box" id="onboardBox" style="background: var(--surface-warm);">
+          <!-- Left Text Column -->
+          <div class="flex flex-col gap-3 min-w-0">
+            <div class="font-bold text-[13px] tracking-wider uppercase" id="onboardTag" style="color: var(--text-warm);">BƯỚC 01 / 03</div>
+            <h1 class="font-bold text-3xl sm:text-5xl text-[#392416] m-0 leading-tight" id="onboardTitle">Chào bé!</h1>
+            <p class="text-base sm:text-lg text-[#695647] leading-relaxed m-0 max-w-xl" id="onboardDesc">
+              Chào mừng bé đến với Color &amp; Learn. Cùng khám phá những bức tranh và tự chọn màu bé thích nhé!
+            </p>
+          </div>
+
+          <!-- Right Illustration Card -->
+          <div class="onboard-art-card" id="onboardRightCard">
+            <!-- Dynamically populated per step (01.1 mascot+bubble, 01.2 sample cards, 01.3 dino) -->
+          </div>
+        </div>
+
+        <footer class="flex items-center justify-between gap-3 flex-wrap flex-shrink-0">
+          <div class="flex items-center gap-4">
+            <button class="v2-btn-white" id="onboardSkipBtn">Bỏ qua</button>
+            <span class="text-sm sm:text-base text-[#695647]" id="onboardFooterCount">Hướng dẫn 1 / 3</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button class="v2-btn-white hidden" id="onboardBackBtn">Quay lại</button>
+            <button class="v2-btn-dark" id="onboardNextBtn">Làm quen</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 1: MAIN ACTIVITY MENU (C&L v2 / 02 · Các hoạt động)
+         ================================================================ -->
+    <section class="screen" id="screen1">
+      <div class="v2-container">
+        <header class="v2-topbar">
+          <div class="flex items-center gap-3">
+            <span class="brand-label">COLOR &amp; LEARN</span>
+            <span id="totalStarsPill" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-[#6b3910] text-xs font-extrabold">⭐ 0</span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button id="replayIntroBtn" class="v2-btn-white px-5">
+              Xem hướng dẫn
+            </button>
+            <a id="adminLinkBtn" href="/admin" class="v2-btn-white px-4 text-sm" title="Quản trị nội dung">
+              ⚙️ Admin
+            </a>
+          </div>
+        </header>
+
+        <div class="flex-shrink-0">
+          <h1 class="font-bold text-3xl sm:text-[40px] leading-tight text-[#392416] m-0">Các hoạt động</h1>
+          <p class="text-sm sm:text-base text-[#695647] mt-1 mb-0">Bé muốn khám phá bộ tranh nào hôm nay?</p>
+        </div>
+
+        <main class="menu-scroll-area" id="menuScrollArea">
+          <!-- Populated dynamically matching 01/CHỦ ĐỀ, 02/HOẠT ĐỘNG, 03/ĐỊNH DẠNG ẢNH -->
+        </main>
+
+        <footer class="flex items-center justify-between gap-4 flex-shrink-0 pt-1">
+          <span class="font-bold text-xs tracking-wider text-[#6b3910]">CHỌN BỘ TRANH → CHỌN TRANH → TÔ MÀU</span>
+          <span class="font-bold text-xs text-[#695647]" id="menuCatCountBadge">6 bộ tranh</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 2: THEME LIBRARY (C&L v2 / 1.1-6.1 - Thư viện)
+         ================================================================ -->
+    <section class="screen hidden-screen" id="screen2">
+      <div class="v2-container">
+        <header class="v2-topbar">
+          <button class="v2-btn-white" id="s2BackBtn">
+            <span>←</span>
+            <span>Menu hoạt động</span>
+          </button>
+
+          <div class="brand-label">COLOR &amp; LEARN</div>
+
+          <div class="flex items-center gap-2">
+            <span id="s2GroupTag" class="font-bold text-xs tracking-wider text-[#695647] bg-white px-3 py-1.5 rounded-xl border border-[#ede2d4]">CHỦ ĐỀ</span>
+          </div>
+        </header>
+
+        <div class="lib-banner" id="libBanner">
+          <div class="min-w-0 flex-1">
+            <h2 class="font-bold text-2xl sm:text-4xl text-[#392416] leading-tight m-0" id="s2Title">Động vật</h2>
+            <p class="text-sm sm:text-base text-[#695647] mt-1 mb-0" id="s2Sub">Chọn một bức tranh để bắt đầu hoặc tô tiếp.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="bg-white rounded-2xl px-4 py-2.5 font-semibold text-base sm:text-lg text-[#392416] shadow-sm" id="s2CountBadge">
+              10 tranh
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button class="lib-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#392416] text-white cursor-pointer" data-filter="all">Tất cả</button>
+            <button class="lib-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#695647] border border-[#e8d9c9] cursor-pointer" data-filter="todo">Chưa tô</button>
+            <button class="lib-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#695647] border border-[#e8d9c9] cursor-pointer" data-filter="done">Đã tô ⭐</button>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <input id="libSearchInput" type="text" placeholder="🔍 Tìm tên tranh..." class="bg-white border border-[#e8d9c9] rounded-xl px-3.5 py-1.5 text-sm font-semibold text-[#392416] focus:outline-none focus:ring-2 focus:ring-amber-300 w-40 sm:w-52" />
+            <button id="resetCategoryBtn" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 cursor-pointer flex items-center gap-1 transition" title="Xóa nét đã tô của cả chủ đề này">
+              <span>🗑️</span><span>Xóa hết màu</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lib-grid-scroll">
+          <div class="lib-grid" id="libGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 3: COLORING STUDIO (C&L v2 / 1.2 - Tô màu)
+         ================================================================ -->
+    <section class="screen hidden-screen" id="screen3">
+      <div class="v2-container">
+        <header class="v2-topbar">
+          <div class="flex items-center gap-3">
+            <button class="v2-btn-white" id="s3BackBtn">
+              <span>←</span>
+              <span>Thư viện</span>
+            </button>
+            <span class="font-semibold text-base sm:text-lg text-[#392416]" id="s3TopCatTitle">Tô màu · Động vật</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="toggleGridBtn" class="px-3 py-2 rounded-xl bg-white border border-[#e8d9c9] text-xs font-bold text-[#695647] cursor-pointer hover:bg-amber-50">Lưới: Bật</button>
+            <button id="toggleSoundBtn" class="px-3 py-2 rounded-xl bg-white border border-[#e8d9c9] text-xs font-bold text-[#695647] cursor-pointer hover:bg-amber-50">Âm thanh: Bật</button>
+            <span class="hidden sm:inline brand-label ml-1">COLOR &amp; LEARN</span>
+          </div>
+        </header>
+
+        <div class="studio-grid">
+          <div class="studio-left">
+            <div class="flex flex-wrap items-center justify-between gap-2 canvas-tools-row">
+              <div class="flex items-baseline flex-wrap gap-2">
+                <h2 class="font-bold text-xl sm:text-2xl text-[#392416] m-0" id="studioArtTitle">Nhím</h2>
+                <button id="speakWordBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#faf5ec] border border-[#e8d9c9] text-xs sm:text-sm font-bold text-[#6b3910] cursor-pointer hover:bg-amber-100 transition" title="Nghe phát âm tiếng Anh">
+                  <span id="studioEngWord">hedgehog</span>
+                  <span id="studioIpa" class="text-[#695647] font-semibold">/ˈhedʒ.hɒɡ/</span>
+                  <span>🔊</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-1 flex-nowrap overflow-x-auto">
+                <button id="modeBadgeToggle" class="px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-extrabold text-[#6b3910] cursor-pointer hover:bg-amber-100 whitespace-nowrap transition">
+                  ✏️ VẼ NÉT BÚT
+                </button>
+                <button id="undoBtn" class="px-2 py-1 rounded-xl bg-[#faf5ec] border border-[#e8d9c9] text-xs font-bold text-[#392416] disabled:opacity-40 cursor-pointer flex-shrink-0" title="Hoàn tác" disabled>↩️</button>
+                <button id="redoBtn" class="px-2 py-1 rounded-xl bg-[#faf5ec] border border-[#e8d9c9] text-xs font-bold text-[#392416] disabled:opacity-40 cursor-pointer flex-shrink-0" title="Làm lại" disabled>↪️</button>
+                <button id="zoomOutBtn" class="px-2 py-1 rounded-xl bg-[#faf5ec] border border-[#e8d9c9] text-xs font-bold text-[#392416] cursor-pointer flex-shrink-0" title="Thu nhỏ">➖</button>
+                <button id="zoomResetBtn" class="px-2 py-1 rounded-xl bg-[#faf5ec] border border-[#e8d9c9] text-xs font-bold text-[#392416] cursor-pointer flex-shrink-0" title="Vừa khung">100%</button>
+                <button id="zoomInBtn" class="px-2 py-1 rounded-xl bg-[#faf5ec] border border-[#e8d9c9] text-xs font-bold text-[#392416] cursor-pointer flex-shrink-0" title="Phóng to">➕</button>
+                <button id="cameraBtn" class="px-2.5 py-1 rounded-xl bg-sky-50 border border-sky-200 text-[11px] font-bold text-sky-800 cursor-pointer hover:bg-sky-100 whitespace-nowrap flex-shrink-0" title="Tải ảnh PNG về máy">📷 PNG</button>
+              </div>
+            </div>
+
+            <div class="canvas-stage-frame grid-bg" id="canvasStage">
+              <canvas id="colorCanvas"></canvas>
+              <canvas id="lineArtCanvas"></canvas>
+              <canvas id="fxCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Right: Bảng màu (Figma C&L v2) -->
+          <aside class="studio-right">
+            <div>
+              <h3 class="font-bold text-xl sm:text-2xl text-[#392416] m-0">Bảng màu</h3>
+              <p class="text-xs sm:text-sm text-[#695647] mt-1 mb-0">Chọn một màu rồi vẽ nét hoặc chạm vào nền tranh.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3 flex items-center gap-3 shadow-sm">
+              <div id="activeColorCircle" class="w-9 h-9 rounded-full shadow-inner flex-shrink-0" style="background:#415C83;"></div>
+              <div class="min-w-0 flex-1">
+                <div class="font-bold text-[11px] tracking-wider uppercase text-[#10426b]">ĐANG CHỌN</div>
+                <div class="font-semibold text-base text-[#392416] truncate" id="activeColorName">Xanh lam</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2" id="paletteGrid"></div>
+
+            <div class="bg-white/80 rounded-2xl p-2.5 flex flex-col gap-2">
+              <div class="grid grid-cols-4 gap-1.5">
+                <button class="tool-chip active" id="toolPencilBtn" data-tool="pencil" title="Bút chì tô nét">✏️ Bút</button>
+                <button class="tool-chip" id="toolBrushBtn" data-tool="brush" title="Cọ vẽ mềm">🖌️ Cọ</button>
+                <button class="tool-chip" id="toolFillBtn" data-tool="fill" title="Chạm vùng kín để đổ màu">🎨 Tô vùng</button>
+                <button class="tool-chip" id="toolEraserBtn" data-tool="eraser" title="Tẩy nét tô">🧽 Tẩy</button>
+              </div>
+              <div class="flex items-center justify-between gap-2 px-1 pt-0.5">
+                <span class="text-xs font-bold text-[#695647]">Cỡ nét:</span>
+                <div class="flex items-center gap-1.5">
+                  <button class="size-dot w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center cursor-pointer" data-size="8" title="Nhỏ"><span class="w-1.5 h-1.5 rounded-full bg-[#392416]"></span></button>
+                  <button class="size-dot w-7 h-7 rounded-full bg-sky-100 ring-2 ring-[#10426b] flex items-center justify-center cursor-pointer" data-size="18" title="Vừa"><span class="w-3 h-3 rounded-full bg-[#392416]"></span></button>
+                  <button class="size-dot w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center cursor-pointer" data-size="30" title="Lớn"><span class="w-4 h-4 rounded-full bg-[#392416]"></span></button>
+                  <button class="size-dot w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center cursor-pointer" data-size="44" title="Siêu lớn"><span class="w-5 h-5 rounded-full bg-[#392416]"></span></button>
+                </div>
+              </div>
+            </div>
+
+            <button id="clearColorBtn" class="w-full min-h-[46px] bg-white hover:bg-rose-50 text-[#392416] font-semibold text-base rounded-2xl border border-[#e2eff7] cursor-pointer transition shadow-sm">
+              Xóa màu nền
+            </button>
+
+            <p class="text-xs text-[#695647] leading-relaxed m-0">
+              Bé có thể dùng <strong>Bút vẽ</strong> để tự tô hoặc <strong>Tô vùng</strong> để chạm nền tranh.
+            </p>
+          </aside>
+        </div>
+
+        <footer class="flex items-center justify-between gap-4 flex-shrink-0 studio-footer">
+          <span class="text-sm sm:text-base text-[#695647] hidden sm:inline">Kéo bút để tô màu hoặc chạm nền tranh để đổ màu kín.</span>
+          <button id="finishBtn" class="v2-btn-dark ml-auto">
+            <span>Hoàn tất</span>
+          </button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 4: COMPLETION SCREEN (C&L v2 / 1.3 - Hoàn tất)
+         ================================================================ -->
+    <section class="screen hidden-screen" id="screen4">
+      <div class="v2-container">
+        <header class="v2-topbar">
+          <div class="flex items-center gap-3">
+            <button class="v2-btn-white" id="s4BackBtn">
+              <span>←</span>
+              <span>Thư viện</span>
+            </button>
+            <span class="font-semibold text-base sm:text-lg text-[#392416]" id="s4TopTitle">Hoàn tất · Nhím</span>
+          </div>
+
+          <span class="brand-label">COLOR &amp; LEARN</span>
+        </header>
+
+        <div class="studio-grid">
+          <div class="studio-left">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-bold text-xl sm:text-2xl text-[#392416] m-0" id="s4CardTitle">Tranh của bé</h2>
+              <span class="px-3 py-1 rounded-full bg-emerald-50 text-[#1e5e32] text-xs font-extrabold border border-emerald-200">
+                ⭐⭐⭐ ĐÃ HOÀN TẤT
+              </span>
+            </div>
+
+            <div class="flex-1 min-h-0 bg-white border border-[#e8d9c9] rounded-2xl p-4 flex items-center justify-center overflow-hidden">
+              <img id="s4ResultImg" alt="Tranh bé vừa tô" class="max-w-full max-h-full object-contain rounded-xl" />
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button id="s4SpeakBtn" class="px-4 py-2 rounded-xl bg-[#faf5ec] border border-[#e8d9c9] font-bold text-sm text-[#6b3910] cursor-pointer hover:bg-amber-100">
+                🔊 Nghe từ vựng
+              </button>
+              <button id="s4DownloadBtn" class="px-4 py-2 rounded-xl bg-sky-50 border border-sky-200 font-bold text-sm text-sky-800 cursor-pointer hover:bg-sky-100">
+                📷 Tải tranh PNG
+              </button>
+            </div>
+          </div>
+
+          <aside class="studio-right" style="background: var(--surface-done);">
+            <div class="font-bold text-xs sm:text-sm tracking-wider text-[#1e5e32]">✓ ĐÃ HOÀN TẤT</div>
+            <h2 class="font-bold text-2xl sm:text-3xl text-[#392416] m-0 leading-tight">Bé làm được rồi!</h2>
+            <p class="text-sm sm:text-base text-[#695647] leading-relaxed m-0">
+              Tranh vừa tô đã được đánh dấu hoàn tất. Bé có thể chọn thêm một bức tranh hoặc quay về menu.
+            </p>
+
+            <div class="bg-white/90 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+              <div class="text-2xl">⭐⭐⭐</div>
+              <div class="text-right">
+                <div class="text-xs font-bold text-[#1e5e32] uppercase">Phần thưởng</div>
+                <div class="font-extrabold text-lg text-[#392416]">+3 Ngôi sao</div>
+              </div>
+            </div>
+
+            <div class="mt-auto flex flex-col gap-3 pt-2">
+              <button id="chooseAnotherBtn" class="v2-btn-dark w-full">
+                <span>Chọn tranh khác</span>
+              </button>
+              <button id="backHomeBtn" class="v2-btn-white w-full border-[#cce5c2]">
+                Về menu hoạt động
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /**
+     * COLOR & LEARN — Complete Interactive Game (C&L v2 Figma Design Sync)
+     */
+
+    const FIGMA_SWATCHES = [
+      { name: 'Xanh lam', hex: '#415C83' },
+      { name: 'Hồng', hex: '#CD61A3' },
+      { name: 'Cam đất', hex: '#D97349' },
+      { name: 'Xanh lá', hex: '#6FC219' },
+      { name: 'Vàng', hex: '#DDC92D' },
+      { name: 'Đỏ', hex: '#DA1315' },
+      { name: 'Than', hex: '#3F3F3F' }
+    ];
+
+    const CATEGORY_META = {
+      '1': { bg: '#ffe2d1', subtitle: 'Tô các bạn động vật', tag: 'CHỦ ĐỀ', thumb: '/static/figma_assets/v2/thumb_1_dong_vat.png' },
+      '2': { bg: '#ddf5ff', subtitle: 'Khám phá thế giới kẹo', tag: 'CHỦ ĐỀ', thumb: '/static/figma_assets/v2/thumb_2_keo_ngot.png' },
+      '3': { bg: '#e3f3d8', subtitle: 'Gặp các bạn biết bay', tag: 'CHỦ ĐỀ', thumb: '/static/figma_assets/v2/thumb_3_loai_bay.png' },
+      '4': { bg: '#ffe2d1', subtitle: 'Luyện chọn màu', tag: 'HOẠT ĐỘNG', thumb: '/static/figma_assets/v2/thumb_4_tap_to.png' },
+      '5': { bg: '#ddf5ff', subtitle: 'Mở bộ tranh PNG', tag: 'ĐỊNH DẠNG ẢNH', thumb: '/static/figma_assets/v2/thumb_5_png.png' },
+      '6': { bg: '#e3f3d8', subtitle: 'Mở bộ tranh SVG', tag: 'ĐỊNH DẠNG ẢNH', thumb: '/static/figma_assets/v2/thumb_6_svg.png' }
+    };
+
+    const ONBOARD_STEPS = [
+      {
+        bg: '#ffe2d1',
+        tagColor: '#6b3910',
+        topStep: 'HƯỚNG DẪN · 01 / 03',
+        tag: 'BƯỚC 01 / 03',
+        title: 'Chào bé!',
+        desc: 'Chào mừng bé đến với Color & Learn. Cùng khám phá những bức tranh và tự chọn màu bé thích nhé!',
+        footerCount: 'Hướng dẫn 1 / 3',
+        nextText: 'Làm quen',
+        showBack: false,
+        speech: 'Chào mừng bé đến với Color & Learn. Cùng khám phá những bức tranh và tự chọn màu bé thích nhé!',
+        renderRight: (resolveUrl) => `
+          <img src="${resolveUrl('/static/figma_assets/v2/welcome_mascot.png')}" alt="Chào bé!" class="w-full max-w-[330px] h-auto object-contain block" />
+          <div class="font-bold text-xs sm:text-sm text-[#6b3910]">Bé đã sẵn sàng chưa?</div>
+        `
+      },
+      {
+        bg: '#ddf5ff',
+        tagColor: '#10426b',
+        topStep: 'HƯỚNG DẪN · 02 / 03',
+        tag: 'BƯỚC 02 / 03',
+        title: 'Chọn tranh bé thích',
+        desc: 'Chọn một mục trên menu. Trong thư viện, chạm vào một bức tranh để mở bàn tô.',
+        footerCount: 'Hướng dẫn 2 / 3',
+        nextText: 'Tiếp theo',
+        showBack: true,
+        speech: 'Chọn một mục trên menu. Trong thư viện, chạm vào một bức tranh để mở bàn tô.',
+        renderRight: (resolveUrl) => {
+          const stars = `
+            <div class="flex justify-end w-full gap-0.5 mb-0.5">
+              <span class="text-slate-300 text-base leading-none">★</span>
+              <span class="text-slate-300 text-base leading-none">★</span>
+              <span class="text-slate-300 text-base leading-none">★</span>
+            </div>`;
+          return `
+            <div class="onboard-sample-grid max-w-[340px]">
+              <div class="onboard-sample-tile border border-slate-100 shadow-sm">
+                ${stars}
+                <img src="${resolveUrl('/static/figma_assets/art/nhim.svg')}" alt="Nhím" class="h-24 w-auto object-contain" />
+                <div class="font-bold text-sm text-[#392416]">Nhím</div>
+              </div>
+              <div class="onboard-sample-tile border border-slate-100 shadow-sm">
+                ${stars}
+                <img src="${resolveUrl('/static/figma_assets/art/keo_xoan.svg')}" alt="Kẹo xoắn" class="h-24 w-auto object-contain" />
+                <div class="font-bold text-sm text-[#392416]">Kẹo xoắn</div>
+              </div>
+            </div>
+            <div class="font-bold text-xs sm:text-sm text-[#6b3910]">Chọn một bức tranh trong thư viện</div>
+          `;
+        }
+      },
+      {
+        bg: '#dff3d8',
+        tagColor: '#1e5e32',
+        topStep: 'HƯỚNG DẪN · 03 / 03',
+        tag: 'BƯỚC 03 / 03',
+        title: 'Chọn màu rồi tô',
+        desc: 'Chạm vào một màu, sau đó chạm vào nền tranh. Khi đã ưng ý, chọn “Hoàn tất” để xem thành quả.',
+        footerCount: 'Hướng dẫn 3 / 3',
+        nextText: 'Vào menu',
+        showBack: true,
+        speech: 'Chạm vào một màu, sau đó chạm vào nền tranh. Khi đã ưng ý, chọn Hoàn tất để xem thành quả.',
+        renderRight: (resolveUrl) => `
+          <img src="${resolveUrl('/static/figma_assets/v2/dino_step3.png')}" alt="Tranh màu minh họa" class="w-full max-w-[300px] max-h-[260px] object-contain block" />
+          <div class="font-bold text-xs sm:text-sm text-[#6b3910]">Mỗi bức tranh là một sáng tạo riêng</div>
+        `
+      }
+    ];
+
+    const OFFLINE_DEFAULT_CATEGORIES = [
+      {
+        id: 1, letter: '1', name: 'Động vật', avatar_url: '/static/figma_assets/v2/thumb_1_dong_vat.png',
+        items: [
+          { id: 101, vocabulary_id: 101, category_id: 1, title: 'Nhím', word: 'hedgehog', ipa: '/ˈhedʒ.hɒɡ/', vietnamese_meaning: 'Con nhím', line_art_url: '/static/figma_assets/art/nhim.svg', stars: 0 },
+          { id: 102, vocabulary_id: 102, category_id: 1, title: 'Gà', word: 'rooster', ipa: '/ˈruː.stər/', vietnamese_meaning: 'Con gà', line_art_url: '/static/figma_assets/art/ga.svg', stars: 0 },
+          { id: 103, vocabulary_id: 103, category_id: 1, title: 'Thỏ', word: 'rabbit', ipa: '/ˈræb.ɪt/', vietnamese_meaning: 'Con thỏ', line_art_url: '/static/figma_assets/art/tho.svg', stars: 0 },
+          { id: 104, vocabulary_id: 104, category_id: 1, title: 'Vịt', word: 'duck', ipa: '/dʌk/', vietnamese_meaning: 'Con vịt', line_art_url: '/static/figma_assets/art/vit.svg', stars: 0 },
+          { id: 105, vocabulary_id: 105, category_id: 1, title: 'Cừu', word: 'sheep', ipa: '/ʃiːp/', vietnamese_meaning: 'Con cừu', line_art_url: '/static/figma_assets/art/cuu.svg', stars: 0 },
+          { id: 106, vocabulary_id: 106, category_id: 1, title: 'Chó', word: 'dog', ipa: '/dɒɡ/', vietnamese_meaning: 'Con chó', line_art_url: '/static/figma_assets/art/cho.svg', stars: 0 },
+          { id: 107, vocabulary_id: 107, category_id: 1, title: 'Sói', word: 'wolf', ipa: '/wʊlf/', vietnamese_meaning: 'Con sói', line_art_url: '/static/figma_assets/art/soi.svg', stars: 0 },
+          { id: 108, vocabulary_id: 108, category_id: 1, title: 'Rùa', word: 'turtle', ipa: '/ˈtɜːr.təl/', vietnamese_meaning: 'Con rùa', line_art_url: '/static/figma_assets/art/rua.svg', stars: 0 },
+          { id: 109, vocabulary_id: 109, category_id: 1, title: 'Hươu', word: 'deer', ipa: '/dɪr/', vietnamese_meaning: 'Con hươu', line_art_url: '/static/figma_assets/art/huou.svg', stars: 0 },
+          { id: 110, vocabulary_id: 110, category_id: 1, title: 'Nai', word: 'fawn', ipa: '/fɔːn/', vietnamese_meaning: 'Con nai', line_art_url: '/static/figma_assets/art/nai.svg', stars: 0 }
+        ]
+      },
+      {
+        id: 2, letter: '2', name: 'Kẹo ngọt', avatar_url: '/static/figma_assets/v2/thumb_2_keo_ngot.png',
+        items: [
+          { id: 201, vocabulary_id: 201, category_id: 2, title: 'Kẹo xoắn', word: 'candy', ipa: '/ˈkæn.di/', vietnamese_meaning: 'Kẹo xoắn', line_art_url: '/static/figma_assets/art/keo_xoan.svg', stars: 0 },
+          { id: 202, vocabulary_id: 202, category_id: 2, title: 'Trái cây', word: 'fruit', ipa: '/fruːt/', vietnamese_meaning: 'Trái cây', line_art_url: '/static/figma_assets/art/trai_cay.svg', stars: 0 },
+          { id: 203, vocabulary_id: 203, category_id: 2, title: 'Ngựa', word: 'candy horse', ipa: '/hɔːrs/', vietnamese_meaning: 'Ngựa kẹo', line_art_url: '/static/figma_assets/art/ngua_keo.svg', stars: 0 },
+          { id: 204, vocabulary_id: 204, category_id: 2, title: 'Trái tim', word: 'heart', ipa: '/hɑːrt/', vietnamese_meaning: 'Trái tim', line_art_url: '/static/figma_assets/art/trai_tim.svg', stars: 0 },
+          { id: 205, vocabulary_id: 205, category_id: 2, title: 'Sao', word: 'star', ipa: '/stɑːr/', vietnamese_meaning: 'Ngôi sao', line_art_url: '/static/figma_assets/art/sao.svg', stars: 0 }
+        ]
+      },
+      {
+        id: 3, letter: '3', name: 'Loài bay', avatar_url: '/static/figma_assets/v2/thumb_3_loai_bay.png',
+        items: [
+          { id: 301, vocabulary_id: 301, category_id: 3, title: 'Chim bay', word: 'bird', ipa: '/bɜːrd/', vietnamese_meaning: 'Chim bay', line_art_url: '/static/figma_assets/art/chim_bay.svg', stars: 0 },
+          { id: 302, vocabulary_id: 302, category_id: 3, title: 'Vịt', word: 'duck', ipa: '/dʌk/', vietnamese_meaning: 'Con vịt', line_art_url: '/static/figma_assets/art/vit.svg', stars: 0 }
+        ]
+      },
+      {
+        id: 4, letter: '4', name: 'Tập tô', avatar_url: '/static/figma_assets/v2/thumb_4_tap_to.png',
+        items: [
+          { id: 401, vocabulary_id: 401, category_id: 4, title: 'Gấu', word: 'bear', ipa: '/ber/', vietnamese_meaning: 'Con gấu', line_art_url: '/static/figma_assets/art/gau.svg', stars: 0 },
+          { id: 402, vocabulary_id: 402, category_id: 4, title: 'Hươu', word: 'deer scene', ipa: '/dɪr/', vietnamese_meaning: 'Hươu bên hoa', line_art_url: '/static/figma_assets/art/huou_canh.svg', stars: 0 },
+          { id: 403, vocabulary_id: 403, category_id: 4, title: 'Gấu yêu', word: 'lovely bear', ipa: '/ber/', vietnamese_meaning: 'Gấu yêu', line_art_url: '/static/figma_assets/art/gau_yeu.svg', stars: 0 },
+          { id: 404, vocabulary_id: 404, category_id: 4, title: 'Chim bay', word: 'bird', ipa: '/bɜːrd/', vietnamese_meaning: 'Chim bay', line_art_url: '/static/figma_assets/art/chim_bay.svg', stars: 0 },
+          { id: 405, vocabulary_id: 405, category_id: 4, title: 'Ếch', word: 'frog', ipa: '/frɒɡ/', vietnamese_meaning: 'Con ếch', line_art_url: '/static/figma_assets/art/ech.svg', stars: 0 },
+          { id: 406, vocabulary_id: 406, category_id: 4, title: 'Ngựa', word: 'horse', ipa: '/hɔːrs/', vietnamese_meaning: 'Con ngựa', line_art_url: '/static/figma_assets/art/ngua.svg', stars: 0 }
+        ]
+      },
+      {
+        id: 5, letter: '5', name: 'PNG', avatar_url: '/static/figma_assets/v2/thumb_5_png.png',
+        items: [
+          { id: 11, vocabulary_id: 11, category_id: 5, title: 'PNG #2', word: 'PNG #2', ipa: '', vietnamese_meaning: 'Tranh PNG số 2', line_art_url: '/uploads/images/png_2_f5b863cb.png', stars: 0 },
+          { id: 12, vocabulary_id: 12, category_id: 5, title: 'PNG #3', word: 'PNG #3', ipa: '', vietnamese_meaning: 'Tranh PNG số 3', line_art_url: '/uploads/images/png_3_8865c1c1.png', stars: 0 },
+          { id: 13, vocabulary_id: 13, category_id: 5, title: 'PNG #4', word: 'PNG #4', ipa: '', vietnamese_meaning: 'Tranh PNG số 4', line_art_url: '/uploads/images/png_4_a38dddbd.png', stars: 0 },
+          { id: 14, vocabulary_id: 14, category_id: 5, title: 'PNG #5', word: 'PNG #5', ipa: '', vietnamese_meaning: 'Tranh PNG số 5', line_art_url: '/uploads/images/png_5_d8756d33.png', stars: 0 },
+          { id: 15, vocabulary_id: 15, category_id: 5, title: 'PNG #6', word: 'PNG #6', ipa: '', vietnamese_meaning: 'Tranh PNG số 6', line_art_url: '/uploads/images/png_6_98c5ff71.png', stars: 0 },
+          { id: 16, vocabulary_id: 16, category_id: 5, title: 'PNG #7', word: 'PNG #7', ipa: '', vietnamese_meaning: 'Tranh PNG số 7', line_art_url: '/uploads/images/png_7_fd552115.png', stars: 0 },
+          { id: 17, vocabulary_id: 17, category_id: 5, title: 'PNG #8', word: 'PNG #8', ipa: '', vietnamese_meaning: 'Tranh PNG số 8', line_art_url: '/uploads/images/png_8_5535adc3.png', stars: 0 },
+          { id: 18, vocabulary_id: 18, category_id: 5, title: 'PNG #9', word: 'PNG #9', ipa: '', vietnamese_meaning: 'Tranh PNG số 9', line_art_url: '/uploads/images/png_9_f34f37fc.png', stars: 0 },
+          { id: 19, vocabulary_id: 19, category_id: 5, title: 'PNG #10', word: 'PNG #10', ipa: '', vietnamese_meaning: 'Tranh PNG số 10', line_art_url: '/uploads/images/png_10_df051341.png', stars: 0 }
+        ]
+      },
+      {
+        id: 6, letter: '6', name: 'SVG', avatar_url: '/static/figma_assets/v2/thumb_6_svg.png',
+        items: [
+          { id: 20, vocabulary_id: 20, category_id: 6, title: 'SVG #2', word: 'SVG #2', ipa: '', vietnamese_meaning: 'Tranh SVG số 2', line_art_url: '/uploads/images/svg_2_d0fdb466.svg', stars: 0 },
+          { id: 21, vocabulary_id: 21, category_id: 6, title: 'SVG #3', word: 'SVG #3', ipa: '', vietnamese_meaning: 'Tranh SVG số 3', line_art_url: '/uploads/images/svg_3_7a887387.svg', stars: 0 },
+          { id: 22, vocabulary_id: 22, category_id: 6, title: 'SVG #4', word: 'SVG #4', ipa: '', vietnamese_meaning: 'Tranh SVG số 4', line_art_url: '/uploads/images/svg_4_5882fea2.svg', stars: 0 },
+          { id: 23, vocabulary_id: 23, category_id: 6, title: 'SVG #5', word: 'SVG #5', ipa: '', vietnamese_meaning: 'Tranh SVG số 5', line_art_url: '/uploads/images/svg_5_85292bda.svg', stars: 0 },
+          { id: 24, vocabulary_id: 24, category_id: 6, title: 'SVG #6', word: 'SVG #6', ipa: '', vietnamese_meaning: 'Tranh SVG số 6', line_art_url: '/uploads/images/svg_6_501e59ff.svg', stars: 0 },
+          { id: 25, vocabulary_id: 25, category_id: 6, title: 'SVG #7', word: 'SVG #7', ipa: '', vietnamese_meaning: 'Tranh SVG số 7', line_art_url: '/uploads/images/svg_7_932d6a45.svg', stars: 0 },
+          { id: 26, vocabulary_id: 26, category_id: 6, title: 'SVG #8', word: 'SVG #8', ipa: '', vietnamese_meaning: 'Tranh SVG số 8', line_art_url: '/uploads/images/svg_8_31f19b48.svg', stars: 0 },
+          { id: 27, vocabulary_id: 27, category_id: 6, title: 'SVG #9', word: 'SVG #9', ipa: '', vietnamese_meaning: 'Tranh SVG số 9', line_art_url: '/uploads/images/svg_9_b18ba7b6.svg', stars: 0 },
+          { id: 28, vocabulary_id: 28, category_id: 6, title: 'SVG #10', word: 'SVG #10', ipa: '', vietnamese_meaning: 'Tranh SVG số 10', line_art_url: '/uploads/images/svg_10_947b70a7.svg', stars: 0 }
+        ]
+      }
+    ];
+
+    const isFileMode = window.location.protocol === 'file:';
+
+    function resolveAssetUrl(url) {
+      if (!url) return '';
+      if (url.startsWith('data:') || url.startsWith('http://') || url.startsWith('https://')) return url;
+      if (isFileMode && url.startsWith('/')) return url.slice(1);
+      return url;
+    }
+
+    function getLearnerId() {
+      let id = localStorage.getItem('cl_learner_id');
+      if (!id) {
+        id = 'kid_' + Math.random().toString(36).substring(2, 10);
+        localStorage.setItem('cl_learner_id', id);
+      }
+      return id;
+    }
+
+    const state = {
+      learnerId: getLearnerId(),
+      categories: [],
+      settings: {},
+      currentScreen: 0,
+      onboardStep: 0,
+      activeCatIndex: 0,
+      activeItemIndex: 0,
+      libFilter: 'all',
+      libSearch: '',
+      tool: 'pencil',
+      color: '#415C83',
+      colorName: 'Xanh lam',
+      brushSize: 18,
+      soundEnabled: true,
+      gridEnabled: true,
+      zoomLevel: 1,
+      isDrawing: false,
+      activePointerId: null,
+      lastPoint: null,
+      hasPaintedSinceOpen: false,
+      undoStack: [],
+      redoStack: [],
+      canvasSize: { w: 0, h: 0, dpr: 1 }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const screens = { 0: $('screen0'), 1: $('screen1'), 2: $('screen2'), 3: $('screen3'), 4: $('screen4') };
+    const colorCanvas = $('colorCanvas');
+    const lineArtCanvas = $('lineArtCanvas');
+    const fxCanvas = $('fxCanvas');
+    const colorCtx = colorCanvas.getContext('2d', { willReadFrequently: true });
+    const lineCtx = lineArtCanvas.getContext('2d', { willReadFrequently: true });
+
+    if (isFileMode) {
+      $('adminLinkBtn').style.display = 'none';
+    }
+
+    // =====================================================
+    // AUDIO & SPEECH
+    // =====================================================
+    let audioCtx = null;
+    function playTone(freq, duration = 0.08, type = 'sine', vol = 0.07) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playPop() { playTone(520, 0.07, 'sine', 0.08); }
+    function playCelebrate() {
+      if (!state.soundEnabled) return;
+      [523, 659, 784, 1046].forEach((f, idx) => {
+        setTimeout(() => playTone(f, 0.16, 'triangle', 0.09), idx * 90);
+      });
+    }
+
+    function speakText(text, lang = 'en-US') {
+      if (!state.soundEnabled || !text) return;
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = lang;
+          u.rate = 0.92;
+          u.pitch = 1.06;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+    }
+
+    function speakItem(item) {
+      if (!item) return;
+      if (item.audio_url) {
+        const a = new Audio(resolveAssetUrl(item.audio_url));
+        a.play().catch(() => speakText(item.word || item.title, 'en-US'));
+        return;
+      }
+      speakText(item.word || item.title, 'en-US');
+    }
+
+    function showToast(msg) {
+      const el = $('toastPill');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    // =====================================================
+    // SCREEN ROUTING
+    // =====================================================
+    function showScreen(num) {
+      state.currentScreen = num;
+      Object.entries(screens).forEach(([k, el]) => {
+        el.classList.toggle('hidden-screen', Number(k) !== num);
+      });
+      if (num === 0) {
+        renderOnboardStep(state.onboardStep);
+      } else if (num === 1) {
+        renderMenuGrid();
+      } else if (num === 2) {
+        renderLibrary();
+      } else if (num === 3) {
+        requestAnimationFrame(() => resizeStudioCanvases());
+      }
+    }
+
+    // =====================================================
+    // DATA LOADING & PROGRESS SYNC
+    // =====================================================
+    function readLocalProgress() {
+      try {
+        return JSON.parse(localStorage.getItem('cl_local_progress_v2') || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function writeLocalProgress(map) {
+      try {
+        localStorage.setItem('cl_local_progress_v2', JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function applyLocalFallback(cats) {
+      const pMap = readLocalProgress();
+      return cats.map((c) => ({
+        ...c,
+        totalCount: (c.items || []).length,
+        items: (c.items || []).map((it) => {
+          const p = pMap[it.id];
+          return p ? { ...it, ...p } : it;
+        })
+      }));
+    }
+
+    async function loadData(preserveView = false) {
+      let loadedCats = null;
+      if (!isFileMode) {
+        try {
+          const res = await fetch(`/api/public/data?learner_id=${encodeURIComponent(state.learnerId)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.categories) && data.categories.length) {
+              loadedCats = data.categories;
+            }
+            if (data.settings) {
+              state.settings = data.settings;
+              state.soundEnabled = data.settings.default_sound !== 'false';
+              state.gridEnabled = data.settings.default_grid !== 'false';
+              updateStudioSettingButtons();
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (!loadedCats) {
+        loadedCats = applyLocalFallback(JSON.parse(JSON.stringify(OFFLINE_DEFAULT_CATEGORIES)));
+      }
+      state.categories = loadedCats;
+      if (state.activeCatIndex >= state.categories.length) state.activeCatIndex = 0;
+
+      renderMenuGrid();
+      if (preserveView && state.currentScreen === 2) renderLibrary();
+    }
+
+    // =====================================================
+    // SCREEN 0: ONBOARDING GUIDE (01.1, 01.2, 01.3)
+    // =====================================================
+    function renderOnboardStep(idx) {
+      state.onboardStep = Math.max(0, Math.min(ONBOARD_STEPS.length - 1, idx));
+      const step = ONBOARD_STEPS[state.onboardStep];
+      $('onboardTopStep').textContent = step.topStep;
+      $('onboardBox').style.background = step.bg;
+      $('onboardTag').style.color = step.tagColor;
+      $('onboardTag').textContent = step.tag;
+      $('onboardTitle').textContent = step.title;
+      $('onboardDesc').textContent = step.desc;
+      $('onboardRightCard').innerHTML = step.renderRight(resolveAssetUrl);
+      $('onboardFooterCount').textContent = step.footerCount;
+      $('onboardNextBtn').textContent = step.nextText;
+      $('onboardBackBtn').classList.toggle('hidden', !step.showBack);
+    }
+
+    $('onboardSkipBtn').addEventListener('click', () => {
+      playPop();
+      localStorage.setItem('cl_v2_intro_done', '1');
+      showScreen(1);
+    });
+
+    $('onboardBackBtn').addEventListener('click', () => {
+      playPop();
+      if (state.onboardStep > 0) {
+        renderOnboardStep(state.onboardStep - 1);
+      }
+    });
+
+    $('onboardNextBtn').addEventListener('click', () => {
+      playPop();
+      if (state.onboardStep < ONBOARD_STEPS.length - 1) {
+        renderOnboardStep(state.onboardStep + 1);
+        speakText(ONBOARD_STEPS[state.onboardStep].speech, 'vi-VN');
+      } else {
+        localStorage.setItem('cl_v2_intro_done', '1');
+        showScreen(1);
+      }
+    });
+
+    $('replayIntroBtn').addEventListener('click', () => {
+      playPop();
+      state.onboardStep = 0;
+      showScreen(0);
+      speakText(ONBOARD_STEPS[0].speech, 'vi-VN');
+    });
+
+    // =====================================================
+    // SCREEN 1: MAIN MENU ("CÁC HOẠT ĐỘNG" - C&L v2 / 02)
+    // =====================================================
+    function buildActivityCard(cat, origIdx, fallbackMeta) {
+      const items = cat.items || [];
+      const doneCount = items.filter((it) => Number(it.stars || 0) > 0 || it.savedDataUrl).length;
+      const meta = CATEGORY_META[String(cat.letter)] || fallbackMeta;
+      const bg = meta.bg || '#ffe2d1';
+      const sub = meta.subtitle || `${items.length} bức tranh`;
+      const thumbUrl = cat.avatar_url || meta.thumb;
+
+      const card = document.createElement('button');
+      card.className = 'activity-card-v2';
+      card.style.background = bg;
+
+      const thumbDiv = document.createElement('div');
+      thumbDiv.className = 'activity-thumb';
+      if (thumbUrl) {
+        const img = document.createElement('img');
+        img.src = resolveAssetUrl(thumbUrl);
+        img.alt = cat.name;
+        thumbDiv.appendChild(img);
+      } else {
+        thumbDiv.innerHTML = `<span class="font-bold text-3xl text-[#392416]">${cat.letter || (origIdx + 1)}</span>`;
+      }
+
+      const info = document.createElement('div');
+      info.className = 'flex-1 min-w-0 flex flex-col gap-0.5';
+      const countLabel = doneCount > 0 ? `✓ ${doneCount}/${items.length}` : `${items.length} tranh`;
+      info.innerHTML = `
+        <div class="font-bold text-xl lg:text-[26px] leading-tight text-[#392416] truncate">${cat.name}</div>
+        <div class="text-xs lg:text-[15px] text-[#695647] truncate">${sub}</div>
+        <div class="flex items-center justify-between gap-1.5 mt-1">
+          <span class="font-bold text-xs lg:text-[13px] text-[#392416] whitespace-nowrap">Mở bộ tranh →</span>
+          <span class="px-2 py-0.5 rounded-full bg-white/75 text-[11px] font-bold text-[#695647] whitespace-nowrap">${countLabel}</span>
+        </div>
+      `;
+
+      card.appendChild(thumbDiv);
+      card.appendChild(info);
+
+      card.addEventListener('click', () => {
+        playPop();
+        state.activeCatIndex = origIdx;
+        state.libFilter = 'all';
+        state.libSearch = '';
+        $('libSearchInput').value = '';
+        showScreen(2);
+      });
+      return card;
+    }
+
+    function renderMenuGrid() {
+      const container = $('menuScrollArea');
+      container.innerHTML = '';
+
+      let totalStars = 0;
+      state.categories.forEach((c) => {
+        (c.items || []).forEach((it) => { totalStars += Number(it.stars || 0); });
+      });
+      $('totalStarsPill').textContent = `⭐ ${totalStars}`;
+      $('menuCatCountBadge').textContent = `${state.categories.length} bộ tranh`;
+
+      const indexed = state.categories.map((cat, idx) => ({ cat, idx }));
+      const row1List = indexed.filter(({ cat }, pos) => ['1', '2', '3'].includes(String(cat.letter)) || (pos < 3 && !CATEGORY_META[String(cat.letter)]));
+      const actItem = indexed.find(({ cat }) => String(cat.letter) === '4');
+      const fmtList = indexed.filter(({ cat }) => ['5', '6'].includes(String(cat.letter)));
+      const usedIdx = new Set([...row1List, ...(actItem ? [actItem] : []), ...fmtList].map((x) => x.idx));
+      const extraList = indexed.filter((x) => !usedIdx.has(x.idx));
+
+      // Section 01 / CHỦ ĐỀ
+      if (row1List.length) {
+        const sec1 = document.createElement('section');
+        sec1.innerHTML = `<div class="menu-section-label">01 / CHỦ ĐỀ</div>`;
+        const grid1 = document.createElement('div');
+        grid1.className = 'menu-cards-row-3';
+        const fallbackBgs = ['#ffe2d1', '#ddf5ff', '#e3f3d8'];
+        row1List.forEach(({ cat, idx }, i) => {
+          grid1.appendChild(buildActivityCard(cat, idx, { bg: fallbackBgs[i % 3], subtitle: `${(cat.items || []).length} bức tranh` }));
+        });
+        sec1.appendChild(grid1);
+        container.appendChild(sec1);
+      }
+
+      // Section 02 / HOẠT ĐỘNG + 03 / ĐỊNH DẠNG ẢNH
+      if (actItem || fmtList.length) {
+        const split = document.createElement('div');
+        split.className = 'menu-bottom-split';
+
+        if (actItem) {
+          const sec2 = document.createElement('section');
+          sec2.innerHTML = `<div class="menu-section-label">02 / HOẠT ĐỘNG</div>`;
+          const grid2 = document.createElement('div');
+          grid2.className = 'grid grid-cols-1 gap-4';
+          grid2.appendChild(buildActivityCard(actItem.cat, actItem.idx, { bg: '#ffe2d1', subtitle: 'Luyện chọn màu' }));
+          sec2.appendChild(grid2);
+          split.appendChild(sec2);
+        }
+
+        if (fmtList.length) {
+          const sec3 = document.createElement('section');
+          sec3.innerHTML = `<div class="menu-section-label">03 / ĐỊNH DẠNG ẢNH</div>`;
+          const grid3 = document.createElement('div');
+          grid3.className = 'menu-cards-row-2';
+          const bgs = ['#ddf5ff', '#e3f3d8'];
+          fmtList.forEach(({ cat, idx }, i) => {
+            grid3.appendChild(buildActivityCard(cat, idx, { bg: bgs[i % 2], subtitle: `Mở bộ tranh ${cat.name}` }));
+          });
+          sec3.appendChild(grid3);
+          split.appendChild(sec3);
+        }
+
+        container.appendChild(split);
+      }
+
+      // Any newly added Admin categories beyond 1..6
+      if (extraList.length) {
+        const secExtra = document.createElement('section');
+        secExtra.innerHTML = `<div class="menu-section-label">04 / BỔ SUNG TỪ QUẢN TRỊ</div>`;
+        const gridExtra = document.createElement('div');
+        gridExtra.className = 'menu-cards-row-3';
+        const fallbackBgs = ['#ffe2d1', '#ddf5ff', '#e3f3d8'];
+        extraList.forEach(({ cat, idx }, i) => {
+          gridExtra.appendChild(buildActivityCard(cat, idx, { bg: fallbackBgs[i % 3], subtitle: `${(cat.items || []).length} bức tranh` }));
+        });
+        secExtra.appendChild(gridExtra);
+        container.appendChild(secExtra);
+      }
+    }
+
+    // =====================================================
+    // SCREEN 2: THEME LIBRARY (C&L v2 / 1.1-6.1)
+    // =====================================================
+    function renderLibrary() {
+      const cat = state.categories[state.activeCatIndex];
+      if (!cat) return;
+
+      const meta = CATEGORY_META[String(cat.letter)] || { bg: '#ffe2d1', tag: 'CHỦ ĐỀ' };
+      $('libBanner').style.background = meta.bg;
+      $('s2GroupTag').textContent = meta.tag;
+      $('s2Title').textContent = cat.name;
+
+      const allItems = cat.items || [];
+      $('s2CountBadge').textContent = `${allItems.length} tranh`;
+
+      document.querySelectorAll('.lib-filter-btn').forEach((btn) => {
+        const isActive = btn.dataset.filter === state.libFilter;
+        btn.className = isActive
+          ? 'lib-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#392416] text-white cursor-pointer'
+          : 'lib-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#695647] border border-[#e8d9c9] cursor-pointer';
+      });
+
+      const q = (state.libSearch || '').trim().toLowerCase();
+      const filtered = allItems.map((it, origIdx) => ({ it, origIdx })).filter(({ it }) => {
+        const isDone = Number(it.stars || 0) > 0 || !!it.savedDataUrl;
+        if (state.libFilter === 'done' && !isDone) return false;
+        if (state.libFilter === 'todo' && isDone) return false;
+        if (q) {
+          const hay = `${it.title || ''} ${it.word || ''} ${it.vietnamese_meaning || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const hasAnyProgress = allItems.some((it) => Number(it.stars || 0) > 0 || !!it.savedDataUrl);
+      $('resetCategoryBtn').style.display = hasAnyProgress ? 'inline-flex' : 'none';
+
+      const grid = $('libGrid');
+      grid.innerHTML = '';
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-3xl border border-[#ede2d4] text-[#695647] font-semibold">Không tìm thấy bức tranh phù hợp.</div>`;
+        return;
+      }
+
+      filtered.forEach(({ it, origIdx }) => {
+        const isDone = Number(it.stars || 0) > 0 || !!it.savedDataUrl;
+        const card = document.createElement('div');
+        card.className = `lib-card ${isDone ? 'is-done' : ''}`;
+
+        const previewBox = document.createElement('div');
+        previewBox.className = 'lib-preview-box';
+
+        if (it.savedDataUrl) {
+          const img = document.createElement('img');
+          img.src = resolveAssetUrl(it.savedDataUrl);
+          img.alt = it.title || it.word;
+          previewBox.appendChild(img);
+        } else if (it.line_art_url) {
+          const img = document.createElement('img');
+          img.src = resolveAssetUrl(it.line_art_url);
+          img.alt = it.title || it.word;
+          previewBox.appendChild(img);
+        } else if (it.svg_content) {
+          const blob = new Blob([it.svg_content], { type: 'image/svg+xml' });
+          const img = document.createElement('img');
+          img.src = URL.createObjectURL(blob);
+          img.alt = it.title || it.word;
+          previewBox.appendChild(img);
+        } else {
+          previewBox.innerHTML = `<div class="text-4xl font-bold text-[#695647]">🎨</div>`;
+        }
+
+        if (isDone) {
+          const resetBtn = document.createElement('button');
+          resetBtn.className = 'lib-card-reset';
+          resetBtn.title = 'Xóa màu đã tô, đưa về tranh trắng';
+          resetBtn.textContent = '🗑️';
+          resetBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            resetItemProgress(it);
+          });
+          card.appendChild(resetBtn);
+        }
+
+        card.appendChild(previewBox);
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'font-bold text-base sm:text-lg text-[#392416] text-center truncate w-full';
+        titleEl.textContent = it.title || it.vietnamese_meaning || it.word;
+        card.appendChild(titleEl);
+
+        const wordRow = document.createElement('div');
+        wordRow.className = 'flex items-center justify-center gap-1.5 text-xs text-[#695647] font-semibold';
+        const showEng = it.word && it.word.toLowerCase() !== (it.title || '').toLowerCase();
+        wordRow.innerHTML = showEng ? `<span>${it.word}</span>` : '';
+        const spk = document.createElement('button');
+        spk.className = 'bg-[#faf5ec] border border-[#e8d9c9] rounded-full px-2 py-0.5 text-xs cursor-pointer hover:bg-amber-100';
+        spk.textContent = '🔊';
+        spk.title = 'Nghe phát âm';
+        spk.addEventListener('click', (e) => {
+          e.stopPropagation();
+          speakItem(it);
+        });
+        wordRow.appendChild(spk);
+        card.appendChild(wordRow);
+
+        const statusEl = document.createElement('div');
+        statusEl.className = isDone
+          ? 'text-xs font-extrabold text-[#1e5e32] bg-[#dff3d8] px-3 py-0.5 rounded-full'
+          : 'text-xs font-bold text-[#695647]';
+        statusEl.textContent = isDone ? '⭐ Đã tô' : 'Chưa tô';
+        card.appendChild(statusEl);
+
+        card.addEventListener('click', () => {
+          playPop();
+          openStudio(origIdx);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.lib-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        playPop();
+        state.libFilter = btn.dataset.filter;
+        renderLibrary();
+      });
+    });
+
+    $('libSearchInput').addEventListener('input', (e) => {
+      state.libSearch = e.target.value;
+      renderLibrary();
+    });
+
+    $('s2BackBtn').addEventListener('click', () => {
+      playPop();
+      showScreen(1);
+    });
+
+    // =====================================================
+    // RESET PROGRESS
+    // =====================================================
+    async function resetItemProgress(item) {
+      if (!item) return;
+      if (!confirm(`Xóa toàn bộ nét đã tô của "${item.title || item.word}" và đưa về tranh trắng ban đầu?`)) return;
+
+      item.stars = 0;
+      item.savedDataUrl = null;
+      item.rawColorLayerUrl = null;
+
+      const pMap = readLocalProgress();
+      delete pMap[item.id];
+      writeLocalProgress(pMap);
+
+      if (!isFileMode) {
+        try {
+          await fetch(`/api/public/progress/${item.id}?learner_id=${encodeURIComponent(state.learnerId)}`, { method: 'DELETE' });
+        } catch (e) {}
+      }
+
+      playPop();
+      showToast('Đã đưa tranh về trạng thái ban đầu!');
+      renderLibrary();
+      renderMenuGrid();
+    }
+
+    $('resetCategoryBtn').addEventListener('click', async () => {
+      const cat = state.categories[state.activeCatIndex];
+      if (!cat) return;
+      if (!confirm(`Xóa màu đã tô của toàn bộ tranh trong "${cat.name}"?`)) return;
+
+      const pMap = readLocalProgress();
+      (cat.items || []).forEach((it) => {
+        it.stars = 0;
+        it.savedDataUrl = null;
+        it.rawColorLayerUrl = null;
+        delete pMap[it.id];
+      });
+      writeLocalProgress(pMap);
+
+      if (!isFileMode) {
+        try {
+          await fetch(`/api/public/progress?learner_id=${encodeURIComponent(state.learnerId)}&category_id=${encodeURIComponent(cat.id)}`, { method: 'DELETE' });
+        } catch (e) {}
+      }
+
+      playPop();
+      showToast(`Đã xóa nét tô của chủ đề ${cat.name}!`);
+      renderLibrary();
+      renderMenuGrid();
+    });
+
+    // =====================================================
+    // SCREEN 3: COLORING STUDIO
+    // =====================================================
+    function buildPaletteUI() {
+      const grid = $('paletteGrid');
+      grid.innerHTML = '';
+
+      FIGMA_SWATCHES.forEach((sw) => {
+        const btn = document.createElement('button');
+        btn.className = `swatch-tile ${state.color.toUpperCase() === sw.hex.toUpperCase() ? 'active' : ''}`;
+        btn.dataset.hex = sw.hex;
+        btn.innerHTML = `
+          <div class="swatch-dot" style="background:${sw.hex};"></div>
+          <span class="font-bold text-[11px] leading-tight text-[#392416] whitespace-nowrap">${sw.name}</span>
+        `;
+        btn.addEventListener('click', () => {
+          playPop();
+          selectColor(sw.hex, sw.name);
+        });
+        grid.appendChild(btn);
+      });
+
+      const customBtn = document.createElement('div');
+      customBtn.className = 'swatch-tile';
+      customBtn.id = 'rainbowSwatchTile';
+      customBtn.title = 'Tự chọn màu bất kỳ';
+      customBtn.innerHTML = `
+        <div class="swatch-dot rainbow-dot"></div>
+        <span class="font-bold text-[11px] leading-tight text-[#392416] whitespace-nowrap">Tùy chọn</span>
+        <input type="color" id="customColorInput" value="#FF8800" aria-label="Chọn màu bất kỳ" />
+      `;
+      customBtn.querySelector('#customColorInput').addEventListener('input', (e) => {
+        selectColor(e.target.value, 'Màu tự chọn');
+      });
+      grid.appendChild(customBtn);
+    }
+
+    function selectColor(hex, name) {
+      state.color = hex;
+      state.colorName = name || hex;
+      if (state.tool === 'eraser') setTool('pencil');
+      $('activeColorCircle').style.background = hex;
+      $('activeColorName').textContent = state.colorName;
+
+      document.querySelectorAll('.swatch-tile[data-hex]').forEach((el) => {
+        el.classList.toggle('active', el.dataset.hex.toUpperCase() === hex.toUpperCase());
+      });
+    }
+
+    function setTool(tool) {
+      state.tool = tool;
+      document.querySelectorAll('.tool-chip').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tool === tool);
+      });
+      $('modeBadgeToggle').textContent = tool === 'fill'
+        ? '🎨 CHẠM NỀN ĐỂ TÔ'
+        : (tool === 'eraser' ? '🧽 ĐANG TẨY' : '✏️ VẼ NÉT BÚT');
+      colorCanvas.style.cursor = tool === 'fill' ? 'cell' : 'crosshair';
+    }
+
+    document.querySelectorAll('.tool-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        playPop();
+        setTool(btn.dataset.tool);
+      });
+    });
+
+    $('modeBadgeToggle').addEventListener('click', () => {
+      playPop();
+      setTool(state.tool === 'fill' ? 'pencil' : 'fill');
+    });
+
+    document.querySelectorAll('.size-dot').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        playPop();
+        state.brushSize = Number(btn.dataset.size || 18);
+        document.querySelectorAll('.size-dot').forEach((d) => {
+          d.className = d === btn
+            ? 'size-dot w-7 h-7 rounded-full bg-sky-100 ring-2 ring-[#10426b] flex items-center justify-center cursor-pointer'
+            : 'size-dot w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center cursor-pointer';
+        });
+      });
+    });
+
+    function updateStudioSettingButtons() {
+      $('toggleGridBtn').textContent = `Lưới: ${state.gridEnabled ? 'Bật' : 'Tắt'}`;
+      $('toggleSoundBtn').textContent = `Âm thanh: ${state.soundEnabled ? 'Bật' : 'Tắt'}`;
+      $('canvasStage').classList.toggle('grid-bg', state.gridEnabled);
+    }
+
+    $('toggleGridBtn').addEventListener('click', () => {
+      state.gridEnabled = !state.gridEnabled;
+      updateStudioSettingButtons();
+      playPop();
+    });
+
+    $('toggleSoundBtn').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      updateStudioSettingButtons();
+      playPop();
+    });
+
+    function applyZoom() {
+      const tr = `scale(${state.zoomLevel})`;
+      colorCanvas.style.transform = tr;
+      lineArtCanvas.style.transform = tr;
+      fxCanvas.style.transform = tr;
+      $('zoomResetBtn').textContent = `${Math.round(state.zoomLevel * 100)}%`;
+    }
+
+    $('zoomInBtn').addEventListener('click', () => { state.zoomLevel = Math.min(2.2, +(state.zoomLevel + 0.2).toFixed(1)); applyZoom(); });
+    $('zoomOutBtn').addEventListener('click', () => { state.zoomLevel = Math.max(0.8, +(state.zoomLevel - 0.2).toFixed(1)); applyZoom(); });
+    $('zoomResetBtn').addEventListener('click', () => { state.zoomLevel = 1; applyZoom(); });
+
+    function openStudio(itemIdx) {
+      state.activeItemIndex = itemIdx;
+      state.zoomLevel = 1;
+      state.undoStack = [];
+      state.redoStack = [];
+      state.hasPaintedSinceOpen = false;
+      updateHistoryBtns();
+
+      const cat = state.categories[state.activeCatIndex];
+      const item = (cat && cat.items) ? cat.items[itemIdx] : null;
+      if (!item) return;
+
+      $('s3TopCatTitle').textContent = `Tô màu · ${cat.name}`;
+      $('studioArtTitle').textContent = item.title || item.vietnamese_meaning || item.word;
+      $('studioEngWord').textContent = item.word || '';
+      $('studioIpa').textContent = item.ipa || '';
+
+      showScreen(3);
+      applyZoom();
+      setTimeout(() => speakItem(item), 350);
+    }
+
+    $('speakWordBtn').addEventListener('click', () => {
+      const cat = state.categories[state.activeCatIndex];
+      const item = cat && cat.items[state.activeItemIndex];
+      if (item) speakItem(item);
+    });
+
+    function resizeStudioCanvases() {
+      const stage = $('canvasStage');
+      const rect = stage.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pw = Math.floor(rect.width * dpr);
+      const ph = Math.floor(rect.height * dpr);
+
+      if (colorCanvas.width === pw && colorCanvas.height === ph && state.canvasSize.w === rect.width) {
+        renderActiveArtwork();
+        return;
+      }
+
+      let prevImg = null;
+      if (colorCanvas.width > 0 && colorCanvas.height > 0 && state.undoStack.length > 0) {
+        prevImg = document.createElement('canvas');
+        prevImg.width = colorCanvas.width;
+        prevImg.height = colorCanvas.height;
+        prevImg.getContext('2d').drawImage(colorCanvas, 0, 0);
+      }
+
+      [colorCanvas, lineArtCanvas, fxCanvas].forEach((c) => { c.width = pw; c.height = ph; });
+      state.canvasSize = { w: rect.width, h: rect.height, dpr };
+
+      colorCtx.setTransform(1, 0, 0, 1, 0, 0);
+      colorCtx.fillStyle = '#ffffff';
+      colorCtx.fillRect(0, 0, pw, ph);
+      if (prevImg) colorCtx.drawImage(prevImg, 0, 0, pw, ph);
+
+      renderActiveArtwork(!!prevImg);
+    }
+
+    window.addEventListener('resize', () => {
+      if (state.currentScreen === 3) {
+        clearTimeout(window._rzT);
+        window._rzT = setTimeout(resizeStudioCanvases, 140);
+      }
+    });
+
+    function renderActiveArtwork(skipColorReset = false) {
+      const cat = state.categories[state.activeCatIndex];
+      const item = cat && cat.items[state.activeItemIndex];
+      if (!item) return;
+
+      const { w, h, dpr } = state.canvasSize;
+      const pw = colorCanvas.width;
+      const ph = colorCanvas.height;
+
+      lineCtx.setTransform(1, 0, 0, 1, 0, 0);
+      lineCtx.clearRect(0, 0, pw, ph);
+
+      if (!skipColorReset) {
+        colorCtx.setTransform(1, 0, 0, 1, 0, 0);
+        colorCtx.fillStyle = '#ffffff';
+        colorCtx.fillRect(0, 0, pw, ph);
+      }
+
+      const drawCenteredImage = (url) => {
+        const resolved = resolveAssetUrl(url);
+        const img = new Image();
+        if (resolved.startsWith('http://') || resolved.startsWith('https://')) {
+          img.crossOrigin = 'anonymous';
+        }
+        img.onload = () => {
+          const pad = Math.min(w, h) * 0.08;
+          const availW = (w - pad * 2) * dpr;
+          const availH = (h - pad * 2) * dpr;
+          const nw = img.naturalWidth || 400;
+          const nh = img.naturalHeight || 400;
+          const scale = Math.min(availW / nw, availH / nh);
+          const dw = nw * scale;
+          const dh = nh * scale;
+          const dx = (pw - dw) / 2;
+          const dy = (ph - dh) / 2;
+          lineCtx.setTransform(1, 0, 0, 1, 0, 0);
+          lineCtx.clearRect(0, 0, pw, ph);
+          lineCtx.drawImage(img, dx, dy, dw, dh);
+        };
+        img.src = resolved;
+      };
+
+      if (item.line_art_url) {
+        drawCenteredImage(item.line_art_url);
+      } else if (item.svg_content) {
+        const blob = new Blob([item.svg_content], { type: 'image/svg+xml' });
+        drawCenteredImage(URL.createObjectURL(blob));
+      }
+
+      if (!skipColorReset && (item.rawColorLayerUrl || item.savedDataUrl)) {
+        const resolvedRestore = resolveAssetUrl(item.rawColorLayerUrl || item.savedDataUrl);
+        const restoreImg = new Image();
+        if (resolvedRestore.startsWith('http://') || resolvedRestore.startsWith('https://')) {
+          restoreImg.crossOrigin = 'anonymous';
+        }
+        restoreImg.onload = () => {
+          colorCtx.setTransform(1, 0, 0, 1, 0, 0);
+          colorCtx.drawImage(restoreImg, 0, 0, pw, ph);
+          pushHistorySnapshot();
+        };
+        restoreImg.src = resolvedRestore;
+      } else if (!skipColorReset && state.undoStack.length === 0) {
+        pushHistorySnapshot();
+      }
+    }
+
+    function pushHistorySnapshot() {
+      try {
+        const snap = colorCtx.getImageData(0, 0, colorCanvas.width, colorCanvas.height);
+        state.undoStack.push(snap);
+        if (state.undoStack.length > 22) state.undoStack.shift();
+        state.redoStack = [];
+        updateHistoryBtns();
+      } catch (e) {}
+    }
+
+    function updateHistoryBtns() {
+      $('undoBtn').disabled = state.undoStack.length <= 1;
+      $('redoBtn').disabled = state.redoStack.length === 0;
+    }
+
+    $('undoBtn').addEventListener('click', () => {
+      if (state.undoStack.length <= 1) return;
+      state.redoStack.push(state.undoStack.pop());
+      colorCtx.putImageData(state.undoStack[state.undoStack.length - 1], 0, 0);
+      updateHistoryBtns();
+      playPop();
+    });
+
+    $('redoBtn').addEventListener('click', () => {
+      if (state.redoStack.length === 0) return;
+      const next = state.redoStack.pop();
+      state.undoStack.push(next);
+      colorCtx.putImageData(next, 0, 0);
+      updateHistoryBtns();
+      playPop();
+    });
+
+    function hexToRgb(hex) {
+      let h = (hex || '#000000').replace('#', '');
+      if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+      const n = parseInt(h, 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+
+    function floodFillAt(px, py, hexColor) {
+      const w = colorCanvas.width;
+      const h = colorCanvas.height;
+      const sx = Math.floor(px);
+      const sy = Math.floor(py);
+      if (sx < 0 || sx >= w || sy < 0 || sy >= h) return false;
+
+      let lineData;
+      try {
+        lineData = lineCtx.getImageData(0, 0, w, h).data;
+      } catch (e) {
+        colorCtx.fillStyle = hexColor;
+        colorCtx.fillRect(0, 0, w, h);
+        return true;
+      }
+
+      const isWall = (idx) => {
+        const a = lineData[idx + 3];
+        if (a < 48) return false;
+        const lum = 0.299 * lineData[idx] + 0.587 * lineData[idx + 1] + 0.114 * lineData[idx + 2];
+        return lum < 175;
+      };
+
+      const startPos = sy * w + sx;
+      if (isWall(startPos * 4)) return false;
+
+      const cImg = colorCtx.getImageData(0, 0, w, h);
+      const cData = cImg.data;
+      const tr = cData[startPos * 4];
+      const tg = cData[startPos * 4 + 1];
+      const tb = cData[startPos * 4 + 2];
+      const [fr, fg, fb] = hexToRgb(hexColor);
+
+      if (Math.abs(tr - fr) < 4 && Math.abs(tg - fg) < 4 && Math.abs(tb - fb) < 4) return false;
+
+      const tol = 36;
+      const matchColor = (p) => {
+        const i = p * 4;
+        return (
+          Math.abs(cData[i] - tr) <= tol &&
+          Math.abs(cData[i + 1] - tg) <= tol &&
+          Math.abs(cData[i + 2] - tb) <= tol
+        );
+      };
+
+      const visited = new Uint8Array(w * h);
+      const stack = new Int32Array(w * h);
+      let top = 0;
+      stack[top++] = startPos;
+      visited[startPos] = 1;
+
+      while (top > 0) {
+        const cur = stack[--top];
+        const cx = cur % w;
+        const cy = (cur - cx) / w;
+        const ci = cur * 4;
+
+        cData[ci] = fr;
+        cData[ci + 1] = fg;
+        cData[ci + 2] = fb;
+        cData[ci + 3] = 255;
+
+        const nbs = [];
+        if (cx > 0) nbs.push(cur - 1);
+        if (cx < w - 1) nbs.push(cur + 1);
+        if (cy > 0) nbs.push(cur - w);
+        if (cy < h - 1) nbs.push(cur + w);
+
+        for (let k = 0; k < nbs.length; k++) {
+          const nb = nbs[k];
+          if (visited[nb]) continue;
+          visited[nb] = 1;
+          const ni = nb * 4;
+          if (isWall(ni)) {
+            cData[ni] = fr;
+            cData[ni + 1] = fg;
+            cData[ni + 2] = fb;
+            cData[ni + 3] = 255;
+            continue;
+          }
+          if (matchColor(nb)) stack[top++] = nb;
+        }
+      }
+
+      colorCtx.putImageData(cImg, 0, 0);
+      return true;
+    }
+
+    function getCanvasPixelPoint(e) {
+      const rect = colorCanvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * colorCanvas.width,
+        y: ((e.clientY - rect.top) / rect.height) * colorCanvas.height
+      };
+    }
+
+    function drawSegment(p1, p2) {
+      const dpr = state.canvasSize.dpr || 1;
+      const isEraser = state.tool === 'eraser';
+      const strokeW = (state.tool === 'brush' ? state.brushSize * 1.45 : state.brushSize) * dpr;
+
+      colorCtx.save();
+      colorCtx.lineCap = 'round';
+      colorCtx.lineJoin = 'round';
+      colorCtx.lineWidth = strokeW;
+      colorCtx.strokeStyle = isEraser ? '#ffffff' : state.color;
+      colorCtx.globalAlpha = state.tool === 'brush' ? 0.92 : 1.0;
+
+      colorCtx.beginPath();
+      colorCtx.moveTo(p1.x, p1.y);
+      colorCtx.lineTo(p2.x, p2.y);
+      colorCtx.stroke();
+      colorCtx.restore();
+    }
+
+    colorCanvas.addEventListener('pointerdown', (e) => {
+      if (state.currentScreen !== 3) return;
+      if (state.activePointerId !== null && state.activePointerId !== e.pointerId) return;
+      e.preventDefault();
+
+      state.activePointerId = e.pointerId;
+      try { colorCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+
+      const pt = getCanvasPixelPoint(e);
+      if (state.tool === 'fill') {
+        const changed = floodFillAt(pt.x, pt.y, state.color);
+        if (changed) {
+          state.hasPaintedSinceOpen = true;
+          pushHistorySnapshot();
+          playPop();
+        }
+        state.activePointerId = null;
+        return;
+      }
+
+      state.isDrawing = true;
+      state.lastPoint = pt;
+      document.body.classList.add('is-drawing-active');
+      drawSegment(pt, { x: pt.x + 0.01, y: pt.y + 0.01 });
+      state.hasPaintedSinceOpen = true;
+    });
+
+    colorCanvas.addEventListener('pointermove', (e) => {
+      if (!state.isDrawing || e.pointerId !== state.activePointerId) return;
+      e.preventDefault();
+      const pt = getCanvasPixelPoint(e);
+      drawSegment(state.lastPoint, pt);
+      state.lastPoint = pt;
+    });
+
+    function finishStroke(e) {
+      if (e.pointerId !== state.activePointerId) return;
+      state.activePointerId = null;
+      document.body.classList.remove('is-drawing-active');
+      if (state.isDrawing) {
+        state.isDrawing = false;
+        state.lastPoint = null;
+        pushHistorySnapshot();
+      }
+    }
+
+    colorCanvas.addEventListener('pointerup', finishStroke);
+    colorCanvas.addEventListener('pointercancel', finishStroke);
+
+    $('clearColorBtn').addEventListener('click', () => {
+      if (!confirm('Xóa toàn bộ màu đã tô trên tranh này?')) return;
+      colorCtx.setTransform(1, 0, 0, 1, 0, 0);
+      colorCtx.fillStyle = '#ffffff';
+      colorCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
+      state.hasPaintedSinceOpen = false;
+      pushHistorySnapshot();
+      playPop();
+      showToast('Đã xóa màu về nền trắng!');
+    });
+
+    function exportCompositedDataUrl() {
+      const out = document.createElement('canvas');
+      out.width = colorCanvas.width;
+      out.height = colorCanvas.height;
+      const octx = out.getContext('2d');
+      octx.fillStyle = '#ffffff';
+      octx.fillRect(0, 0, out.width, out.height);
+      octx.drawImage(colorCanvas, 0, 0);
+      octx.drawImage(lineArtCanvas, 0, 0);
+      return out.toDataURL('image/png');
+    }
+
+    function downloadArtworkPng() {
+      const cat = state.categories[state.activeCatIndex];
+      const item = cat && cat.items[state.activeItemIndex];
+      const name = (item && (item.title || item.word)) ? (item.title || item.word).replace(/\s+/g, '_') : 'tranh_to_mau';
+      const dataUrl = exportCompositedDataUrl();
+
+      $('flashOverlay').classList.add('flash');
+      setTimeout(() => $('flashOverlay').classList.remove('flash'), 260);
+      playPop();
+
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `color_learn_${name}.png`;
+      a.click();
+      showToast('Đã tải ảnh PNG về máy!');
+    }
+
+    $('cameraBtn').addEventListener('click', downloadArtworkPng);
+    $('s4DownloadBtn').addEventListener('click', downloadArtworkPng);
+
+    async function persistCurrentWork(stars = 3, markCompleted = true) {
+      const cat = state.categories[state.activeCatIndex];
+      const item = cat && cat.items[state.activeItemIndex];
+      if (!item) return null;
+
+      let compositeUrl = '';
+      let rawUrl = '';
+      try {
+        compositeUrl = exportCompositedDataUrl();
+        rawUrl = colorCanvas.toDataURL('image/png');
+      } catch (e) {}
+
+      item.stars = Math.max(Number(item.stars || 0), stars);
+      if (compositeUrl) item.savedDataUrl = compositeUrl;
+      if (rawUrl) item.rawColorLayerUrl = rawUrl;
+
+      const pMap = readLocalProgress();
+      pMap[item.id] = {
+        stars: item.stars,
+        savedDataUrl: item.savedDataUrl,
+        rawColorLayerUrl: item.rawColorLayerUrl
+      };
+      writeLocalProgress(pMap);
+
+      if (!isFileMode) {
+        try {
+          await fetch('/api/public/progress', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              learner_id: state.learnerId,
+              image_id: item.id,
+              vocabulary_id: item.vocabulary_id || item.id,
+              category_id: cat.id,
+              stars: item.stars,
+              completed: markCompleted,
+              completed_image_data_url: compositeUrl || null,
+              raw_color_data_url: rawUrl || null
+            })
+          });
+        } catch (e) {}
+      }
+
+      return compositeUrl;
+    }
+
+    $('s3BackBtn').addEventListener('click', async () => {
+      playPop();
+      if (state.hasPaintedSinceOpen) {
+        const cat = state.categories[state.activeCatIndex];
+        const item = cat && cat.items[state.activeItemIndex];
+        const prevStars = item ? Number(item.stars || 0) : 0;
+        await persistCurrentWork(Math.max(prevStars, 1), prevStars >= 3);
+      }
+      showScreen(2);
+    });
+
+    $('finishBtn').addEventListener('click', async () => {
+      const cat = state.categories[state.activeCatIndex];
+      const item = cat && cat.items[state.activeItemIndex];
+      if (!item) return;
+
+      const resultUrl = await persistCurrentWork(3, true);
+      $('s4TopTitle').textContent = `Hoàn tất · ${item.title || item.word}`;
+      $('s4CardTitle').textContent = `${item.title || item.word}${item.word ? ' · ' + item.word : ''}`;
+      $('s4ResultImg').src = resultUrl || resolveAssetUrl(item.line_art_url || '');
+
+      playCelebrate();
+      showScreen(4);
+      speakItem(item);
+    });
+
+    $('s4BackBtn').addEventListener('click', () => { playPop(); showScreen(2); });
+    $('chooseAnotherBtn').addEventListener('click', () => { playPop(); showScreen(2); });
+    $('backHomeBtn').addEventListener('click', () => { playPop(); showScreen(1); });
+    $('s4SpeakBtn').addEventListener('click', () => {
+      const cat = state.categories[state.activeCatIndex];
+      const item = cat && cat.items[state.activeItemIndex];
+      if (item) speakItem(item);
+    });
+
+    function initRealtimeSync() {
+      if (isFileMode || !('EventSource' in window)) return;
+      try {
+        const ev = new EventSource('/api/events');
+        ev.onmessage = (e) => {
+          try {
+            const msg = JSON.parse(e.data);
+            if (msg && msg.type && msg.type !== 'connected' && msg.type !== 'progress_updated') {
+              loadData(true);
+            }
+          } catch (err) {}
+        };
+      } catch (e) {}
+    }
+
+    (async function init() {
+      buildPaletteUI();
+      selectColor('#415C83', 'Xanh lam');
+      setTool('pencil');
+      updateStudioSettingButtons();
+      await loadData(false);
+      initRealtimeSync();
+
+      if (!localStorage.getItem('cl_v2_intro_done')) {
+        state.onboardStep = 0;
+        showScreen(0);
+      } else {
+        showScreen(1);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "Color & Learn",
+  "short_name": "Color & Learn",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffdf7",
+  "theme_color": "#4f46e5",
+  "orientation": "any",
+  "icons": []
+}

@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color & Learn - Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #f1f5f9; }
+    .nav-item.active { background: #4f46e5; color: #ffffff; }
+    .modal-backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-indigo-50 via-white to-rose-50">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-100 p-8">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-600 text-white text-2xl font-black mb-3">🎨</div>
+        <h1 class="text-2xl font-extrabold text-slate-900">Color & Learn Admin</h1>
+        <p class="text-sm text-slate-500 mt-1">Sign in to manage vocabulary, coloring pages & progress</p>
+      </div>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Username</label>
+          <input id="loginUser" type="text" required value="admin" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Password</label>
+          <input id="loginPass" type="password" required value="admin123" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div id="loginError" class="hidden text-sm text-rose-600 font-semibold bg-rose-50 p-2.5 rounded-xl"></div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition shadow-md">Sign In</button>
+      </form>
+      <div class="mt-5 text-center">
+        <a href="/" class="text-xs font-semibold text-indigo-600 hover:underline">← Back to Kids Website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ADMIN SHELL -->
+  <div id="adminShell" class="hidden min-h-screen flex flex-col md:flex-row">
+    <!-- Sidebar -->
+    <aside class="w-full md:w-64 bg-slate-900 text-slate-300 flex flex-col flex-shrink-0">
+      <div class="p-5 flex items-center justify-between border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🎨</span>
+          <span class="font-extrabold text-white text-lg">Color & Learn</span>
+        </div>
+        <button id="mobileMenuBtn" class="md:hidden text-slate-400 hover:text-white">☰</button>
+      </div>
+      <nav id="sidebarNav" class="p-3 space-y-1 flex-1 hidden md:block">
+        <a href="/admin/dashboard" data-route="dashboard" class="nav-item flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-800 transition">📊 Dashboard</a>
+        <a href="/admin/categories" data-route="categories" class="nav-item flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-800 transition">🔤 Categories</a>
+        <a href="/admin/words" data-route="words" class="nav-item flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-800 transition">📖 Vocabulary</a>
+        <a href="/admin/images" data-route="images" class="nav-item flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-800 transition">🖼️ Coloring Images</a>
+        <a href="/admin/progress" data-route="progress" class="nav-item flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-800 transition">⭐ Learner Progress</a>
+        <a href="/admin/settings" data-route="settings" class="nav-item flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-800 transition">⚙️ Settings & Media</a>
+      </nav>
+      <div class="p-4 border-t border-slate-800 flex items-center justify-between text-xs">
+        <div>
+          <div id="adminName" class="font-bold text-white">Admin</div>
+          <div id="adminRole" class="text-slate-400 uppercase">admin</div>
+        </div>
+        <button id="logoutBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-white font-semibold transition">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+        <h2 id="pageTitle" class="text-xl font-extrabold text-slate-800">Dashboard</h2>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Sync Active
+          </span>
+          <a href="/" target="_blank" class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-100 text-xs font-bold transition">Open Kids App ↗</a>
+        </div>
+      </header>
+
+      <main id="mainContent" class="p-6 flex-1 overflow-y-auto"></main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="adminToast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity z-50"></div>
+
+  <!-- Modal Container -->
+  <div id="modalContainer" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div id="modalBody" class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6"></div>
+  </div>
+
+  <script>
+    let currentUser = null;
+    let currentRoute = 'dashboard';
+    let cache = { categories: [], vocabulary: [], images: [], progress: [], media: [], settings: {} };
+
+    function toast(msg) {
+      const el = document.getElementById('adminToast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      setTimeout(() => el.classList.add('opacity-0'), 2400);
+    }
+
+    function openModal(html) {
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modalContainer').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('modalContainer').classList.add('hidden');
+    }
+    document.getElementById('modalContainer').addEventListener('click', (e) => {
+      if (e.target.id === 'modalContainer') closeModal();
+    });
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, opts);
+      if (res.status === 401) {
+        navigate('/admin/login');
+        throw new Error('Unauthorized');
+      }
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.detail?.message || err.detail || 'Request failed');
+      }
+      return res.json();
+    }
+
+    function navigate(path) {
+      history.pushState({}, '', path);
+      handleRoute();
+    }
+
+    document.querySelectorAll('#sidebarNav a').forEach(a => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigate(a.getAttribute('href'));
+      });
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('sidebarNav').classList.toggle('hidden');
+    });
+
+    async function checkAuth() {
+      try {
+        const res = await fetch('/api/admin/me');
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data.user;
+      } catch { return null; }
+    }
+
+    async function handleRoute() {
+      const path = window.location.pathname;
+      if (path === '/admin/login') {
+        document.getElementById('loginView').classList.remove('hidden');
+        document.getElementById('adminShell').classList.add('hidden');
+        return;
+      }
+
+      if (!currentUser) {
+        currentUser = await checkAuth();
+        if (!currentUser) {
+          history.replaceState({}, '', '/admin/login');
+          document.getElementById('loginView').classList.remove('hidden');
+          document.getElementById('adminShell').classList.add('hidden');
+          return;
+        }
+      }
+
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('adminShell').classList.remove('hidden');
+      document.getElementById('adminName').textContent = currentUser.display_name;
+      document.getElementById('adminRole').textContent = currentUser.role;
+
+      const route = path.replace('/admin/', '').replace('/admin', '') || 'dashboard';
+      currentRoute = route;
+      document.querySelectorAll('#sidebarNav a').forEach(a => {
+        a.classList.toggle('active', a.dataset.route === route);
+      });
+
+      const titles = {
+        dashboard: 'Dashboard Overview',
+        categories: 'Categories Management',
+        words: 'Vocabulary Management',
+        images: 'Coloring Images & Region Editor',
+        progress: 'Learners & Progress',
+        settings: 'System Settings & Media Library'
+      };
+      document.getElementById('pageTitle').textContent = titles[route] || 'Dashboard';
+
+      if (route === 'dashboard') await renderDashboard();
+      else if (route === 'categories') await renderCategories();
+      else if (route === 'words') await renderWords();
+      else if (route === 'images') await renderImages();
+      else if (route === 'progress') await renderProgress();
+      else if (route === 'settings') await renderSettings();
+      else await renderDashboard();
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('loginError');
+      errEl.classList.add('hidden');
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('loginUser').value,
+            password: document.getElementById('loginPass').value
+          })
+        });
+        if (!res.ok) throw new Error('Invalid username or password');
+        const data = await res.json();
+        currentUser = data.user;
+        navigate('/admin/dashboard');
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await fetch('/api/admin/logout', { method: 'POST' });
+      currentUser = null;
+      navigate('/admin/login');
+    });
+
+    // ==========================================
+    // 1. DASHBOARD OVERVIEW
+    // ==========================================
+    async function renderDashboard() {
+      const data = await api('/api/admin/stats');
+      const s = data.summary;
+      const mc = document.getElementById('mainContent');
+      mc.innerHTML = `
+        <div class="grid grid-cols-2 lg:grid-cols-6 gap-4 mb-6">
+          ${statCard('Categories', s.total_categories, '🔤', 'bg-indigo-50 text-indigo-600')}
+          ${statCard('Vocabulary', s.total_words, '📖', 'bg-emerald-50 text-emerald-600')}
+          ${statCard('Coloring Pages', s.total_images, '🖼️', 'bg-amber-50 text-amber-600')}
+          ${statCard('Pending Publish', s.pending_images, '⏳', 'bg-rose-50 text-rose-600')}
+          ${statCard('Learners', s.total_learners, '👧', 'bg-sky-50 text-sky-600')}
+          ${statCard('Completions', s.total_completions, '⭐', 'bg-purple-50 text-purple-600')}
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="font-bold text-slate-700 mb-3">Daily Learning Activity</h3>
+            <canvas id="dailyChart" height="160"></canvas>
+          </div>
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="font-bold text-slate-700 mb-3">Most Popular Words</h3>
+            <canvas id="wordsChart" height="160"></canvas>
+          </div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+          <h3 class="font-bold text-slate-700 mb-3">Recent Activity</h3>
+          <div class="divide-y divide-slate-100 text-sm">
+            ${data.recent_activity.map(a => `
+              <div class="py-2.5 flex items-center justify-between">
+                <div><span class="font-bold text-slate-700">${a.learner_id}</span> — <span class="text-slate-600">${a.detail || a.action_type}</span></div>
+                <span class="text-xs text-slate-400">${a.created_at.slice(0, 16).replace('T', ' ')}</span>
+              </div>
+            `).join('') || '<div class="text-slate-400 py-4">No activity yet.</div>'}
+          </div>
+        </div>
+      `;
+
+      new Chart(document.getElementById('dailyChart'), {
+        type: 'line',
+        data: {
+          labels: data.daily_chart.map(d => d.day),
+          datasets: [{ label: 'Completions', data: data.daily_chart.map(d => d.count), borderColor: '#4f46e5', tension: 0.3, fill: true, backgroundColor: 'rgba(79,70,229,0.1)' }]
+        }
+      });
+      new Chart(document.getElementById('wordsChart'), {
+        type: 'bar',
+        data: {
+          labels: data.top_words.map(w => w.word),
+          datasets: [{ label: 'Learners', data: data.top_words.map(w => w.cnt), backgroundColor: '#10b981', borderRadius: 8 }]
+        }
+      });
+    }
+
+    function statCard(label, val, icon, cls) {
+      return `
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl ${cls} flex items-center justify-center text-xl">${icon}</div>
+          <div><div class="text-2xl font-extrabold text-slate-800">${val}</div><div class="text-xs font-semibold text-slate-400">${label}</div></div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 2. CATEGORIES MANAGEMENT
+    // ==========================================
+    async function renderCategories() {
+      const data = await api('/api/admin/categories');
+      cache.categories = data.categories;
+      const mc = document.getElementById('mainContent');
+      mc.innerHTML = `
+        <div class="flex justify-between items-center mb-4">
+          <p class="text-sm text-slate-500">Manage A–Z letter groups. Picture counts are calculated live from the database.</p>
+          <button onclick="openCategoryModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">+ Add Category</button>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+              <tr><th class="p-4">Letter</th><th class="p-4">Name</th><th class="p-4">Pictures</th><th class="p-4">Order</th><th class="p-4">Status</th><th class="p-4 text-right">Actions</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${cache.categories.map(c => `
+                <tr class="hover:bg-slate-50">
+                  <td class="p-4 font-black text-lg" style="color:${c.letter_color}">${c.letter}</td>
+                  <td class="p-4 font-bold">${c.name}</td>
+                  <td class="p-4 font-semibold text-slate-600">${c.image_count} Pictures</td>
+                  <td class="p-4">${c.display_order}</td>
+                  <td class="p-4">${statusBadge(c.status)}</td>
+                  <td class="p-4 text-right space-x-2">
+                    <button onclick="openCategoryModal(${c.id})" class="text-indigo-600 font-semibold hover:underline">Edit</button>
+                    <button onclick="deleteCategory(${c.id})" class="text-rose-600 font-semibold hover:underline">Delete</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function statusBadge(st) {
+      const map = { published: 'bg-emerald-100 text-emerald-700', draft: 'bg-amber-100 text-amber-700', hidden: 'bg-slate-200 text-slate-600' };
+      return `<span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase ${map[st] || map.draft}">${st}</span>`;
+    }
+
+    window.openCategoryModal = (id = null) => {
+      const c = id ? cache.categories.find(x => x.id === id) : { letter: '', name: '', theme_class: 'cat-theme-green', letter_color: '#5cb80c', title_color: '#85d124', display_order: 0, status: 'published' };
+      openModal(`
+        <h3 class="text-lg font-extrabold mb-4">${id ? 'Edit Category' : 'Add New Category'}</h3>
+        <form id="catForm" class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="text-xs font-bold text-slate-500">Letter (A-Z)</label><input id="cLetter" required maxlength="2" value="${c.letter}" class="w-full px-3 py-2 border rounded-xl" /></div>
+            <div><label class="text-xs font-bold text-slate-500">Name</label><input id="cName" required value="${c.name}" class="w-full px-3 py-2 border rounded-xl" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="text-xs font-bold text-slate-500">Theme</label>
+              <select id="cTheme" class="w-full px-3 py-2 border rounded-xl">
+                ${['cat-theme-green','cat-theme-gold','cat-theme-purple','cat-theme-blue','cat-theme-pink'].map(t => `<option value="${t}" ${c.theme_class===t?'selected':''}>${t}</option>`).join('')}
+              </select>
+            </div>
+            <div><label class="text-xs font-bold text-slate-500">Status</label>
+              <select id="cStatus" class="w-full px-3 py-2 border rounded-xl">
+                ${['published','draft','hidden'].map(s => `<option value="${s}" ${c.status===s?'selected':''}>${s}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="text-xs font-bold text-slate-500">Display Order</label><input id="cOrder" type="number" value="${c.display_order}" class="w-full px-3 py-2 border rounded-xl" /></div>
+            <div><label class="text-xs font-bold text-slate-500">Letter Color</label><input id="cColor" type="color" value="${c.letter_color}" class="w-full h-10 border rounded-xl" /></div>
+          </div>
+          <div class="flex justify-end gap-2 pt-3">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 font-bold text-sm">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm">Save Category</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('catForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          letter: document.getElementById('cLetter').value,
+          name: document.getElementById('cName').value,
+          theme_class: document.getElementById('cTheme').value,
+          status: document.getElementById('cStatus').value,
+          display_order: parseInt(document.getElementById('cOrder').value || 0, 10),
+          letter_color: document.getElementById('cColor').value,
+          title_color: document.getElementById('cColor').value
+        };
+        await api(id ? `/api/admin/categories/${id}` : '/api/admin/categories', {
+          method: id ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        closeModal(); toast('Category saved!'); renderCategories();
+      });
+    };
+
+    window.deleteCategory = async (id) => {
+      if (!confirm('Delete this category and all its words/images?')) return;
+      await api(`/api/admin/categories/${id}`, { method: 'DELETE' });
+      toast('Category deleted'); renderCategories();
+    };
+
+    // ==========================================
+    // 3. VOCABULARY MANAGEMENT
+    // ==========================================
+    async function renderWords() {
+      const [vData, cData] = await Promise.all([api('/api/admin/vocabulary'), api('/api/admin/categories')]);
+      cache.vocabulary = vData.vocabulary; cache.categories = cData.categories;
+      const mc = document.getElementById('mainContent');
+      mc.innerHTML = `
+        <div class="flex flex-wrap gap-3 justify-between items-center mb-4">
+          <div class="flex gap-2">
+            <input id="wordSearch" placeholder="Search word..." class="px-3 py-2 rounded-xl border bg-white text-sm" />
+            <select id="wordCatFilter" class="px-3 py-2 rounded-xl border bg-white text-sm">
+              <option value="">All Categories</option>
+              ${cache.categories.map(c => `<option value="${c.id}">${c.letter} - ${c.name}</option>`).join('')}
+            </select>
+          </div>
+          <button onclick="openWordModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">+ Add Word</button>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+              <tr><th class="p-4">Word</th><th class="p-4">IPA</th><th class="p-4">Vietnamese</th><th class="p-4">Category</th><th class="p-4">Status</th><th class="p-4 text-right">Actions</th></tr>
+            </thead>
+            <tbody id="wordsTbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      `;
+      const drawRows = () => {
+        const q = document.getElementById('wordSearch').value.toLowerCase();
+        const cf = document.getElementById('wordCatFilter').value;
+        const filtered = cache.vocabulary.filter(v => (!q || v.word.toLowerCase().includes(q) || v.vietnamese_meaning.toLowerCase().includes(q)) && (!cf || String(v.category_id) === cf));
+        document.getElementById('wordsTbody').innerHTML = filtered.map(v => `
+          <tr class="hover:bg-slate-50">
+            <td class="p-4 font-bold text-slate-800">${v.word} <button onclick="previewSpeech('${v.word}')" title="Test Pronunciation" class="ml-1 text-indigo-500">🔊</button></td>
+            <td class="p-4 text-slate-500">${v.ipa}</td>
+            <td class="p-4">${v.vietnamese_meaning}</td>
+            <td class="p-4 font-bold">${v.category_letter}</td>
+            <td class="p-4">${statusBadge(v.status)}</td>
+            <td class="p-4 text-right space-x-2">
+              <button onclick="openWordModal(${v.id})" class="text-indigo-600 font-semibold hover:underline">Edit</button>
+              <button onclick="deleteWord(${v.id})" class="text-rose-600 font-semibold hover:underline">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+      };
+      document.getElementById('wordSearch').addEventListener('input', drawRows);
+      document.getElementById('wordCatFilter').addEventListener('change', drawRows);
+      drawRows();
+    }
+
+    window.previewSpeech = (word) => {
+      if ('speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(word); u.lang = 'en-US'; u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      }
+    };
+
+    window.openWordModal = (id = null) => {
+      const v = id ? cache.vocabulary.find(x => x.id === id) : { category_id: cache.categories[0]?.id || 1, word: '', ipa: '', vietnamese_meaning: '', description: '', display_order: 0, status: 'published' };
+      openModal(`
+        <h3 class="text-lg font-extrabold mb-4">${id ? 'Edit Word' : 'Add New Word'}</h3>
+        <form id="wordForm" class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="text-xs font-bold text-slate-500">English Word</label><input id="wWord" required value="${v.word}" class="w-full px-3 py-2 border rounded-xl" /></div>
+            <div><label class="text-xs font-bold text-slate-500">IPA</label><input id="wIpa" value="${v.ipa}" placeholder="/dɔːɡ/" class="w-full px-3 py-2 border rounded-xl" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="text-xs font-bold text-slate-500">Vietnamese Meaning</label><input id="wVi" value="${v.vietnamese_meaning}" class="w-full px-3 py-2 border rounded-xl" /></div>
+            <div><label class="text-xs font-bold text-slate-500">Category</label>
+              <select id="wCat" class="w-full px-3 py-2 border rounded-xl">
+                ${cache.categories.map(c => `<option value="${c.id}" ${v.category_id===c.id?'selected':''}>${c.letter} - ${c.name}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="text-xs font-bold text-slate-500">Status</label>
+              <select id="wStatus" class="w-full px-3 py-2 border rounded-xl">
+                ${['published','draft','hidden'].map(s => `<option value="${s}" ${v.status===s?'selected':''}>${s}</option>`).join('')}
+              </select>
+            </div>
+            <div><label class="text-xs font-bold text-slate-500">Order</label><input id="wOrder" type="number" value="${v.display_order}" class="w-full px-3 py-2 border rounded-xl" /></div>
+          </div>
+          <div class="flex justify-end gap-2 pt-3">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 font-bold text-sm">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm">Save Word</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('wordForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          word: document.getElementById('wWord').value,
+          ipa: document.getElementById('wIpa').value,
+          vietnamese_meaning: document.getElementById('wVi').value,
+          category_id: parseInt(document.getElementById('wCat').value, 10),
+          status: document.getElementById('wStatus').value,
+          display_order: parseInt(document.getElementById('wOrder').value || 0, 10)
+        };
+        await api(id ? `/api/admin/vocabulary/${id}` : '/api/admin/vocabulary', {
+          method: id ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        closeModal(); toast('Vocabulary saved!'); renderWords();
+      });
+    };
+
+    window.deleteWord = async (id) => {
+      if (!confirm('Delete this word?')) return;
+      await api(`/api/admin/vocabulary/${id}`, { method: 'DELETE' });
+      toast('Word deleted'); renderWords();
+    };
+
+    // ==========================================
+    // 4. COLORING IMAGES & REGION EDITOR
+    // ==========================================
+    async function renderImages() {
+      const [iData, vData, cData] = await Promise.all([api('/api/admin/images'), api('/api/admin/vocabulary'), api('/api/admin/categories')]);
+      cache.images = iData.images; cache.vocabulary = vData.vocabulary; cache.categories = cData.categories;
+      const mc = document.getElementById('mainContent');
+      mc.innerHTML = `
+        <div class="flex justify-between items-center mb-4">
+          <p class="text-sm text-slate-500">Upload SVG/PNG/JPG/WebP line art, validate closed regions, and publish to the Kids App.</p>
+          <button onclick="openImageModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">+ Upload / Add Coloring Image</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${cache.images.map(img => `
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-slate-800">${img.title} (${img.vocab_word})</span>
+                  ${statusBadge(img.status)}
+                </div>
+                <div class="h-40 bg-slate-50 rounded-xl border border-dashed border-slate-200 flex items-center justify-center overflow-hidden mb-3">
+                  ${img.line_art_url ? `<img src="${img.line_art_url}" class="h-full object-contain" />` : `<span class="text-xs font-bold text-slate-400">Built-in Vector: ${img.art_key || 'SVG'}</span>`}
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100 text-xs">
+                <button onclick="validateAndEditRegions(${img.id})" class="px-2.5 py-1.5 rounded-lg bg-sky-50 text-sky-700 font-bold hover:bg-sky-100">🔍 Check & Edit Regions</button>
+                ${img.status !== 'published'
+                  ? `<button onclick="publishImage(${img.id})" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700">Publish</button>`
+                  : `<button onclick="unpublishImage(${img.id})" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-800 font-bold hover:bg-amber-200">Unpublish</button>`}
+                <button onclick="deleteImage(${img.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 font-bold hover:bg-rose-100 ml-auto">Delete</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    window.openImageModal = () => {
+      openModal(`
+        <h3 class="text-lg font-extrabold mb-4">Add Coloring Image</h3>
+        <form id="imgForm" class="space-y-3">
+          <div><label class="text-xs font-bold text-slate-500">Title</label><input id="iTitle" required placeholder="e.g. Happy Dog" class="w-full px-3 py-2 border rounded-xl" /></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="text-xs font-bold text-slate-500">Category</label>
+              <select id="iCat" class="w-full px-3 py-2 border rounded-xl">${cache.categories.map(c => `<option value="${c.id}">${c.letter} - ${c.name}</option>`).join('')}</select>
+            </div>
+            <div><label class="text-xs font-bold text-slate-500">Vocabulary Word</label>
+              <select id="iVocab" class="w-full px-3 py-2 border rounded-xl">${cache.vocabulary.map(v => `<option value="${v.id}">${v.word} (${v.vietnamese_meaning})</option>`).join('')}</select>
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-500">Upload Black & White Line Art (SVG, PNG, JPG, WebP)</label>
+            <input id="iFile" type="file" accept=".svg,.png,.jpg,.jpeg,.webp" required class="w-full mt-1 text-sm" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 font-bold text-sm">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm">Save as Draft</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('imgForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const file = document.getElementById('iFile').files[0];
+        const fd = new FormData(); fd.append('file', file);
+        const up = await api('/api/admin/media/upload', { method: 'POST', body: fd });
+        await api('/api/admin/images', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: document.getElementById('iTitle').value,
+            category_id: parseInt(document.getElementById('iCat').value, 10),
+            vocabulary_id: parseInt(document.getElementById('iVocab').value, 10),
+            line_art_url: up.url,
+            svg_content: up.svg_content || '',
+            status: 'draft'
+          })
+        });
+        closeModal(); toast('Image uploaded as Draft!'); renderImages();
+      });
+    };
+
+    window.validateAndEditRegions = async (id) => {
+      const val = await api(`/api/admin/images/${id}/validate`, { method: 'POST' });
+      const img = cache.images.find(x => x.id === id);
+      openModal(`
+        <h3 class="text-lg font-extrabold mb-2">Region & Validation Inspector: ${img.title}</h3>
+        <div class="mb-3 p-3 rounded-xl ${val.valid ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'} text-sm font-semibold">
+          ${val.valid ? '✅ Validation Passed! Ready to publish.' : '❌ Errors: ' + val.errors.join(', ')}
+        </div>
+        <p class="text-xs text-slate-500 mb-2">Preview & Tap-to-Fill Test:</p>
+        <div class="border rounded-xl p-4 bg-slate-50 flex justify-center">
+          ${img.line_art_url ? `<img src="${img.line_art_url}" class="max-h-64 object-contain" />` : `<div class="py-12 text-slate-400 font-bold">Built-in Vector (${img.art_key})</div>`}
+        </div>
+        <div class="flex justify-end gap-2 mt-4">
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 font-bold text-sm">Close</button>
+          ${val.valid ? `<button onclick="publishImage(${id}); closeModal();" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-sm">Publish Now</button>` : ''}
+        </div>
+      `);
+    };
+
+    window.publishImage = async (id) => {
+      try {
+        await api(`/api/admin/images/${id}/publish`, { method: 'POST' });
+        toast('Published! Live on Kids App.'); renderImages();
+      } catch (e) { alert(e.message); }
+    };
+    window.unpublishImage = async (id) => {
+      await api(`/api/admin/images/${id}/unpublish`, { method: 'POST' });
+      toast('Unpublished (Hidden)'); renderImages();
+    };
+    window.deleteImage = async (id) => {
+      if (!confirm('Delete this coloring image?')) return;
+      await api(`/api/admin/images/${id}`, { method: 'DELETE' });
+      toast('Image deleted'); renderImages();
+    };
+
+    // ==========================================
+    // 5. LEARNERS & PROGRESS
+    // ==========================================
+    async function renderProgress() {
+      const data = await api('/api/admin/progress');
+      const mc = document.getElementById('mainContent');
+      mc.innerHTML = `
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+              <tr><th class="p-4">Learner ID</th><th class="p-4">Category</th><th class="p-4">Word</th><th class="p-4">Stars</th><th class="p-4">Artwork</th><th class="p-4">Updated</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${data.progress.map(p => `
+                <tr class="hover:bg-slate-50">
+                  <td class="p-4 font-mono text-xs font-bold text-slate-600">${p.learner_id}</td>
+                  <td class="p-4 font-bold">${p.letter}</td>
+                  <td class="p-4 font-bold text-indigo-600">${p.word}</td>
+                  <td class="p-4 text-amber-500 font-bold">${'⭐'.repeat(p.stars)}</td>
+                  <td class="p-4">${p.completed_image_url ? `<img src="${p.completed_image_url}" class="w-12 h-12 rounded-lg border object-contain bg-white" />` : '-'}</td>
+                  <td class="p-4 text-xs text-slate-400">${p.updated_at.slice(0, 16).replace('T', ' ')}</td>
+                </tr>
+              `).join('') || '<tr><td colspan="6" class="p-6 text-center text-slate-400">No learner progress recorded yet.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 6. SETTINGS & MEDIA LIBRARY
+    // ==========================================
+    async function renderSettings() {
+      const [sData, mData] = await Promise.all([api('/api/admin/settings'), api('/api/admin/media')]);
+      const s = sData.settings;
+      const mc = document.getElementById('mainContent');
+      mc.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="font-extrabold text-slate-800 mb-4">System Settings</h3>
+            <form id="settingsForm" class="space-y-3">
+              <div><label class="text-xs font-bold text-slate-500">Site Title</label><input id="sTitle" value="${s.site_title || ''}" class="w-full px-3 py-2 border rounded-xl" /></div>
+              <div><label class="text-xs font-bold text-slate-500">Max Upload Size (MB)</label><input id="sMaxMb" type="number" value="${s.max_upload_mb || '5'}" class="w-full px-3 py-2 border rounded-xl" /></div>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm">Save Settings</button>
+            </form>
+          </div>
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="font-extrabold text-slate-800 mb-4">Media Library (${mData.media.length} files)</h3>
+            <div class="grid grid-cols-3 gap-3 max-h-72 overflow-y-auto">
+              ${mData.media.map(m => `
+                <div class="border rounded-xl p-2 text-center text-xs">
+                  ${m.file_type === 'image' ? `<img src="${m.url}" class="h-16 mx-auto object-contain mb-1" />` : `<div class="h-16 flex items-center justify-center text-2xl">🔊</div>`}
+                  <div class="truncate font-semibold">${m.original_name}</div>
+                </div>
+              `).join('') || '<div class="col-span-3 text-slate-400 text-sm">No uploaded media yet.</div>'}
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await api('/api/admin/settings', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            site_title: document.getElementById('sTitle').value,
+            max_upload_mb: document.getElementById('sMaxMb').value
+          })
+        });
+        toast('Settings saved!');
+      });
+    }
+
+    // Real-time SSE listener for Admin
+    const evtSource = new EventSource('/api/events');
+    evtSource.onmessage = (e) => {
+      try {
+        const msg = JSON.parse(e.data);
+        if (msg.type === 'progress_updated' && currentUser && currentRoute === 'dashboard') renderDashboard();
+        if (msg.type === 'progress_updated' && currentUser && currentRoute === 'progress') renderProgress();
+      } catch {}
+    };
+
+    window.addEventListener('popstate', handleRoute);
+    handleRoute();
+  </script>
+</body>
+</html>
