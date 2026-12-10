@@ -6,24 +6,29 @@
   <title>Color &amp; Learn - Vui học từ vựng &amp; Tô màu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <script src="static/vendor/tailwind.js"></script>
   <style>
     :root {
+      /* Semantic Surface Tokens (Figma Design System 125:46320) */
       --surface-paper: #faf5ec;
       --surface-card: #ffffff;
+      --surface-hero: #392416;
       --surface-warm: #ffe2d1;
       --surface-cool: #ddf5ff;
       --surface-growth: #e3f3d8;
-      --surface-done: #dff3d8;
-      --surface-studio-panel: #d7effc;
-      --surface-hero: #392416;
+      --surface-muted: #f3ece2;
+      /* Semantic Text Tokens */
       --text-body: #392416;
       --text-secondary: #695647;
+      --text-on-dark: #ffffff;
       --text-warm: #6b3910;
       --text-cool: #10426b;
-      --text-growth: #1e5e32;
-      --border-subtle: #e8d9c9;
+      --text-growth: #146139;
+      /* Highlight & Overlay */
+      --accent-highlight: #f5c84a;
+      --overlay-scrim: rgba(0, 0, 0, 0.79);
+      --focus-ring: #10426b;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-left: env(safe-area-inset-left, 0px);
@@ -43,24 +48,29 @@
       -webkit-user-select: text;
     }
 
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 3px dashed var(--focus-ring) !important;
+      outline-offset: 3px !important;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
       font-family: 'Inter', 'Nunito', system-ui, -apple-system, sans-serif;
-      background: var(--surface-paper);
       color: var(--text-body);
+      background: var(--surface-paper);
     }
 
     .app-shell {
       position: fixed;
       inset: 0;
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
       background: var(--surface-paper);
     }
@@ -74,505 +84,789 @@
       padding-bottom: var(--safe-bottom);
       padding-left: var(--safe-left);
       padding-right: var(--safe-right);
-      background: var(--surface-paper);
-      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow: hidden;
+      transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
     }
 
     .screen.hidden-screen {
       opacity: 0;
-      visibility: hidden;
-      pointer-events: none !important;
-      transform: scale(0.99);
+      pointer-events: none;
+      transform: scale(0.985);
+      z-index: 0;
     }
 
-    .screen.hidden-screen * {
-      pointer-events: none !important;
-    }
-
-    .v2-container {
-      width: 100%;
-      max-width: 1280px;
-      height: 100%;
-      margin: 0 auto;
-      padding: clamp(12px, 2.2vh, 28px) clamp(14px, 3vw, 40px);
-      display: flex;
-      flex-direction: column;
-      gap: clamp(10px, 1.7vh, 20px);
-    }
-
-    .v2-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-shrink: 0;
-      flex-wrap: wrap;
-    }
-
-    .brand-label {
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.02em;
-      color: var(--text-warm);
-    }
-
-    .v2-btn-white {
-      background: var(--surface-card);
-      color: var(--text-body);
-      border: 1px solid #ede2d4;
+    /* =====================================================
+       UI KIT V2 CONTROLS & BADGES
+       ===================================================== */
+    .ui-pill-btn {
+      min-height: 44px;
+      padding: 0 16px;
       border-radius: 16px;
-      min-height: 48px;
-      padding: 0 22px;
-      font-weight: 600;
-      font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-body);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 12px rgba(57, 36, 22, 0.08);
+      font-weight: 700;
+      font-size: 0.9rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(57, 36, 22, 0.04);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
       text-decoration: none;
     }
+    .ui-pill-btn:hover { transform: translateY(-1px); background: #ffffff; }
+    .ui-pill-btn:active { transform: scale(0.97); }
+    .ui-pill-btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
 
-    .v2-btn-white:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 14px rgba(57, 36, 22, 0.08);
-    }
-
-    .v2-btn-white:active {
-      transform: scale(0.98);
-    }
-
-    .v2-btn-dark {
-      background: var(--surface-hero);
-      color: #ffffff;
-      border: none;
-      border-radius: 16px;
+    .ui-primary-btn {
       min-height: 48px;
-      padding: 0 24px;
-      font-weight: 600;
-      font-size: clamp(0.92rem, 1.35vw, 1.08rem);
+      padding: 0 22px;
+      border-radius: 16px;
+      background: var(--surface-hero);
+      color: var(--text-on-dark);
+      border: none;
+      box-shadow: 0 6px 16px rgba(57, 36, 22, 0.2);
+      font-weight: 700;
+      font-size: 0.95rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(57, 36, 22, 0.18);
-      transition: transform 0.16s ease, background-color 0.16s ease;
+      transition: transform 0.16s ease, opacity 0.16s ease;
     }
+    .ui-primary-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .ui-primary-btn:active { transform: scale(0.97); }
 
-    .v2-btn-dark:hover {
-      background: #2b1a0f;
-      transform: translateY(-1px);
-    }
-
-    .v2-btn-dark:active {
-      transform: scale(0.98);
-    }
-
-    /* Screen 0: Onboarding Guide (01.1, 01.2, 01.3) */
-    .onboard-hero-box {
-      flex: 1;
-      min-height: 0;
-      border-radius: 28px;
-      padding: clamp(20px, 3.6vw, 48px);
-      display: grid;
-      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.95fr);
+    .status-badge {
+      display: inline-flex;
       align-items: center;
-      gap: clamp(20px, 3vw, 44px);
-      transition: background-color 0.25s ease;
-      overflow-y: auto;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.3;
+      white-space: nowrap;
     }
+    .status-unstarted { background: var(--surface-paper); color: var(--text-secondary); }
+    .status-progress { background: var(--surface-cool); color: var(--text-cool); }
+    .status-done { background: var(--surface-growth); color: var(--text-growth); }
 
-    .onboard-art-card {
-      background: #ffffff;
-      border-radius: 24px;
-      padding: clamp(18px, 2.6vw, 28px);
-      display: flex;
-      flex-direction: column;
+    .btn-back-orange {
+      width: 60px;
+      height: 52px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      box-shadow: 0 8px 22px rgba(57, 36, 22, 0.05);
-      min-height: clamp(250px, 46vh, 420px);
-    }
-
-    .onboard-sample-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      width: 100%;
-    }
-
-    .onboard-sample-tile {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      padding: 12px 10px 6px;
-      border-radius: 16px;
-      background: #ffffff;
-      position: relative;
-    }
-
-    .onboard-stars {
-      align-self: flex-end;
-      display: flex;
-      gap: 2px;
-    }
-
-    /* Screen 1: Main Menu (02 · Các hoạt động) */
-    .menu-scroll-area {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: clamp(12px, 1.8vh, 20px);
-      padding-right: 2px;
-      scrollbar-width: thin;
-      scrollbar-color: #d6c5b3 transparent;
-    }
-
-    .menu-section-label {
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.02em;
-      color: var(--text-warm);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-    }
-
-    .menu-cards-row-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(10px, 1.4vw, 16px);
-    }
-
-    .menu-bottom-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      gap: clamp(10px, 1.4vw, 16px);
-    }
-
-    .menu-cards-row-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(10px, 1.4vw, 16px);
-    }
-
-    .activity-card-v2 {
-      border-radius: 24px;
-      padding: clamp(12px, 1.5vw, 18px);
-      min-height: clamp(104px, 12vw, 134px);
-      display: flex;
-      align-items: center;
-      gap: clamp(10px, 1.4vw, 16px);
       cursor: pointer;
-      border: 2px solid transparent;
-      text-align: left;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .activity-card-v2:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(57, 36, 22, 0.08);
-      border-color: rgba(57, 36, 22, 0.14);
-    }
-
-    .activity-card-v2:active {
-      transform: scale(0.985);
-    }
-
-    .activity-thumb {
-      width: clamp(66px, 7.6vw, 98px);
-      height: clamp(56px, 6.4vw, 83px);
-      border-radius: 16px;
-      overflow: hidden;
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 10px rgba(57, 36, 22, 0.06);
+      border-radius: 18px;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+    .btn-back-orange:hover { transform: scale(1.07); }
+    .btn-back-orange:active { transform: scale(0.94); }
+    .btn-back-orange img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 
-    .activity-thumb img {
+    /* =====================================================
+       SCREEN 1: HOME MENU (3.Man_hinh_chinh)
+       ===================================================== */
+    .home-bg-layer {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      object-position: center bottom;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    /* Screen 2: Theme Library */
-    .lib-banner {
-      border-radius: 24px;
-      padding: clamp(14px, 2.2vh, 22px) clamp(18px, 2.4vw, 26px);
+    .home-content-wrap {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(10px, 1.8vh, 20px) clamp(14px, 3vw, 44px) clamp(16px, 2.8vh, 32px);
+      overflow-y: auto;
+    }
+
+    .home-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 10px;
       flex-shrink: 0;
     }
 
-    .lib-grid-scroll {
+    .home-title {
+      font-weight: 800;
+      font-size: clamp(1.5rem, 3.1vw, 2.5rem);
+      line-height: 1.2;
+      color: var(--text-body);
+      text-align: center;
+      margin: clamp(4px, 1vh, 10px) 0 clamp(12px, 2vh, 22px);
+      letter-spacing: -0.01em;
+    }
+
+    .menu-grid-3x2 {
+      width: 100%;
+      max-width: 1060px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 28px);
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .menu-grid-3x2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    .activity-card-svg {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 327 / 277;
+      border-radius: clamp(22px, 3vw, 40px);
+      border: 5px solid #ffffff;
+      background: #ffffff;
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 12px 26px rgba(57, 36, 22, 0.12);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+    .activity-card-svg:hover:not(:disabled) {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 18px 34px rgba(57, 36, 22, 0.18);
+    }
+    .activity-card-svg:active:not(:disabled) { transform: scale(0.98); }
+
+    .activity-card-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .activity-card-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: clamp(10px, 1.8vw, 22px) clamp(12px, 2vw, 24px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      pointer-events: none;
+    }
+
+    .act-num {
+      font-weight: 800;
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    .act-title {
+      font-weight: 800;
+      font-size: clamp(1rem, 1.85vw, 1.45rem);
+      line-height: 1.22;
+      margin-top: clamp(2px, 0.5vw, 6px);
+      max-width: 68%;
+    }
+
+    .act-class-pill {
+      margin-top: clamp(6px, 1.1vw, 12px);
+      background: rgba(255, 255, 255, 0.96);
+      padding: clamp(4px, 0.6vw, 7px) clamp(10px, 1.2vw, 14px);
+      border-radius: 13px;
+      font-weight: 900;
+      font-size: clamp(0.72rem, 1.15vw, 0.92rem);
+      line-height: 1.2;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      white-space: nowrap;
+    }
+
+    .act-live-count {
+      margin-top: auto;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text-body);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: clamp(0.68rem, 0.95vw, 0.78rem);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      white-space: nowrap;
+    }
+
+    /* Guide spotlight states over Menu */
+    body.guide-active .home-content-wrap {
+      pointer-events: none;
+    }
+    body.guide-active .activity-card-svg.guide-spotlight {
+      z-index: 65;
+      box-shadow: 0 0 0 6px #ffffff, 0 0 0 11px var(--accent-highlight), 0 22px 44px rgba(0, 0, 0, 0.45);
+      transform: scale(1.03);
+    }
+
+    .guide-scrim {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay-scrim);
+      z-index: 50;
+      transition: opacity 0.25s ease;
+    }
+    .guide-scrim.hidden { opacity: 0; pointer-events: none; }
+
+    /* Interactive Guide Dock (1.Chao_mung & 2.1-2.6) */
+    .guide-dock-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(var(--safe-top) + 14px) clamp(14px, 3vw, 28px) calc(var(--safe-bottom) + 12px);
+    }
+    .guide-dock-wrap.hidden { display: none; }
+
+    .guide-dock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: auto;
+    }
+
+    .guide-character-stage {
+      display: flex;
+      align-items: flex-end;
+      gap: clamp(10px, 2vw, 20px);
+      width: 100%;
+      pointer-events: none;
+    }
+    .guide-character-stage.align-right {
+      flex-direction: row-reverse;
+    }
+
+    .guide-mascot-img {
+      width: clamp(135px, 18vw, 235px);
+      height: auto;
+      max-height: 38vh;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+      transition: transform 0.25s ease;
+      pointer-events: none;
+    }
+    .guide-character-stage.align-right .guide-mascot-img.mirrorable {
+      transform: scaleX(-1);
+    }
+
+    .guide-bubble-card {
+      pointer-events: auto;
+      position: relative;
+      background: #ffffff;
+      border: 4px solid #6b3910;
+      border-radius: 34px;
+      padding: clamp(14px, 2vw, 22px) clamp(18px, 2.5vw, 28px);
+      max-width: min(460px, 68vw);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+      margin-bottom: clamp(46px, 8vh, 92px);
+    }
+
+    .guide-bubble-tail {
+      position: absolute;
+      bottom: -18px;
+      width: 24px;
+      height: 24px;
+      background: #ffffff;
+      border: 4px solid #6b3910;
+      border-radius: 50%;
+    }
+    .guide-character-stage:not(.align-right) .guide-bubble-tail { left: 26px; }
+    .guide-character-stage.align-right .guide-bubble-tail { right: 26px; }
+
+    @media (max-width: 640px) {
+      .guide-character-stage,
+      .guide-character-stage.align-right {
+        flex-direction: column-reverse;
+        align-items: center;
+      }
+      .guide-bubble-card {
+        max-width: 94vw;
+        margin-bottom: 6px;
+      }
+      .guide-bubble-tail { display: none; }
+      .guide-mascot-img { width: 120px; }
+    }
+
+    /* =====================================================
+       SCREEN 2: CATEGORY LIBRARY (23:10 .. 97:54717)
+       ===================================================== */
+    .lib-screen-root {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .lib-deco-topright {
+      position: absolute;
+      top: -10px;
+      right: -12px;
+      width: clamp(180px, 25vw, 340px);
+      height: auto;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .lib-deco-bottom-strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: clamp(68px, 11vh, 120px);
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .lib-corner-badge {
+      position: fixed;
+      right: clamp(10px, 1.5vw, 20px);
+      bottom: calc(var(--safe-bottom) + 12px);
+      width: clamp(110px, 11vw, 152px);
+      aspect-ratio: 327 / 277;
+      border-radius: 20px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 6;
+      background: #ffffff;
+    }
+    @media (max-width: 768px) { .lib-corner-badge { display: none; } }
+
+    .lib-main-inner {
+      position: relative;
+      z-index: 5;
       flex: 1;
       min-height: 0;
-      overflow-y: auto;
-      padding: 4px 4px 16px;
-      scrollbar-width: thin;
-      scrollbar-color: #d6c5b3 transparent;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(10px, 2vh, 22px) clamp(14px, 3vw, 44px) clamp(16px, 2.5vh, 28px);
+      gap: 12px;
     }
 
-    .lib-grid {
+    .lib-cards-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: clamp(12px, 1.5vw, 18px);
+      gap: clamp(10px, 1.5vw, 20px);
+      align-content: start;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1024px) {
+      .lib-cards-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 740px) {
+      .lib-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    .lib-card {
-      background: var(--surface-card);
-      border-radius: 24px;
-      padding: 14px;
+    .pic-lib-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 12px 12px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      border: 2px solid #f2e8dc;
-      box-shadow: 0 6px 16px rgba(57, 36, 22, 0.04);
       cursor: pointer;
-      position: relative;
+      border: 2.5px dashed #cbd5e1;
+      box-shadow: 0 8px 20px rgba(30, 45, 70, 0.08);
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, box-shadow 0.2s;
+      text-align: left;
     }
-
-    .lib-card:hover {
+    .pic-lib-card:hover {
       transform: translateY(-4px);
-      border-color: #e4cbb0;
-      box-shadow: 0 12px 24px rgba(57, 36, 22, 0.09);
+      border-color: #94a3b8;
+      box-shadow: 0 14px 28px rgba(30, 45, 70, 0.14);
+    }
+    .pic-lib-card.is-progress {
+      border-style: solid;
+      border-color: #7cc4fa;
+      background: linear-gradient(180deg, #ffffff 0%, #f4fbff 100%);
+    }
+    .pic-lib-card.is-done {
+      border-style: solid;
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fffdf7 0%, #fff4db 100%);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.2);
     }
 
-    .lib-card.is-done {
-      border-color: #86efac;
-    }
-
-    .lib-preview-box {
+    .pic-lib-art-box {
       width: 100%;
       aspect-ratio: 1 / 0.88;
-      background: var(--surface-paper);
-      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 12px;
-      position: relative;
+      border-radius: 18px;
+      background: #ffffff;
+      padding: 6px;
     }
-
-    .lib-preview-box img {
+    .pic-lib-art-box img {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
-      display: block;
+      pointer-events: none;
     }
 
-    .lib-card-reset {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 4;
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid #fecdd3;
-      color: #e11d48;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 0.85rem;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
-      transition: transform 0.15s ease, background 0.15s;
-    }
-
-    .lib-card-reset:hover {
-      background: #ffe4e6;
-      transform: scale(1.1);
-    }
-
-    /* Screen 3 & 4: Studio & Done */
-    .studio-grid {
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      gap: clamp(14px, 2vw, 24px);
-      align-items: stretch;
-    }
-
-    .studio-left {
-      flex: 1;
-      min-width: 0;
-      min-height: 0;
-      background: var(--surface-card);
-      border-radius: 24px;
-      padding: clamp(14px, 2vw, 22px);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 8px 24px rgba(57, 36, 22, 0.04);
-      border: 1px solid #f0e6d8;
-    }
-
-    .studio-right {
-      width: clamp(325px, 29vw, 375px);
-      flex-shrink: 0;
-      background: var(--surface-studio-panel);
-      border-radius: 24px;
-      padding: clamp(14px, 1.8vw, 22px);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      overflow-y: auto;
-      scrollbar-width: thin;
-    }
-
-    .canvas-stage-frame {
-      flex: 1;
-      min-height: 0;
+    /* =====================================================
+       SCREEN 3: COLORING CANVAS (96:41601 & 97:61879)
+       ===================================================== */
+    .coloring-board {
       position: relative;
+      width: 100%;
+      height: 100%;
       background: #ffffff;
-      border: 1.5px solid var(--border-subtle);
-      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       overflow: hidden;
-      touch-action: none;
     }
 
     .grid-bg {
       background-image:
-        linear-gradient(to right, rgba(226, 214, 199, 0.42) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(226, 214, 199, 0.42) 1px, transparent 1px);
+        linear-gradient(to right, rgba(203, 213, 225, 0.5) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(203, 213, 225, 0.5) 1px, transparent 1px);
       background-size: 32px 32px;
       background-position: center center;
     }
 
-    .canvas-stage-frame canvas {
+    .canvas-stage {
       position: absolute;
       inset: 0;
+      z-index: 10;
+      touch-action: none;
+    }
+    .canvas-stage canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       touch-action: none;
+      transform-origin: center center;
+      transition: transform 0.18s ease;
     }
-
     #colorCanvas { z-index: 1; cursor: crosshair; }
     #lineArtCanvas { z-index: 2; pointer-events: none; }
-    #fxCanvas { z-index: 5; pointer-events: none; }
+    #fxCanvas { z-index: 12; pointer-events: none; }
 
-    .swatch-tile {
+    .s3-topbar {
+      position: relative;
+      z-index: 25;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: clamp(10px, 1.8vh, 18px) clamp(12px, 2.2vw, 24px) 6px;
+      pointer-events: none;
+    }
+    .s3-topbar > * { pointer-events: auto; }
+
+    /* Top-right Tree + Wooden Hanging Sample Board (96:41601) */
+    .wooden-sample-wrap {
+      position: fixed;
+      top: var(--safe-top);
+      right: var(--safe-right);
+      width: clamp(150px, 18vw, 260px);
+      z-index: 18;
+      pointer-events: none;
+    }
+    .wooden-tree-svg {
+      position: relative;
+      width: 100%;
+      height: auto;
+      display: block;
+      z-index: 2;
+      margin-top: -4px;
+      margin-right: -4px;
+    }
+    .wooden-board-slot-wrap {
+      position: relative;
+      width: 78%;
+      margin-left: 4%;
+      margin-top: -26%;
+      z-index: 1;
+      aspect-ratio: 215 / 180;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .wooden-board-svg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .wooden-board-preview {
+      position: absolute;
+      left: 24.46%;
+      top: 38.57%;
+      width: 52.36%;
+      height: 56.11%;
+      border-radius: 12px;
       background: #ffffff;
-      border-radius: 10px;
-      min-height: 62px;
-      padding: 6px 2px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 3;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+    .wooden-board-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    @media (max-width: 720px) {
+      .wooden-sample-wrap { width: 100px; top: calc(var(--safe-top) + 124px); right: 4px; }
+      .wooden-tree-svg { display: none; }
+      .wooden-board-slot-wrap { width: 100%; margin: 0; }
+      .docked-figma-tool img { width: 62px; }
+      .mini-dock-pill { margin-right: 4px; padding: 4px; }
+    }
+    @media (max-width: 640px) {
+      .wooden-sample-wrap { display: none; }
+      .s3-topbar { padding: 8px 10px 4px; gap: 6px; }
+      .s3-topbar .ui-pill-btn, .s3-topbar .ui-primary-btn { min-height: 40px; padding: 0 10px; font-size: 0.78rem; }
+      .btn-back-orange { width: 46px; height: 42px; }
+    }
+
+    /* Right Edge Tool Dock (96:41601) */
+    .right-tool-dock {
+      position: fixed;
+      right: var(--safe-right);
+      top: 56%;
+      transform: translateY(-50%);
+      z-index: 26;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .right-tool-dock > * { pointer-events: auto; }
+
+    .docked-figma-tool {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transform: translateX(26px);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+      filter: drop-shadow(-3px 4px 6px rgba(0, 0, 0, 0.15));
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 44px;
+    }
+    .docked-figma-tool:hover { transform: translateX(10px); }
+    .docked-figma-tool.active {
+      transform: translateX(0px) scale(1.06);
+      filter: drop-shadow(-6px 8px 12px rgba(57, 36, 22, 0.24));
+    }
+    .docked-figma-tool img {
+      width: clamp(92px, 11vw, 146px);
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+
+    .mini-dock-pill {
+      margin-right: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #e2d5c4;
+      border-radius: 18px;
+      padding: 6px;
+      box-shadow: 0 6px 16px rgba(57, 36, 22, 0.12);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 5px;
-      border: 2.5px solid transparent;
-      cursor: pointer;
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.16s, box-shadow 0.16s;
-      position: relative;
+      gap: 6px;
     }
-
-    .swatch-tile:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 12px rgba(16, 66, 107, 0.12);
-    }
-
-    .swatch-tile.active {
-      border-color: #10426b;
-      box-shadow: 0 4px 12px rgba(16, 66, 107, 0.18);
-      background: #f8fdff;
-    }
-
-    .swatch-dot {
-      width: 26px;
-      height: 26px;
-      border-radius: 999px;
-      box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.14);
-      flex-shrink: 0;
-    }
-
-    .rainbow-dot {
-      background: conic-gradient(from 0deg, #ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899, #ef4444);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .swatch-tile input[type="color"] {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      cursor: pointer;
-    }
-
-    .tool-chip {
-      padding: 7px 6px;
+    .mini-tool-btn {
+      min-width: 44px;
+      min-height: 44px;
       border-radius: 12px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      background: #ffffff;
-      color: var(--text-body);
       border: 2px solid transparent;
+      background: #faf5ec;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-body);
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .mini-tool-btn.active {
+      background: var(--surface-cool);
+      border-color: var(--text-cool);
+      color: var(--text-cool);
+    }
+
+    /* Bottom Palette Pill Bar (96:41601 + Design System 05/03 128:53728) */
+    .bottom-palette-wrap {
+      position: relative;
+      z-index: 26;
+      padding: 6px 12px clamp(10px, 2vh, 20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .palette-pill-bar {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #ece0d0;
+      border-radius: 999px;
+      padding: 8px 16px;
+      box-shadow: 0 10px 28px rgba(57, 36, 22, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: clamp(6px, 1.2vw, 16px);
+      max-width: 96vw;
+    }
+
+    .swatch-btn {
+      position: relative;
+      min-width: 46px;
+      min-height: 46px;
+      padding: 3px 6px;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease;
+    }
+    .swatch-btn:hover { transform: scale(1.08); background: rgba(250, 245, 236, 0.8); }
+    .swatch-btn.active {
+      background: #faf5ec;
+      border-color: #d6c5b3;
+      transform: scale(1.05);
+    }
+    .swatch-btn:focus-visible {
+      outline: 3px dashed #10426b !important;
+      outline-offset: 2px !important;
+    }
+
+    .swatch-circle {
+      width: clamp(32px, 3.2vw, 40px);
+      height: clamp(32px, 3.2vw, 40px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.12);
+      position: relative;
+    }
+    .swatch-tick {
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      font-weight: 900;
+      font-size: 16px;
+      line-height: 1;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+    .swatch-btn.active .swatch-tick {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .swatch-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-body);
+      line-height: 1;
       white-space: nowrap;
-      transition: all 0.15s ease;
     }
 
-    .tool-chip.active {
-      border-color: #10426b;
-      background: #e6f4fe;
-      color: #10426b;
+    .rainbow-circle {
+      background: conic-gradient(from 0deg, #ff3b30, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #5856d6, #ff2d55, #ff3b30);
+    }
+    .rainbow-input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
     }
 
-    body.is-drawing-active .studio-right,
-    body.is-drawing-active .v2-topbar,
-    body.is-drawing-active .studio-footer,
-    body.is-drawing-active .canvas-tools-row {
+    body.is-drawing-active .s3-topbar,
+    body.is-drawing-active .bottom-palette-wrap,
+    body.is-drawing-active .right-tool-dock,
+    body.is-drawing-active .wooden-sample-wrap {
       pointer-events: none !important;
     }
 
+    /* Exception / Toast / Flash */
     .toast-pill {
       position: fixed;
-      top: 18px;
+      top: calc(var(--safe-top) + 74px);
       left: 50%;
-      transform: translateX(-50%) translateY(-16px);
+      transform: translateX(-50%) translateY(-12px);
       background: var(--surface-hero);
       color: #ffffff;
       padding: 10px 20px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       opacity: 0;
       pointer-events: none;
-      z-index: 80;
-      box-shadow: 0 10px 25px rgba(57, 36, 22, 0.24);
-      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 120;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-align: center;
+      max-width: 90vw;
     }
-
-    .toast-pill.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast-pill.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .flash-overlay {
       position: fixed;
@@ -580,371 +874,303 @@
       background: #ffffff;
       opacity: 0;
       pointer-events: none;
-      z-index: 90;
-      transition: opacity 0.32s ease-out;
+      z-index: 130;
+      transition: opacity 0.28s ease-out;
     }
+    .flash-overlay.flash { opacity: 0.9; transition: none; }
 
-    .flash-overlay.flash {
-      opacity: 0.9;
-      transition: none;
+    .popover-card {
+      position: fixed;
+      right: calc(var(--safe-right) + 86px);
+      bottom: calc(var(--safe-bottom) + 92px);
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 14px 18px;
+      box-shadow: 0 14px 36px rgba(57, 36, 22, 0.18);
+      border: 2px solid #ecdcc8;
+      z-index: 40;
+      transition: opacity 0.16s ease, transform 0.16s ease;
     }
-
-    /* Responsive Breakpoints */
-    @media (max-width: 1100px) {
-      .lib-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-      .studio-right {
-        width: 312px;
-      }
-    }
-
-    @media (max-width: 860px) {
-      .lib-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-      .studio-grid {
-        flex-direction: column;
-      }
-      .studio-left {
-        min-height: 46vh;
-      }
-      .studio-right {
-        width: 100%;
-        flex-shrink: 0;
-        max-height: 38vh;
-      }
-    }
-
-    @media (max-width: 680px) {
-      .menu-scroll-area {
-        justify-content: flex-start;
-      }
-      .menu-cards-row-3 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .menu-bottom-split,
-      .onboard-hero-box {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    @media (max-width: 520px) {
-      .menu-cards-row-3,
-      .menu-cards-row-2 {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .lib-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
+    .popover-card.hidden { opacity: 0; pointer-events: none; transform: scale(0.94); }
   </style>
 </head>
 <body>
   <div class="app-shell" id="appShell">
     <div class="flash-overlay" id="flashOverlay"></div>
-    <div class="toast-pill" id="toastPill">Đã lưu!</div>
+    <div class="toast-pill" id="toastPill" role="status" aria-live="polite">Đã lưu!</div>
 
-    <!-- ================================================================
-         SCREEN 0: ONBOARDING GUIDE (C&L v2 / 01.1, 01.2, 01.3)
-         ================================================================ -->
-    <section class="screen hidden-screen" id="screen0">
-      <div class="v2-container">
-        <header class="v2-topbar">
-          <div class="brand-label">COLOR &amp; LEARN</div>
-          <div class="font-bold text-[13px] tracking-wider text-[#695647]" id="onboardTopStep">HƯỚNG DẪN · 01 / 03</div>
-        </header>
-
-        <div class="onboard-hero-box" id="onboardBox" style="background: var(--surface-warm);">
-          <!-- Left Text Column -->
-          <div class="flex flex-col gap-3 min-w-0">
-            <div class="font-bold text-[13px] tracking-wider uppercase" id="onboardTag" style="color: var(--text-warm);">BƯỚC 01 / 03</div>
-            <h1 class="font-bold text-3xl sm:text-5xl text-[#392416] m-0 leading-tight" id="onboardTitle">Chào bé!</h1>
-            <p class="text-base sm:text-lg text-[#695647] leading-relaxed m-0 max-w-xl" id="onboardDesc">
-              Chào mừng bé đến với Color &amp; Learn. Cùng khám phá những bức tranh và tự chọn màu bé thích nhé!
-            </p>
-          </div>
-
-          <!-- Right Illustration Card -->
-          <div class="onboard-art-card" id="onboardRightCard">
-            <!-- Dynamically populated per step (01.1 mascot+bubble, 01.2 sample cards, 01.3 dino) -->
-          </div>
-        </div>
-
-        <footer class="flex items-center justify-between gap-3 flex-wrap flex-shrink-0">
-          <div class="flex items-center gap-4">
-            <button class="v2-btn-white" id="onboardSkipBtn">Bỏ qua</button>
-            <span class="text-sm sm:text-base text-[#695647]" id="onboardFooterCount">Hướng dẫn 1 / 3</span>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <button class="v2-btn-white hidden" id="onboardBackBtn">Quay lại</button>
-            <button class="v2-btn-dark" id="onboardNextBtn">Làm quen</button>
-          </div>
-        </footer>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SCREEN 1: MAIN ACTIVITY MENU (C&L v2 / 02 · Các hoạt động)
-         ================================================================ -->
+    <!-- =====================================================
+         SCREEN 1: MAIN MENU (3.Man_hinh_chinh)
+         ===================================================== -->
     <section class="screen" id="screen1">
-      <div class="v2-container">
-        <header class="v2-topbar">
-          <div class="flex items-center gap-3">
-            <span class="brand-label">COLOR &amp; LEARN</span>
-            <span id="totalStarsPill" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-[#6b3910] text-xs font-extrabold">⭐ 0</span>
+      <img src="static/figma_assets/bg_main.svg" alt="" class="home-bg-layer" />
+
+      <div class="home-content-wrap" id="homeContentWrap">
+        <header class="home-topbar">
+          <div class="flex items-center gap-2">
+            <div class="ui-pill-btn cursor-default">
+              <span>🎨</span>
+              <span class="font-extrabold tracking-tight text-[#392416]">COLOR &amp; LEARN</span>
+            </div>
+            <div class="ui-pill-btn cursor-default" id="totalStarsPill" title="Tổng số sao đạt được">⭐ 0</div>
           </div>
 
-          <div class="flex items-center gap-2.5">
-            <button id="replayIntroBtn" class="v2-btn-white px-5">
-              Xem hướng dẫn
+          <div class="flex items-center gap-2">
+            <button class="ui-pill-btn" id="replayGuideBtn" title="Xem lại hướng dẫn">
+              <span>🙋‍♀️</span>
+              <span>Hướng dẫn</span>
             </button>
-            <a id="adminLinkBtn" href="/admin" class="v2-btn-white px-4 text-sm" title="Quản trị nội dung">
-              ⚙️ Admin
+            <a href="/admin" id="adminLinkBtn" class="ui-pill-btn" title="Trang quản trị nội dung">
+              <span>⚙️</span>
+              <span class="hidden sm:inline">Admin</span>
             </a>
           </div>
         </header>
 
-        <div class="flex-shrink-0">
-          <h1 class="font-bold text-3xl sm:text-[40px] leading-tight text-[#392416] m-0">Các hoạt động</h1>
-          <p class="text-sm sm:text-base text-[#695647] mt-1 mb-0">Bé muốn khám phá bộ tranh nào hôm nay?</p>
+        <h1 class="home-title">CÁC HOẠT ĐỘNG</h1>
+
+        <div class="menu-grid-3x2" id="menuGrid"></div>
+
+        <!-- Pagination bar appears if Admin publishes > 6 categories -->
+        <div id="menuPagerWrap" class="hidden items-center justify-center gap-3 mt-4">
+          <button class="ui-pill-btn" id="menuPrevPageBtn">← Trang trước</button>
+          <span class="ui-pill-btn cursor-default" id="menuPageLabel">1 / 1</span>
+          <button class="ui-pill-btn" id="menuNextPageBtn">Trang sau →</button>
+        </div>
+      </div>
+
+      <!-- 79% Dimmed Guide Scrim & Mascot Overlay (1.Chao_mung + 2.1..2.6) -->
+      <div class="guide-scrim hidden" id="guideScrim"></div>
+      <div class="guide-dock-wrap hidden" id="guideDockWrap" role="dialog" aria-modal="true" aria-label="Hướng dẫn sử dụng">
+        <div class="guide-dock-top">
+          <span class="ui-pill-btn cursor-default text-xs sm:text-sm" id="guideStepBadge">Bước 1 / 9</span>
+          <button class="ui-pill-btn" id="guideSkipBtn">Bỏ qua ✕</button>
         </div>
 
-        <main class="menu-scroll-area" id="menuScrollArea">
-          <!-- Populated dynamically matching 01/CHỦ ĐỀ, 02/HOẠT ĐỘNG, 03/ĐỊNH DẠNG ẢNH -->
-        </main>
+        <div class="guide-character-stage" id="guideCharacterStage">
+          <img id="guideMascotImg" src="static/figma_assets/mascot_girl.svg" alt="Bạn nhỏ hướng dẫn" class="guide-mascot-img mirrorable" />
 
-        <footer class="flex items-center justify-between gap-4 flex-shrink-0 pt-1">
-          <span class="font-bold text-xs tracking-wider text-[#6b3910]">CHỌN BỘ TRANH → CHỌN TRANH → TÔ MÀU</span>
-          <span class="font-bold text-xs text-[#695647]" id="menuCatCountBadge">6 bộ tranh</span>
-        </footer>
+          <div class="guide-bubble-card" id="guideBubbleCard">
+            <div class="guide-bubble-tail"></div>
+            <p class="font-bold text-base sm:text-xl leading-snug text-[#6b3910] m-0 whitespace-pre-line" id="guideSpeechText"></p>
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-4">
+              <button class="ui-pill-btn text-sm" id="guidePrevBtn">← Quay lại</button>
+              <button class="ui-primary-btn text-sm sm:text-base ml-auto" id="guideNextBtn">Tiếp theo →</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ================================================================
-         SCREEN 2: THEME LIBRARY (C&L v2 / 1.1-6.1 - Thư viện)
-         ================================================================ -->
+    <!-- =====================================================
+         SCREEN 2: CATEGORY LIBRARY (23:10 .. 97:54717)
+         ===================================================== -->
     <section class="screen hidden-screen" id="screen2">
-      <div class="v2-container">
-        <header class="v2-topbar">
-          <button class="v2-btn-white" id="s2BackBtn">
-            <span>←</span>
-            <span>Menu hoạt động</span>
-          </button>
+      <div class="lib-screen-root" id="libScreenRoot">
+        <img id="libTopRightDeco" src="static/figma_assets/ui/tree_branch_lib.svg" alt="" class="lib-deco-topright" />
+        <div id="libBottomStrip" class="lib-deco-bottom-strip"></div>
+        <div id="libCornerBadge" class="lib-corner-badge"></div>
 
-          <div class="brand-label">COLOR &amp; LEARN</div>
-
-          <div class="flex items-center gap-2">
-            <span id="s2GroupTag" class="font-bold text-xs tracking-wider text-[#695647] bg-white px-3 py-1.5 rounded-xl border border-[#ede2d4]">CHỦ ĐỀ</span>
-          </div>
-        </header>
-
-        <div class="lib-banner" id="libBanner">
-          <div class="min-w-0 flex-1">
-            <h2 class="font-bold text-2xl sm:text-4xl text-[#392416] leading-tight m-0" id="s2Title">Động vật</h2>
-            <p class="text-sm sm:text-base text-[#695647] mt-1 mb-0" id="s2Sub">Chọn một bức tranh để bắt đầu hoặc tô tiếp.</p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="bg-white rounded-2xl px-4 py-2.5 font-semibold text-base sm:text-lg text-[#392416] shadow-sm" id="s2CountBadge">
-              10 tranh
-            </div>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <button class="lib-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#392416] text-white cursor-pointer" data-filter="all">Tất cả</button>
-            <button class="lib-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#695647] border border-[#e8d9c9] cursor-pointer" data-filter="todo">Chưa tô</button>
-            <button class="lib-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#695647] border border-[#e8d9c9] cursor-pointer" data-filter="done">Đã tô ⭐</button>
-          </div>
-
-          <div class="flex items-center gap-2 flex-wrap">
-            <input id="libSearchInput" type="text" placeholder="🔍 Tìm tên tranh..." class="bg-white border border-[#e8d9c9] rounded-xl px-3.5 py-1.5 text-sm font-semibold text-[#392416] focus:outline-none focus:ring-2 focus:ring-amber-300 w-40 sm:w-52" />
-            <button id="resetCategoryBtn" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 cursor-pointer flex items-center gap-1 transition" title="Xóa nét đã tô của cả chủ đề này">
-              <span>🗑️</span><span>Xóa hết màu</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="lib-grid-scroll">
-          <div class="lib-grid" id="libGrid"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SCREEN 3: COLORING STUDIO (C&L v2 / 1.2 - Tô màu)
-         ================================================================ -->
-    <section class="screen hidden-screen" id="screen3">
-      <div class="v2-container">
-        <header class="v2-topbar">
-          <div class="flex items-center gap-3">
-            <button class="v2-btn-white" id="s3BackBtn">
-              <span>←</span>
-              <span>Thư viện</span>
-            </button>
-            <span class="font-semibold text-base sm:text-lg text-[#392416]" id="s3TopCatTitle">Tô màu · Động vật</span>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <button id="toggleGridBtn" class="px-3 py-2 rounded-xl bg-white border border-[#e8d9c9] text-xs font-bold text-[#695647] cursor-pointer hover:bg-amber-50">Lưới: Bật</button>
-            <button id="toggleSoundBtn" class="px-3 py-2 rounded-xl bg-white border border-[#e8d9c9] text-xs font-bold text-[#695647] cursor-pointer hover:bg-amber-50">Âm thanh: Bật</button>
-            <span class="hidden sm:inline brand-label ml-1">COLOR &amp; LEARN</span>
-          </div>
-        </header>
-
-        <div class="studio-grid">
-          <div class="studio-left">
-            <div class="flex flex-wrap items-center justify-between gap-2 canvas-tools-row">
-              <div class="flex items-baseline flex-wrap gap-2">
-                <h2 class="font-bold text-xl sm:text-2xl text-[#392416] m-0" id="studioArtTitle">Nhím</h2>
-                <button id="speakWordBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#faf5ec] border border-[#e8d9c9] text-xs sm:text-sm font-bold text-[#6b3910] cursor-pointer hover:bg-amber-100 transition" title="Nghe phát âm tiếng Anh">
-                  <span id="studioEngWord">hedgehog</span>
-                  <span id="studioIpa" class="text-[#695647] font-semibold">/ˈhedʒ.hɒɡ/</span>
-                  <span>🔊</span>
-                </button>
-              </div>
-
-              <div class="flex items-center gap-1 flex-nowrap overflow-x-auto">
-                <button id="modeBadgeToggle" class="px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-extrabold text-[#6b3910] cursor-pointer hover:bg-amber-100 whitespace-nowrap transition">
-                  ✏️ VẼ NÉT BÚT
-                </button>
-                <button id="undoBtn" class="px-2 py-1 rounded-xl bg-[#faf5ec] border border-[#e8d9c9] text-xs font-bold text-[#392416] disabled:opacity-40 cursor-pointer flex-shrink-0" title="Hoàn tác" disabled>↩️</button>
-                <button id="redoBtn" class="px-2 py-1 rounded-xl bg-[#faf5ec] border border-[#e8d9c9] text-xs font-bold text-[#392416] disabled:opacity-40 cursor-pointer flex-shrink-0" title="Làm lại" disabled>↪️</button>
-                <button id="zoomOutBtn" class="px-2 py-1 rounded-xl bg-[#faf5ec] border border-[#e8d9c9] text-xs font-bold text-[#392416] cursor-pointer flex-shrink-0" title="Thu nhỏ">➖</button>
-                <button id="zoomResetBtn" class="px-2 py-1 rounded-xl bg-[#faf5ec] border border-[#e8d9c9] text-xs font-bold text-[#392416] cursor-pointer flex-shrink-0" title="Vừa khung">100%</button>
-                <button id="zoomInBtn" class="px-2 py-1 rounded-xl bg-[#faf5ec] border border-[#e8d9c9] text-xs font-bold text-[#392416] cursor-pointer flex-shrink-0" title="Phóng to">➕</button>
-                <button id="cameraBtn" class="px-2.5 py-1 rounded-xl bg-sky-50 border border-sky-200 text-[11px] font-bold text-sky-800 cursor-pointer hover:bg-sky-100 whitespace-nowrap flex-shrink-0" title="Tải ảnh PNG về máy">📷 PNG</button>
-              </div>
-            </div>
-
-            <div class="canvas-stage-frame grid-bg" id="canvasStage">
-              <canvas id="colorCanvas"></canvas>
-              <canvas id="lineArtCanvas"></canvas>
-              <canvas id="fxCanvas"></canvas>
-            </div>
-          </div>
-
-          <!-- Right: Bảng màu (Figma C&L v2) -->
-          <aside class="studio-right">
-            <div>
-              <h3 class="font-bold text-xl sm:text-2xl text-[#392416] m-0">Bảng màu</h3>
-              <p class="text-xs sm:text-sm text-[#695647] mt-1 mb-0">Chọn một màu rồi vẽ nét hoặc chạm vào nền tranh.</p>
-            </div>
-
-            <div class="bg-white rounded-2xl p-3 flex items-center gap-3 shadow-sm">
-              <div id="activeColorCircle" class="w-9 h-9 rounded-full shadow-inner flex-shrink-0" style="background:#415C83;"></div>
-              <div class="min-w-0 flex-1">
-                <div class="font-bold text-[11px] tracking-wider uppercase text-[#10426b]">ĐANG CHỌN</div>
-                <div class="font-semibold text-base text-[#392416] truncate" id="activeColorName">Xanh lam</div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-4 gap-2" id="paletteGrid"></div>
-
-            <div class="bg-white/80 rounded-2xl p-2.5 flex flex-col gap-2">
-              <div class="grid grid-cols-4 gap-1.5">
-                <button class="tool-chip active" id="toolPencilBtn" data-tool="pencil" title="Bút chì tô nét">✏️ Bút</button>
-                <button class="tool-chip" id="toolBrushBtn" data-tool="brush" title="Cọ vẽ mềm">🖌️ Cọ</button>
-                <button class="tool-chip" id="toolFillBtn" data-tool="fill" title="Chạm vùng kín để đổ màu">🎨 Tô vùng</button>
-                <button class="tool-chip" id="toolEraserBtn" data-tool="eraser" title="Tẩy nét tô">🧽 Tẩy</button>
-              </div>
-              <div class="flex items-center justify-between gap-2 px-1 pt-0.5">
-                <span class="text-xs font-bold text-[#695647]">Cỡ nét:</span>
-                <div class="flex items-center gap-1.5">
-                  <button class="size-dot w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center cursor-pointer" data-size="8" title="Nhỏ"><span class="w-1.5 h-1.5 rounded-full bg-[#392416]"></span></button>
-                  <button class="size-dot w-7 h-7 rounded-full bg-sky-100 ring-2 ring-[#10426b] flex items-center justify-center cursor-pointer" data-size="18" title="Vừa"><span class="w-3 h-3 rounded-full bg-[#392416]"></span></button>
-                  <button class="size-dot w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center cursor-pointer" data-size="30" title="Lớn"><span class="w-4 h-4 rounded-full bg-[#392416]"></span></button>
-                  <button class="size-dot w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center cursor-pointer" data-size="44" title="Siêu lớn"><span class="w-5 h-5 rounded-full bg-[#392416]"></span></button>
+        <div class="lib-main-inner">
+          <header class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <button class="btn-back-orange" id="s2BackBtn" title="Quay lại menu chính" aria-label="Quay lại menu chính">
+                <img src="static/figma_assets/ui/btn_back.svg" alt="Quay lại" />
+              </button>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="font-extrabold text-xl sm:text-3xl uppercase tracking-tight m-0 truncate" id="s2Title">VẼ TRANH ĐỘNG VẬT</h2>
+                  <span class="ui-pill-btn !min-h-[32px] !px-3 text-xs sm:text-sm cursor-default" id="s2CountBadge">0 tranh</span>
                 </div>
               </div>
             </div>
 
-            <button id="clearColorBtn" class="w-full min-h-[46px] bg-white hover:bg-rose-50 text-[#392416] font-semibold text-base rounded-2xl border border-[#e2eff7] cursor-pointer transition shadow-sm">
-              Xóa màu nền
+            <div class="flex flex-wrap items-center gap-2">
+              <div id="libPagerWrap" class="hidden items-center gap-1.5">
+                <button class="ui-pill-btn !min-h-[44px] !px-3 text-sm" id="libPrevPageBtn" aria-label="Trang tranh trước">←</button>
+                <span class="ui-pill-btn !min-h-[44px] !px-3 text-xs font-extrabold cursor-default" id="libPageLabel">1 / 1</span>
+                <button class="ui-pill-btn !min-h-[44px] !px-3 text-sm" id="libNextPageBtn" aria-label="Trang tranh tiếp">→</button>
+              </div>
+              <button id="resetCategoryBtn" class="ui-pill-btn !text-rose-700 !bg-white/95 text-xs sm:text-sm" style="display:none;" title="Xóa màu toàn bộ danh mục">
+                🗑️ Xóa màu bộ này
+              </button>
+            </div>
+          </header>
+
+          <!-- Search & Status Filters -->
+          <div class="flex flex-wrap items-center justify-between gap-2 max-w-[1180px] w-full mx-auto">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button class="lib-filter-btn ui-pill-btn !min-h-[44px] text-xs sm:text-sm" data-filter="all">Tất cả</button>
+              <button class="lib-filter-btn ui-pill-btn !min-h-[44px] text-xs sm:text-sm" data-filter="unstarted">○ Chưa tô</button>
+              <button class="lib-filter-btn ui-pill-btn !min-h-[44px] text-xs sm:text-sm" data-filter="progress">• Đang tô</button>
+              <button class="lib-filter-btn ui-pill-btn !min-h-[44px] text-xs sm:text-sm" data-filter="done">✓ Hoàn tất</button>
+            </div>
+
+            <div class="relative flex-1 min-w-[200px] max-w-[300px]">
+              <input id="libSearchInput" type="search" placeholder="🔍 Tìm tên tranh / từ vựng..." class="w-full min-h-[44px] pl-3 pr-3 rounded-2xl border-2 border-white/90 bg-white/95 text-sm font-semibold text-[#392416] shadow-sm" />
+            </div>
+          </div>
+
+          <!-- Grid / Empty / Error Container -->
+          <div class="flex-1 min-h-0 overflow-y-auto py-1 pr-1" id="libScrollWrap">
+            <div class="lib-cards-grid" id="libGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCREEN 3: COLORING CANVAS (96:41601 & 97:61879)
+         ===================================================== -->
+    <section class="screen hidden-screen" id="screen3">
+      <div class="coloring-board grid-bg" id="coloringBoard">
+        <!-- Dual-Layer Drawing Stage -->
+        <main class="canvas-stage" id="canvasStage">
+          <canvas id="colorCanvas"></canvas>
+          <canvas id="lineArtCanvas"></canvas>
+          <canvas id="fxCanvas"></canvas>
+        </main>
+
+        <!-- Top Header Chrome -->
+        <header class="s3-topbar">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <button class="btn-back-orange" id="s3BackBtn" title="Lưu tiến độ và về thư viện" aria-label="Quay lại thư viện">
+              <img src="static/figma_assets/ui/btn_back.svg" alt="Quay lại" />
             </button>
 
-            <p class="text-xs text-[#695647] leading-relaxed m-0">
-              Bé có thể dùng <strong>Bút vẽ</strong> để tự tô hoặc <strong>Tô vùng</strong> để chạm nền tranh.
-            </p>
-          </aside>
+            <div class="bg-white/95 border border-[#ecdcc8] rounded-2xl px-3.5 py-2 shadow-sm flex items-center gap-2.5 flex-wrap">
+              <div>
+                <div class="flex items-baseline gap-2 flex-wrap">
+                  <span class="font-extrabold text-lg sm:text-xl text-[#392416]" id="studioTitleText">Khủng long</span>
+                  <span class="font-extrabold text-base sm:text-lg text-[#da1315]" id="studioEngText">dinosaur</span>
+                  <span class="font-semibold text-xs sm:text-sm text-[#695647]" id="studioIpaText">/ˈdaɪ.nə.sɔːr/</span>
+                </div>
+                <div class="text-xs font-semibold text-[#695647]" id="studioViText">Chú khủng long</div>
+              </div>
+              <button class="ui-pill-btn !min-h-[44px] !min-w-[44px] !px-2.5 !bg-[#faf5ec]" id="speakWordBtn" title="Nghe phát âm tiếng Anh" aria-label="Nghe phát âm">🔊</button>
+              <span class="status-badge status-unstarted" id="studioStatusBadge">○ Chưa tô</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap mr-2 sm:mr-[175px]">
+            <button class="ui-pill-btn !px-3.5" id="undoBtn" disabled title="Hoàn tác nét vẽ">↶ Hoàn tác</button>
+            <button class="ui-pill-btn !px-3.5" id="redoBtn" disabled title="Làm lại nét vẽ">↷ Làm lại</button>
+            <button class="ui-pill-btn !px-3.5 !text-rose-700" id="clearColorBtn" title="Xóa hết màu đưa về tranh trắng">🗑️ Xóa màu nền</button>
+            <button class="ui-pill-btn !px-3.5" id="cameraBtn" title="Tải tranh PNG về máy">📷 Lưu PNG</button>
+            <button class="ui-primary-btn" id="finishBtn" title="Hoàn tất bức tranh">✓ Hoàn tất</button>
+          </div>
+        </header>
+
+        <!-- Error / Retry Banner for Server Progress Sync Failure -->
+        <div id="syncErrorBanner" class="hidden fixed top-[84px] left-1/2 -translate-x-1/2 z-40 bg-[#ffe2d1] border-2 border-[#d97349] text-[#6b3910] px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-3">
+          <span class="text-sm font-bold">Chưa lưu được tiến độ lên máy chủ.</span>
+          <button id="retrySyncBtn" class="ui-pill-btn !min-h-[36px] !px-3 text-xs font-extrabold">Thử lại</button>
         </div>
 
-        <footer class="flex items-center justify-between gap-4 flex-shrink-0 studio-footer">
-          <span class="text-sm sm:text-base text-[#695647] hidden sm:inline">Kéo bút để tô màu hoặc chạm nền tranh để đổ màu kín.</span>
-          <button id="finishBtn" class="v2-btn-dark ml-auto">
-            <span>Hoàn tất</span>
+        <!-- Top-Right Tree Branch & Wooden Reference Sample Board (96:41601) -->
+        <div class="wooden-sample-wrap">
+          <img src="static/figma_assets/ui/tree_branch_canvas.svg" alt="" class="wooden-tree-svg" />
+          <div class="wooden-board-slot-wrap" id="sampleBoardBtn" title="Hình màu gợi ý">
+            <div class="wooden-board-preview">
+              <img id="canvasSampleImg" src="static/figma_assets/art/dino_colored.svg" alt="Hình mẫu tham khảo" />
+            </div>
+            <img src="static/figma_assets/ui/hanging_board.svg" alt="" class="wooden-board-svg" />
+          </div>
+        </div>
+
+        <!-- Right-Edge Tool Dock (Brush Fill / Yellow Pencil / Soft Brush / Eraser / Size / Zoom / Settings) -->
+        <aside class="right-tool-dock">
+          <button class="docked-figma-tool" id="brushFillToolBtn" data-tool="fill" title="Cọ chạm nền để tô màu (Tap Fill)" aria-label="Cọ chạm tô vùng">
+            <img src="static/figma_assets/ui/tool_brush.svg" alt="Cọ tô vùng" />
           </button>
+
+          <button class="docked-figma-tool active" id="pencilDrawToolBtn" data-tool="pencil" title="Bút chì vẽ nét tự do" aria-label="Bút chì vẽ nét">
+            <img src="static/figma_assets/ui/tool_pencil.svg" alt="Bút chì vẽ nét" />
+          </button>
+
+          <div class="mini-dock-pill">
+            <button class="mini-tool-btn" id="softBrushBtn" data-tool="brush" title="Cọ vẽ mềm">🖌️</button>
+            <button class="mini-tool-btn" id="eraserToolBtn" data-tool="eraser" title="Tẩy nét">🧽</button>
+            <button class="mini-tool-btn" id="settingsPopoverBtn" title="Cỡ nét, thu phóng &amp; lưới">⚙️</button>
+          </div>
+        </aside>
+
+        <!-- Studio Settings Popover (Brush size / Zoom / Grid / Sound) -->
+        <div class="popover-card hidden" id="studioPopover">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#695647] mb-2">Cỡ nét vẽ</div>
+          <div class="flex items-center gap-2 mb-3">
+            <button class="size-dot w-11 h-11 rounded-full bg-[#faf5ec] border border-[#e2d5c4] flex items-center justify-center cursor-pointer" data-size="8" title="Nhỏ"><span class="w-2 h-2 rounded-full bg-[#392416]"></span></button>
+            <button class="size-dot w-11 h-11 rounded-full bg-[#ddf5ff] ring-2 ring-[#10426b] flex items-center justify-center cursor-pointer" data-size="18" title="Vừa"><span class="w-3.5 h-3.5 rounded-full bg-[#392416]"></span></button>
+            <button class="size-dot w-11 h-11 rounded-full bg-[#faf5ec] border border-[#e2d5c4] flex items-center justify-center cursor-pointer" data-size="30" title="Lớn"><span class="w-5 h-5 rounded-full bg-[#392416]"></span></button>
+            <button class="size-dot w-11 h-11 rounded-full bg-[#faf5ec] border border-[#e2d5c4] flex items-center justify-center cursor-pointer" data-size="44" title="Siêu lớn"><span class="w-6 h-6 rounded-full bg-[#392416]"></span></button>
+          </div>
+
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#695647] mb-1.5">Thu phóng khung</div>
+          <div class="flex items-center gap-1.5 mb-3">
+            <button class="mini-tool-btn !w-11 !h-11" id="zoomOutBtn" title="Thu nhỏ">−</button>
+            <button class="ui-pill-btn !min-h-[44px] !px-3 text-xs font-extrabold" id="zoomResetBtn">100%</button>
+            <button class="mini-tool-btn !w-11 !h-11" id="zoomInBtn" title="Phóng to">+</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button class="ui-pill-btn !min-h-[44px] text-xs font-bold flex-1" id="toggleGridBtn">Lưới: Bật</button>
+            <button class="ui-pill-btn !min-h-[44px] text-xs font-bold flex-1" id="toggleSoundBtn">Âm thanh: Bật</button>
+          </div>
+        </div>
+
+        <!-- Bottom Rounded Paint Tokens Palette (7 Figma Paint Tokens + Custom) -->
+        <footer class="bottom-palette-wrap">
+          <div class="palette-pill-bar" id="paletteBar" role="radiogroup" aria-label="Bảng 7 màu tô"></div>
         </footer>
       </div>
     </section>
 
-    <!-- ================================================================
-         SCREEN 4: COMPLETION SCREEN (C&L v2 / 1.3 - Hoàn tất)
-         ================================================================ -->
+    <!-- =====================================================
+         SCREEN 4: COMPLETION CELEBRATION (Hoàn tất)
+         ===================================================== -->
     <section class="screen hidden-screen" id="screen4">
-      <div class="v2-container">
-        <header class="v2-topbar">
-          <div class="flex items-center gap-3">
-            <button class="v2-btn-white" id="s4BackBtn">
-              <span>←</span>
-              <span>Thư viện</span>
-            </button>
-            <span class="font-semibold text-base sm:text-lg text-[#392416]" id="s4TopTitle">Hoàn tất · Nhím</span>
+      <div class="w-full h-full flex items-center justify-center p-4 sm:p-8" style="background: linear-gradient(155deg, #d9f6ff 0%, #faf5ec 50%, #e3f3d8 100%);">
+        <div class="max-w-4xl w-full bg-white/95 border-4 border-white rounded-[36px] shadow-2xl p-5 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center relative overflow-hidden">
+          <!-- Left: Mascot & Artwork -->
+          <div class="flex flex-col items-center gap-4">
+            <div class="w-full aspect-square max-h-[310px] bg-white rounded-3xl border-2 border-[#f1e5d6] p-4 flex items-center justify-center shadow-inner">
+              <img id="s4ResultImg" alt="Tranh bé vừa hoàn tất" class="max-w-full max-h-full object-contain rounded-xl" />
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <button id="s4SpeakBtn" class="ui-pill-btn !bg-[#faf5ec] text-sm">🔊 Nghe lại từ vựng</button>
+              <button id="s4DownloadBtn" class="ui-pill-btn !bg-[#ddf5ff] !text-[#10426b] text-sm">📷 Tải tranh PNG</button>
+            </div>
           </div>
 
-          <span class="brand-label">COLOR &amp; LEARN</span>
-        </header>
-
-        <div class="studio-grid">
-          <div class="studio-left">
+          <!-- Right: Celebration Text & Return Actions -->
+          <div class="bg-[#e3f3d8] rounded-3xl p-5 sm:p-6 flex flex-col gap-4">
             <div class="flex items-center justify-between gap-2">
-              <h2 class="font-bold text-xl sm:text-2xl text-[#392416] m-0" id="s4CardTitle">Tranh của bé</h2>
-              <span class="px-3 py-1 rounded-full bg-emerald-50 text-[#1e5e32] text-xs font-extrabold border border-emerald-200">
-                ⭐⭐⭐ ĐÃ HOÀN TẤT
-              </span>
-            </div>
-
-            <div class="flex-1 min-h-0 bg-white border border-[#e8d9c9] rounded-2xl p-4 flex items-center justify-center overflow-hidden">
-              <img id="s4ResultImg" alt="Tranh bé vừa tô" class="max-w-full max-h-full object-contain rounded-xl" />
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <button id="s4SpeakBtn" class="px-4 py-2 rounded-xl bg-[#faf5ec] border border-[#e8d9c9] font-bold text-sm text-[#6b3910] cursor-pointer hover:bg-amber-100">
-                🔊 Nghe từ vựng
-              </button>
-              <button id="s4DownloadBtn" class="px-4 py-2 rounded-xl bg-sky-50 border border-sky-200 font-bold text-sm text-sky-800 cursor-pointer hover:bg-sky-100">
-                📷 Tải tranh PNG
-              </button>
-            </div>
-          </div>
-
-          <aside class="studio-right" style="background: var(--surface-done);">
-            <div class="font-bold text-xs sm:text-sm tracking-wider text-[#1e5e32]">✓ ĐÃ HOÀN TẤT</div>
-            <h2 class="font-bold text-2xl sm:text-3xl text-[#392416] m-0 leading-tight">Bé làm được rồi!</h2>
-            <p class="text-sm sm:text-base text-[#695647] leading-relaxed m-0">
-              Tranh vừa tô đã được đánh dấu hoàn tất. Bé có thể chọn thêm một bức tranh hoặc quay về menu.
-            </p>
-
-            <div class="bg-white/90 rounded-2xl p-4 flex items-center justify-between shadow-sm">
-              <div class="text-2xl">⭐⭐⭐</div>
-              <div class="text-right">
-                <div class="text-xs font-bold text-[#1e5e32] uppercase">Phần thưởng</div>
-                <div class="font-extrabold text-lg text-[#392416]">+3 Ngôi sao</div>
+              <span class="status-badge status-done text-xs font-extrabold">✓ ĐÃ HOÀN TẤT</span>
+              <div class="flex items-center gap-1">
+                <img src="static/figma_assets/ui/star_filled.svg" alt="" class="w-7 h-7" />
+                <img src="static/figma_assets/ui/star_filled.svg" alt="" class="w-8 h-8 -mt-1" />
+                <img src="static/figma_assets/ui/star_filled.svg" alt="" class="w-7 h-7" />
               </div>
             </div>
 
-            <div class="mt-auto flex flex-col gap-3 pt-2">
-              <button id="chooseAnotherBtn" class="v2-btn-dark w-full">
-                <span>Chọn tranh khác</span>
-              </button>
-              <button id="backHomeBtn" class="v2-btn-white w-full border-[#cce5c2]">
-                Về menu hoạt động
-              </button>
+            <div>
+              <h2 class="font-extrabold text-2xl sm:text-3xl text-[#146139] m-0">Siêu quá! Bé làm được rồi!</h2>
+              <p class="text-sm sm:text-base text-[#392416] mt-1 mb-0" id="s4CardTitle">Khủng long · dinosaur</p>
+              <p class="text-xs sm:text-sm text-[#695647] mt-0.5 mb-0" id="s4WordDetails">/ˈdaɪ.nə.sɔːr/ — Chú khủng long</p>
             </div>
-          </aside>
+
+            <div class="flex items-center gap-3 bg-white/85 rounded-2xl p-3">
+              <img src="static/figma_assets/mascot_girl_cat.svg" alt="Bé và mèo chúc mừng" class="w-20 h-20 object-contain flex-shrink-0" />
+              <div class="text-xs sm:text-sm font-semibold text-[#6b3910] leading-snug">
+                Tranh đã được lưu lại và mở khóa <strong>3 ngôi sao vàng</strong> trong thư viện của bé!
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5 pt-1">
+              <button id="s4BackLibraryBtn" class="ui-primary-btn w-full">Chọn tranh khác trong bộ này</button>
+              <button id="s4BackMenuBtn" class="ui-pill-btn w-full">Về menu hoạt động</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -952,168 +1178,250 @@
 
   <script>
     /**
-     * COLOR & LEARN — Complete Interactive Game (C&L v2 Figma Design Sync)
+     * COLOR & LEARN — Complete Interactive Web & APK Engine
+     * Grounded in Figma Pages:
+     *  - 0:1 Giao diện & Prototype (Illustrated Vector Flow)
+     *  - 44:48802 Component (Cleaned SVGs)
+     *  - 125:46320 Design System (Semantic Tokens, Paint Tokens, State Guards, A11y)
      */
 
-    const FIGMA_SWATCHES = [
-      { name: 'Xanh lam', hex: '#415C83' },
-      { name: 'Hồng', hex: '#CD61A3' },
-      { name: 'Cam đất', hex: '#D97349' },
-      { name: 'Xanh lá', hex: '#6FC219' },
-      { name: 'Vàng', hex: '#DDC92D' },
-      { name: 'Đỏ', hex: '#DA1315' },
-      { name: 'Than', hex: '#3F3F3F' }
+    const PAINT_TOKENS = [
+      { name: 'Xanh lam', hex: '#415C83', darkText: false },
+      { name: 'Hồng', hex: '#CD61A3', darkText: false },
+      { name: 'Cam đất', hex: '#D97349', darkText: false },
+      { name: 'Xanh lá', hex: '#6FC219', darkText: false },
+      { name: 'Vàng', hex: '#DDC92D', darkText: true },
+      { name: 'Đỏ', hex: '#DA1315', darkText: false },
+      { name: 'Than', hex: '#3F3F3F', darkText: false }
     ];
 
-    const CATEGORY_META = {
-      '1': { bg: '#ffe2d1', subtitle: 'Tô các bạn động vật', tag: 'CHỦ ĐỀ', thumb: '/static/figma_assets/v2/thumb_1_dong_vat.png' },
-      '2': { bg: '#ddf5ff', subtitle: 'Khám phá thế giới kẹo', tag: 'CHỦ ĐỀ', thumb: '/static/figma_assets/v2/thumb_2_keo_ngot.png' },
-      '3': { bg: '#e3f3d8', subtitle: 'Gặp các bạn biết bay', tag: 'CHỦ ĐỀ', thumb: '/static/figma_assets/v2/thumb_3_loai_bay.png' },
-      '4': { bg: '#ffe2d1', subtitle: 'Luyện chọn màu', tag: 'HOẠT ĐỘNG', thumb: '/static/figma_assets/v2/thumb_4_tap_to.png' },
-      '5': { bg: '#ddf5ff', subtitle: 'Mở bộ tranh PNG', tag: 'ĐỊNH DẠNG ẢNH', thumb: '/static/figma_assets/v2/thumb_5_png.png' },
-      '6': { bg: '#e3f3d8', subtitle: 'Mở bộ tranh SVG', tag: 'ĐỊNH DẠNG ẢNH', thumb: '/static/figma_assets/v2/thumb_6_svg.png' }
+    /* Per-category theme styling matching Figma 0:1 screens & Design System 01/05 normalized classifications */
+    const CATEGORY_THEME = {
+      '1': {
+        cardBg: 'static/figma_assets/cards_svg/card_1_dong_vat.svg',
+        numColor: '#6B3910',
+        titleColor: '#6B3910',
+        pillColor: '#392416',
+        classLabel: 'Chủ đề',
+        libTitle: 'VẼ TRANH ĐỘNG VẬT',
+        libTitleColor: '#6B3910',
+        libBg: 'linear-gradient(160deg, #dcf5ff 0%, #fff0dc 56%, #eefad8 100%)',
+        topDeco: 'static/figma_assets/ui/tree_branch_lib.svg',
+        bottomMode: 'grass'
+      },
+      '2': {
+        cardBg: 'static/figma_assets/cards_svg/card_2_keo_ngot.svg',
+        numColor: '#10426B',
+        titleColor: '#10426B',
+        pillColor: '#10426B',
+        classLabel: 'Chủ đề',
+        libTitle: 'VẼ TRANH CÁI KẸO',
+        libTitleColor: '#10426B',
+        libBg: 'linear-gradient(165deg, #daf6ff 0%, #ecfbff 60%, #d4f4ff 100%)',
+        topDeco: 'static/figma_assets/ui/candy_cluster.svg',
+        bottomMode: 'candy'
+      },
+      '3': {
+        cardBg: 'static/figma_assets/cards_svg/card_3_loai_bay.svg',
+        numColor: '#146139',
+        titleColor: '#146139',
+        pillColor: '#146139',
+        classLabel: 'Chủ đề',
+        libTitle: 'VẼ TRANH LOÀI BAY',
+        libTitleColor: '#146139',
+        libBg: 'linear-gradient(160deg, #ebffd9 0%, #f5ffe9 65%, #ddf7c7 100%)',
+        topDeco: 'static/figma_assets/ui/butterfly_deco.svg',
+        bottomMode: 'grass'
+      },
+      '4': {
+        cardBg: 'static/figma_assets/cards_svg/card_4_tap_to.svg',
+        numColor: '#10426B',
+        titleColor: '#10426B',
+        pillColor: '#392416',
+        classLabel: 'Hoạt động',
+        libTitle: 'VẼ TRANH TẬP TÔ',
+        libTitleColor: '#10426B',
+        libBg: 'linear-gradient(180deg, #d7f4ff 0%, #eefaff 68%, #e4f7da 100%)',
+        topDeco: 'static/figma_assets/ui/sun_deco.svg',
+        bottomMode: 'mountains'
+      },
+      '5': {
+        cardBg: 'static/figma_assets/cards_svg/card_5_png.svg',
+        numColor: '#10426B',
+        titleColor: '#10426B',
+        pillColor: '#392416',
+        classLabel: 'Định dạng ảnh',
+        libTitle: 'VẼ TRANH PNG',
+        libTitleColor: '#10426B',
+        libBg: 'linear-gradient(165deg, #dcf8ff 0%, #e7fbff 65%, #d6f5ff 100%)',
+        topDeco: 'static/figma_assets/ui/candy_cluster.svg',
+        bottomMode: 'candy'
+      },
+      '6': {
+        cardBg: 'static/figma_assets/cards_svg/card_6_svg.svg',
+        numColor: '#6B3910',
+        titleColor: '#6B3910',
+        pillColor: '#392416',
+        classLabel: 'Định dạng ảnh',
+        libTitle: 'VẼ TRANH SVG',
+        libTitleColor: '#6B3910',
+        libBg: 'linear-gradient(155deg, #ffe7d1 0%, #fff3e6 60%, #eaf6d8 100%)',
+        topDeco: 'static/figma_assets/ui/butterfly_deco.svg',
+        bottomMode: 'lion'
+      }
     };
 
-    const ONBOARD_STEPS = [
+    const GUIDE_STEPS = [
       {
-        bg: '#ffe2d1',
-        tagColor: '#6b3910',
-        topStep: 'HƯỚNG DẪN · 01 / 03',
-        tag: 'BƯỚC 01 / 03',
-        title: 'Chào bé!',
-        desc: 'Chào mừng bé đến với Color & Learn. Cùng khám phá những bức tranh và tự chọn màu bé thích nhé!',
-        footerCount: 'Hướng dẫn 1 / 3',
-        nextText: 'Làm quen',
-        showBack: false,
-        speech: 'Chào mừng bé đến với Color & Learn. Cùng khám phá những bức tranh và tự chọn màu bé thích nhé!',
-        renderRight: (resolveUrl) => `
-          <img src="${resolveUrl('/static/figma_assets/v2/welcome_mascot.png')}" alt="Chào bé!" class="w-full max-w-[330px] h-auto object-contain block" />
-          <div class="font-bold text-xs sm:text-sm text-[#6b3910]">Bé đã sẵn sàng chưa?</div>
-        `
+        spotlightCard: -1,
+        alignRight: false,
+        mascot: 'static/figma_assets/mascot_girl.svg',
+        text: 'XIN CHÀO!\nCÁC BẠN ĐẾN VỚI TRÒ CHƠI VUI HỌC.',
+        cta: 'Tiếp theo →'
       },
       {
-        bg: '#ddf5ff',
-        tagColor: '#10426b',
-        topStep: 'HƯỚNG DẪN · 02 / 03',
-        tag: 'BƯỚC 02 / 03',
-        title: 'Chọn tranh bé thích',
-        desc: 'Chọn một mục trên menu. Trong thư viện, chạm vào một bức tranh để mở bàn tô.',
-        footerCount: 'Hướng dẫn 2 / 3',
-        nextText: 'Tiếp theo',
-        showBack: true,
-        speech: 'Chọn một mục trên menu. Trong thư viện, chạm vào một bức tranh để mở bàn tô.',
-        renderRight: (resolveUrl) => {
-          const stars = `
-            <div class="flex justify-end w-full gap-0.5 mb-0.5">
-              <span class="text-slate-300 text-base leading-none">★</span>
-              <span class="text-slate-300 text-base leading-none">★</span>
-              <span class="text-slate-300 text-base leading-none">★</span>
-            </div>`;
-          return `
-            <div class="onboard-sample-grid max-w-[340px]">
-              <div class="onboard-sample-tile border border-slate-100 shadow-sm">
-                ${stars}
-                <img src="${resolveUrl('/static/figma_assets/art/nhim.svg')}" alt="Nhím" class="h-24 w-auto object-contain" />
-                <div class="font-bold text-sm text-[#392416]">Nhím</div>
-              </div>
-              <div class="onboard-sample-tile border border-slate-100 shadow-sm">
-                ${stars}
-                <img src="${resolveUrl('/static/figma_assets/art/keo_xoan.svg')}" alt="Kẹo xoắn" class="h-24 w-auto object-contain" />
-                <div class="font-bold text-sm text-[#392416]">Kẹo xoắn</div>
-              </div>
-            </div>
-            <div class="font-bold text-xs sm:text-sm text-[#6b3910]">Chọn một bức tranh trong thư viện</div>
-          `;
-        }
+        spotlightCard: -1,
+        alignRight: false,
+        mascot: 'static/figma_assets/mascot_girl.svg',
+        text: 'HÃY CÙNG THAM GIA VỚI CHÚNG MÌNH NHÉ!',
+        cta: 'Khám phá ngay →'
       },
       {
-        bg: '#dff3d8',
-        tagColor: '#1e5e32',
-        topStep: 'HƯỚNG DẪN · 03 / 03',
-        tag: 'BƯỚC 03 / 03',
-        title: 'Chọn màu rồi tô',
-        desc: 'Chạm vào một màu, sau đó chạm vào nền tranh. Khi đã ưng ý, chọn “Hoàn tất” để xem thành quả.',
-        footerCount: 'Hướng dẫn 3 / 3',
-        nextText: 'Vào menu',
-        showBack: true,
-        speech: 'Chạm vào một màu, sau đó chạm vào nền tranh. Khi đã ưng ý, chọn Hoàn tất để xem thành quả.',
-        renderRight: (resolveUrl) => `
-          <img src="${resolveUrl('/static/figma_assets/v2/dino_step3.png')}" alt="Tranh màu minh họa" class="w-full max-w-[300px] max-h-[260px] object-contain block" />
-          <div class="font-bold text-xs sm:text-sm text-[#6b3910]">Mỗi bức tranh là một sáng tạo riêng</div>
-        `
+        spotlightCard: 0,
+        alignRight: false,
+        mascot: 'static/figma_assets/mascot_girl.svg',
+        text: 'Mục này bé lựa chọn “Động vật” để tô màu.',
+        cta: 'Tiếp theo →'
+      },
+      {
+        spotlightCard: 1,
+        alignRight: false,
+        mascot: 'static/figma_assets/mascot_girl.svg',
+        text: 'Thế giới “Kẹo ngọt” bé chọn các kẹo để tô nhé!',
+        cta: 'Tiếp theo →'
+      },
+      {
+        spotlightCard: 2,
+        alignRight: false,
+        mascot: 'static/figma_assets/mascot_girl.svg',
+        text: 'Các “Loài bay” động vật biết bay cùng khám phá nhé!',
+        cta: 'Tiếp theo →'
+      },
+      {
+        spotlightCard: 3,
+        alignRight: true, // Flipped bottom-right so Card 4 bottom-left stays completely uncovered!
+        mascot: 'static/figma_assets/mascot_girl.svg',
+        text: 'Chủ đề “Tập tô” giúp bé chọn khung cảnh để tô màu.',
+        cta: 'Tiếp theo →'
+      },
+      {
+        spotlightCard: 4,
+        alignRight: false,
+        mascot: 'static/figma_assets/mascot_girl.svg',
+        text: 'Bộ tranh “PNG” bé tô trên ảnh nét rõ.',
+        cta: 'Tiếp theo →'
+      },
+      {
+        spotlightCard: 5,
+        alignRight: false,
+        mascot: 'static/figma_assets/mascot_girl.svg',
+        text: 'Bộ tranh “SVG” bé tô trên thư viện vector sắc nét.',
+        cta: 'Tiếp theo →'
+      },
+      {
+        spotlightCard: 'all',
+        alignRight: false,
+        mascot: 'static/figma_assets/mascot_girl_cat.svg',
+        text: 'Siêu quá bạn đã học hết rồi.\nNào cùng chơi nhé!',
+        cta: 'Bắt đầu chơi!'
       }
     ];
 
     const OFFLINE_DEFAULT_CATEGORIES = [
       {
-        id: 1, letter: '1', name: 'Động vật', avatar_url: '/static/figma_assets/v2/thumb_1_dong_vat.png',
+        id: 1, letter: '1', name: 'Động vật', avatar_url: '/static/figma_assets/cards_svg/card_1_dong_vat.svg',
         items: [
-          { id: 101, vocabulary_id: 101, category_id: 1, title: 'Nhím', word: 'hedgehog', ipa: '/ˈhedʒ.hɒɡ/', vietnamese_meaning: 'Con nhím', line_art_url: '/static/figma_assets/art/nhim.svg', stars: 0 },
-          { id: 102, vocabulary_id: 102, category_id: 1, title: 'Gà', word: 'rooster', ipa: '/ˈruː.stər/', vietnamese_meaning: 'Con gà', line_art_url: '/static/figma_assets/art/ga.svg', stars: 0 },
-          { id: 103, vocabulary_id: 103, category_id: 1, title: 'Thỏ', word: 'rabbit', ipa: '/ˈræb.ɪt/', vietnamese_meaning: 'Con thỏ', line_art_url: '/static/figma_assets/art/tho.svg', stars: 0 },
-          { id: 104, vocabulary_id: 104, category_id: 1, title: 'Vịt', word: 'duck', ipa: '/dʌk/', vietnamese_meaning: 'Con vịt', line_art_url: '/static/figma_assets/art/vit.svg', stars: 0 },
-          { id: 105, vocabulary_id: 105, category_id: 1, title: 'Cừu', word: 'sheep', ipa: '/ʃiːp/', vietnamese_meaning: 'Con cừu', line_art_url: '/static/figma_assets/art/cuu.svg', stars: 0 },
-          { id: 106, vocabulary_id: 106, category_id: 1, title: 'Chó', word: 'dog', ipa: '/dɒɡ/', vietnamese_meaning: 'Con chó', line_art_url: '/static/figma_assets/art/cho.svg', stars: 0 },
-          { id: 107, vocabulary_id: 107, category_id: 1, title: 'Sói', word: 'wolf', ipa: '/wʊlf/', vietnamese_meaning: 'Con sói', line_art_url: '/static/figma_assets/art/soi.svg', stars: 0 },
-          { id: 108, vocabulary_id: 108, category_id: 1, title: 'Rùa', word: 'turtle', ipa: '/ˈtɜːr.təl/', vietnamese_meaning: 'Con rùa', line_art_url: '/static/figma_assets/art/rua.svg', stars: 0 },
-          { id: 109, vocabulary_id: 109, category_id: 1, title: 'Hươu', word: 'deer', ipa: '/dɪr/', vietnamese_meaning: 'Con hươu', line_art_url: '/static/figma_assets/art/huou.svg', stars: 0 },
-          { id: 110, vocabulary_id: 110, category_id: 1, title: 'Nai', word: 'fawn', ipa: '/fɔːn/', vietnamese_meaning: 'Con nai', line_art_url: '/static/figma_assets/art/nai.svg', stars: 0 }
+          { id: 101, vocabulary_id: 101, category_id: 1, title: 'Nhím', word: 'hedgehog', ipa: '/ˈhedʒ.hɒɡ/', vietnamese_meaning: 'Con nhím', line_art_url: '/static/figma_assets/art/nhim.svg', preview_url: '', stars: 0, completed: false },
+          { id: 102, vocabulary_id: 102, category_id: 1, title: 'Gà', word: 'rooster', ipa: '/ˈruː.stər/', vietnamese_meaning: 'Con gà', line_art_url: '/static/figma_assets/art/ga.svg', preview_url: '', stars: 0, completed: false },
+          { id: 103, vocabulary_id: 103, category_id: 1, title: 'Thỏ', word: 'rabbit', ipa: '/ˈræb.ɪt/', vietnamese_meaning: 'Con thỏ', line_art_url: '/static/figma_assets/art/tho.svg', preview_url: '', stars: 0, completed: false },
+          { id: 104, vocabulary_id: 104, category_id: 1, title: 'Vịt', word: 'duck', ipa: '/dʌk/', vietnamese_meaning: 'Con vịt', line_art_url: '/static/figma_assets/art/vit.svg', preview_url: '', stars: 0, completed: false },
+          { id: 105, vocabulary_id: 105, category_id: 1, title: 'Cừu', word: 'sheep', ipa: '/ʃiːp/', vietnamese_meaning: 'Con cừu', line_art_url: '/static/figma_assets/art/cuu.svg', preview_url: '', stars: 0, completed: false },
+          { id: 106, vocabulary_id: 106, category_id: 1, title: 'Chó', word: 'dog', ipa: '/dɒɡ/', vietnamese_meaning: 'Con chó', line_art_url: '/static/figma_assets/art/cho.svg', preview_url: '', stars: 0, completed: false },
+          { id: 107, vocabulary_id: 107, category_id: 1, title: 'Sói', word: 'wolf', ipa: '/wʊlf/', vietnamese_meaning: 'Con sói', line_art_url: '/static/figma_assets/art/soi.svg', preview_url: '', stars: 0, completed: false },
+          { id: 108, vocabulary_id: 108, category_id: 1, title: 'Rùa', word: 'turtle', ipa: '/ˈtɜːr.təl/', vietnamese_meaning: 'Con rùa', line_art_url: '/static/figma_assets/art/rua.svg', preview_url: '', stars: 0, completed: false },
+          { id: 109, vocabulary_id: 109, category_id: 1, title: 'Hươu', word: 'giraffe', ipa: '/dʒəˈræf/', vietnamese_meaning: 'Hươu cao cổ', line_art_url: '/static/figma_assets/art/huou.svg', preview_url: '', stars: 0, completed: false },
+          { id: 110, vocabulary_id: 110, category_id: 1, title: 'Nai', word: 'deer', ipa: '/dɪr/', vietnamese_meaning: 'Con nai', line_art_url: '/static/figma_assets/art/nai.svg', preview_url: '', stars: 0, completed: false }
         ]
       },
       {
-        id: 2, letter: '2', name: 'Kẹo ngọt', avatar_url: '/static/figma_assets/v2/thumb_2_keo_ngot.png',
+        id: 2, letter: '2', name: 'Kẹo ngọt', avatar_url: '/static/figma_assets/cards_svg/card_2_keo_ngot.svg',
         items: [
-          { id: 201, vocabulary_id: 201, category_id: 2, title: 'Kẹo xoắn', word: 'candy', ipa: '/ˈkæn.di/', vietnamese_meaning: 'Kẹo xoắn', line_art_url: '/static/figma_assets/art/keo_xoan.svg', stars: 0 },
-          { id: 202, vocabulary_id: 202, category_id: 2, title: 'Trái cây', word: 'fruit', ipa: '/fruːt/', vietnamese_meaning: 'Trái cây', line_art_url: '/static/figma_assets/art/trai_cay.svg', stars: 0 },
-          { id: 203, vocabulary_id: 203, category_id: 2, title: 'Ngựa', word: 'candy horse', ipa: '/hɔːrs/', vietnamese_meaning: 'Ngựa kẹo', line_art_url: '/static/figma_assets/art/ngua_keo.svg', stars: 0 },
-          { id: 204, vocabulary_id: 204, category_id: 2, title: 'Trái tim', word: 'heart', ipa: '/hɑːrt/', vietnamese_meaning: 'Trái tim', line_art_url: '/static/figma_assets/art/trai_tim.svg', stars: 0 },
-          { id: 205, vocabulary_id: 205, category_id: 2, title: 'Sao', word: 'star', ipa: '/stɑːr/', vietnamese_meaning: 'Ngôi sao', line_art_url: '/static/figma_assets/art/sao.svg', stars: 0 }
+          { id: 201, vocabulary_id: 201, category_id: 2, title: 'Kẹo xoắn', word: 'candy', ipa: '/ˈkæn.di/', vietnamese_meaning: 'Kẹo xoắn', line_art_url: '/static/figma_assets/art/keo_xoan.svg', preview_url: '', stars: 0, completed: false },
+          { id: 202, vocabulary_id: 202, category_id: 2, title: 'Trái cây', word: 'fruit', ipa: '/fruːt/', vietnamese_meaning: 'Trái cây', line_art_url: '/static/figma_assets/art/trai_cay.svg', preview_url: '', stars: 0, completed: false },
+          { id: 203, vocabulary_id: 203, category_id: 2, title: 'Ngựa', word: 'unicorn', ipa: '/ˈjuː.nɪ.kɔːrn/', vietnamese_meaning: 'Ngựa kẹo', line_art_url: '/static/figma_assets/art/ngua_keo.svg', preview_url: '', stars: 0, completed: false },
+          { id: 204, vocabulary_id: 204, category_id: 2, title: 'Trái tim', word: 'heart', ipa: '/hɑːrt/', vietnamese_meaning: 'Trái tim', line_art_url: '/static/figma_assets/art/trai_tim.svg', preview_url: '', stars: 0, completed: false },
+          { id: 205, vocabulary_id: 205, category_id: 2, title: 'Sao', word: 'star', ipa: '/stɑːr/', vietnamese_meaning: 'Ngôi sao', line_art_url: '/static/figma_assets/art/sao.svg', preview_url: '', stars: 0, completed: false },
+          { id: 206, vocabulary_id: 206, category_id: 2, title: 'Bánh ngọt', word: 'cupcake', ipa: '/ˈkʌp.keɪk/', vietnamese_meaning: 'Bánh ngọt', line_art_url: '/static/figma_assets/art/banh_ngot.svg', preview_url: '', stars: 0, completed: false },
+          { id: 207, vocabulary_id: 207, category_id: 2, title: 'Kim cương', word: 'diamond', ipa: '/ˈdaɪ.mənd/', vietnamese_meaning: 'Kẹo kim cương', line_art_url: '/static/figma_assets/art/keo_kim_cuong.svg', preview_url: '', stars: 0, completed: false },
+          { id: 208, vocabulary_id: 208, category_id: 2, title: 'Vương miện', word: 'crown', ipa: '/kraʊn/', vietnamese_meaning: 'Vương miện kẹo', line_art_url: '/static/figma_assets/art/vuong_mien.svg', preview_url: '', stars: 0, completed: false },
+          { id: 209, vocabulary_id: 209, category_id: 2, title: 'Vỏ sò', word: 'seashell', ipa: '/ˈsiː.ʃel/', vietnamese_meaning: 'Vỏ sò ngọt', line_art_url: '/static/figma_assets/art/vo_so.svg', preview_url: '', stars: 0, completed: false },
+          { id: 210, vocabulary_id: 210, category_id: 2, title: 'Cây kem', word: 'cotton candy', ipa: '/ˈkɒt.ən ˈkæn.di/', vietnamese_meaning: 'Kẹo bông gòn', line_art_url: '/static/figma_assets/art/cay_kem.svg', preview_url: '', stars: 0, completed: false }
         ]
       },
       {
-        id: 3, letter: '3', name: 'Loài bay', avatar_url: '/static/figma_assets/v2/thumb_3_loai_bay.png',
+        id: 3, letter: '3', name: 'Loài bay', avatar_url: '/static/figma_assets/cards_svg/card_3_loai_bay.svg',
         items: [
-          { id: 301, vocabulary_id: 301, category_id: 3, title: 'Chim bay', word: 'bird', ipa: '/bɜːrd/', vietnamese_meaning: 'Chim bay', line_art_url: '/static/figma_assets/art/chim_bay.svg', stars: 0 },
-          { id: 302, vocabulary_id: 302, category_id: 3, title: 'Vịt', word: 'duck', ipa: '/dʌk/', vietnamese_meaning: 'Con vịt', line_art_url: '/static/figma_assets/art/vit.svg', stars: 0 }
+          { id: 301, vocabulary_id: 301, category_id: 3, title: 'Chim bay', word: 'bird', ipa: '/bɜːrd/', vietnamese_meaning: 'Chim bay', line_art_url: '/static/figma_assets/art/chim_bay.svg', preview_url: '', stars: 0, completed: false },
+          { id: 302, vocabulary_id: 302, category_id: 3, title: 'Chim sẻ', word: 'sparrow', ipa: '/ˈsper.oʊ/', vietnamese_meaning: 'Chim sẻ', line_art_url: '/static/figma_assets/art/bay_01.svg', preview_url: '', stars: 0, completed: false },
+          { id: 303, vocabulary_id: 303, category_id: 3, title: 'Toucan', word: 'toucan', ipa: '/ˈtuː.kæn/', vietnamese_meaning: 'Chim Toucan', line_art_url: '/static/figma_assets/art/bay_02.svg', preview_url: '', stars: 0, completed: false },
+          { id: 304, vocabulary_id: 304, category_id: 3, title: 'Chim én', word: 'swallow', ipa: '/ˈswɒl.oʊ/', vietnamese_meaning: 'Chim én', line_art_url: '/static/figma_assets/art/bay_03.svg', preview_url: '', stars: 0, completed: false },
+          { id: 305, vocabulary_id: 305, category_id: 3, title: 'Chim non', word: 'chick', ipa: '/tʃɪk/', vietnamese_meaning: 'Chim non', line_art_url: '/static/figma_assets/art/bay_04.svg', preview_url: '', stars: 0, completed: false },
+          { id: 306, vocabulary_id: 306, category_id: 3, title: 'Trứng chim', word: 'egg', ipa: '/eɡ/', vietnamese_meaning: 'Trứng chim', line_art_url: '/static/figma_assets/art/bay_05.svg', preview_url: '', stars: 0, completed: false },
+          { id: 307, vocabulary_id: 307, category_id: 3, title: 'Tổ chim', word: 'nest', ipa: '/nest/', vietnamese_meaning: 'Tổ chim', line_art_url: '/static/figma_assets/art/bay_06.svg', preview_url: '', stars: 0, completed: false },
+          { id: 308, vocabulary_id: 308, category_id: 3, title: 'Quạ đen', word: 'crow', ipa: '/kroʊ/', vietnamese_meaning: 'Con quạ', line_art_url: '/static/figma_assets/art/bay_07.svg', preview_url: '', stars: 0, completed: false },
+          { id: 309, vocabulary_id: 309, category_id: 3, title: 'Bồ nông', word: 'pelican', ipa: '/ˈpel.ɪ.kən/', vietnamese_meaning: 'Chim bồ nông', line_art_url: '/static/figma_assets/art/bay_08.svg', preview_url: '', stars: 0, completed: false },
+          { id: 310, vocabulary_id: 310, category_id: 3, title: 'Hồng hạc', word: 'flamingo', ipa: '/fləˈmɪŋ.ɡoʊ/', vietnamese_meaning: 'Chim hồng hạc', line_art_url: '/static/figma_assets/art/bay_09.svg', preview_url: '', stars: 0, completed: false },
+          { id: 311, vocabulary_id: 311, category_id: 3, title: 'Cú mèo', word: 'owl', ipa: '/aʊl/', vietnamese_meaning: 'Chim cú mèo', line_art_url: '/static/figma_assets/art/bay_10.svg', preview_url: '', stars: 0, completed: false }
         ]
       },
       {
-        id: 4, letter: '4', name: 'Tập tô', avatar_url: '/static/figma_assets/v2/thumb_4_tap_to.png',
+        id: 4, letter: '4', name: 'Tập tô', avatar_url: '/static/figma_assets/cards_svg/card_4_tap_to.svg',
         items: [
-          { id: 401, vocabulary_id: 401, category_id: 4, title: 'Gấu', word: 'bear', ipa: '/ber/', vietnamese_meaning: 'Con gấu', line_art_url: '/static/figma_assets/art/gau.svg', stars: 0 },
-          { id: 402, vocabulary_id: 402, category_id: 4, title: 'Hươu', word: 'deer scene', ipa: '/dɪr/', vietnamese_meaning: 'Hươu bên hoa', line_art_url: '/static/figma_assets/art/huou_canh.svg', stars: 0 },
-          { id: 403, vocabulary_id: 403, category_id: 4, title: 'Gấu yêu', word: 'lovely bear', ipa: '/ber/', vietnamese_meaning: 'Gấu yêu', line_art_url: '/static/figma_assets/art/gau_yeu.svg', stars: 0 },
-          { id: 404, vocabulary_id: 404, category_id: 4, title: 'Chim bay', word: 'bird', ipa: '/bɜːrd/', vietnamese_meaning: 'Chim bay', line_art_url: '/static/figma_assets/art/chim_bay.svg', stars: 0 },
-          { id: 405, vocabulary_id: 405, category_id: 4, title: 'Ếch', word: 'frog', ipa: '/frɒɡ/', vietnamese_meaning: 'Con ếch', line_art_url: '/static/figma_assets/art/ech.svg', stars: 0 },
-          { id: 406, vocabulary_id: 406, category_id: 4, title: 'Ngựa', word: 'horse', ipa: '/hɔːrs/', vietnamese_meaning: 'Con ngựa', line_art_url: '/static/figma_assets/art/ngua.svg', stars: 0 }
+          { id: 400, vocabulary_id: 400, category_id: 4, title: 'Khủng long', word: 'dinosaur', ipa: '/ˈdaɪ.nə.sɔːr/', vietnamese_meaning: 'Chú khủng long', line_art_url: '/static/figma_assets/art/dino.svg', preview_url: '/static/figma_assets/art/dino_colored.svg', stars: 0, completed: false },
+          { id: 401, vocabulary_id: 401, category_id: 4, title: 'Gấu', word: 'bear', ipa: '/ber/', vietnamese_meaning: 'Con gấu', line_art_url: '/static/figma_assets/art/gau.svg', preview_url: '', stars: 0, completed: false },
+          { id: 402, vocabulary_id: 402, category_id: 4, title: 'Hươu', word: 'deer', ipa: '/dɪr/', vietnamese_meaning: 'Hươu bên hoa', line_art_url: '/static/figma_assets/art/huou_canh.svg', preview_url: '', stars: 0, completed: false },
+          { id: 403, vocabulary_id: 403, category_id: 4, title: 'Gấu yêu', word: 'lovely bear', ipa: '/ˈlʌv.li ber/', vietnamese_meaning: 'Gấu yêu', line_art_url: '/static/figma_assets/art/gau_yeu.svg', preview_url: '', stars: 0, completed: false },
+          { id: 404, vocabulary_id: 404, category_id: 4, title: 'Chim bay', word: 'bird', ipa: '/bɜːrd/', vietnamese_meaning: 'Chim bay', line_art_url: '/static/figma_assets/art/chim_bay.svg', preview_url: '', stars: 0, completed: false },
+          { id: 405, vocabulary_id: 405, category_id: 4, title: 'Ếch', word: 'frog', ipa: '/frɒɡ/', vietnamese_meaning: 'Con ếch', line_art_url: '/static/figma_assets/art/ech.svg', preview_url: '', stars: 0, completed: false },
+          { id: 406, vocabulary_id: 406, category_id: 4, title: 'Ngựa', word: 'horse', ipa: '/hɔːrs/', vietnamese_meaning: 'Con ngựa', line_art_url: '/static/figma_assets/art/ngua.svg', preview_url: '', stars: 0, completed: false }
         ]
       },
       {
-        id: 5, letter: '5', name: 'PNG', avatar_url: '/static/figma_assets/v2/thumb_5_png.png',
+        id: 5, letter: '5', name: 'PNG', avatar_url: '/static/figma_assets/cards_svg/card_5_png.svg',
         items: [
-          { id: 11, vocabulary_id: 11, category_id: 5, title: 'PNG #2', word: 'PNG #2', ipa: '', vietnamese_meaning: 'Tranh PNG số 2', line_art_url: '/uploads/images/png_2_f5b863cb.png', stars: 0 },
-          { id: 12, vocabulary_id: 12, category_id: 5, title: 'PNG #3', word: 'PNG #3', ipa: '', vietnamese_meaning: 'Tranh PNG số 3', line_art_url: '/uploads/images/png_3_8865c1c1.png', stars: 0 },
-          { id: 13, vocabulary_id: 13, category_id: 5, title: 'PNG #4', word: 'PNG #4', ipa: '', vietnamese_meaning: 'Tranh PNG số 4', line_art_url: '/uploads/images/png_4_a38dddbd.png', stars: 0 },
-          { id: 14, vocabulary_id: 14, category_id: 5, title: 'PNG #5', word: 'PNG #5', ipa: '', vietnamese_meaning: 'Tranh PNG số 5', line_art_url: '/uploads/images/png_5_d8756d33.png', stars: 0 },
-          { id: 15, vocabulary_id: 15, category_id: 5, title: 'PNG #6', word: 'PNG #6', ipa: '', vietnamese_meaning: 'Tranh PNG số 6', line_art_url: '/uploads/images/png_6_98c5ff71.png', stars: 0 },
-          { id: 16, vocabulary_id: 16, category_id: 5, title: 'PNG #7', word: 'PNG #7', ipa: '', vietnamese_meaning: 'Tranh PNG số 7', line_art_url: '/uploads/images/png_7_fd552115.png', stars: 0 },
-          { id: 17, vocabulary_id: 17, category_id: 5, title: 'PNG #8', word: 'PNG #8', ipa: '', vietnamese_meaning: 'Tranh PNG số 8', line_art_url: '/uploads/images/png_8_5535adc3.png', stars: 0 },
-          { id: 18, vocabulary_id: 18, category_id: 5, title: 'PNG #9', word: 'PNG #9', ipa: '', vietnamese_meaning: 'Tranh PNG số 9', line_art_url: '/uploads/images/png_9_f34f37fc.png', stars: 0 },
-          { id: 19, vocabulary_id: 19, category_id: 5, title: 'PNG #10', word: 'PNG #10', ipa: '', vietnamese_meaning: 'Tranh PNG số 10', line_art_url: '/uploads/images/png_10_df051341.png', stars: 0 }
+          { id: 11, vocabulary_id: 11, category_id: 5, title: 'PNG #2', word: 'PNG #2', ipa: '', vietnamese_meaning: 'Tranh PNG số 2', line_art_url: '/uploads/images/png_2_f5b863cb.png', preview_url: '', stars: 0, completed: false },
+          { id: 12, vocabulary_id: 12, category_id: 5, title: 'PNG #3', word: 'PNG #3', ipa: '', vietnamese_meaning: 'Tranh PNG số 3', line_art_url: '/uploads/images/png_3_8865c1c1.png', preview_url: '', stars: 0, completed: false },
+          { id: 13, vocabulary_id: 13, category_id: 5, title: 'PNG #4', word: 'PNG #4', ipa: '', vietnamese_meaning: 'Tranh PNG số 4', line_art_url: '/uploads/images/png_4_a38dddbd.png', preview_url: '', stars: 0, completed: false },
+          { id: 14, vocabulary_id: 14, category_id: 5, title: 'PNG #5', word: 'PNG #5', ipa: '', vietnamese_meaning: 'Tranh PNG số 5', line_art_url: '/uploads/images/png_5_d8756d33.png', preview_url: '', stars: 0, completed: false },
+          { id: 15, vocabulary_id: 15, category_id: 5, title: 'PNG #6', word: 'PNG #6', ipa: '', vietnamese_meaning: 'Tranh PNG số 6', line_art_url: '/uploads/images/png_6_98c5ff71.png', preview_url: '', stars: 0, completed: false },
+          { id: 16, vocabulary_id: 16, category_id: 5, title: 'PNG #7', word: 'PNG #7', ipa: '', vietnamese_meaning: 'Tranh PNG số 7', line_art_url: '/uploads/images/png_7_fd552115.png', preview_url: '', stars: 0, completed: false },
+          { id: 17, vocabulary_id: 17, category_id: 5, title: 'PNG #8', word: 'PNG #8', ipa: '', vietnamese_meaning: 'Tranh PNG số 8', line_art_url: '/uploads/images/png_8_5535adc3.png', preview_url: '', stars: 0, completed: false },
+          { id: 18, vocabulary_id: 18, category_id: 5, title: 'PNG #9', word: 'PNG #9', ipa: '', vietnamese_meaning: 'Tranh PNG số 9', line_art_url: '/uploads/images/png_9_f34f37fc.png', preview_url: '', stars: 0, completed: false },
+          { id: 19, vocabulary_id: 19, category_id: 5, title: 'PNG #10', word: 'PNG #10', ipa: '', vietnamese_meaning: 'Tranh PNG số 10', line_art_url: '/uploads/images/png_10_df051341.png', preview_url: '', stars: 0, completed: false }
         ]
       },
       {
-        id: 6, letter: '6', name: 'SVG', avatar_url: '/static/figma_assets/v2/thumb_6_svg.png',
+        id: 6, letter: '6', name: 'SVG', avatar_url: '/static/figma_assets/cards_svg/card_6_svg.svg',
         items: [
-          { id: 20, vocabulary_id: 20, category_id: 6, title: 'SVG #2', word: 'SVG #2', ipa: '', vietnamese_meaning: 'Tranh SVG số 2', line_art_url: '/uploads/images/svg_2_d0fdb466.svg', stars: 0 },
-          { id: 21, vocabulary_id: 21, category_id: 6, title: 'SVG #3', word: 'SVG #3', ipa: '', vietnamese_meaning: 'Tranh SVG số 3', line_art_url: '/uploads/images/svg_3_7a887387.svg', stars: 0 },
-          { id: 22, vocabulary_id: 22, category_id: 6, title: 'SVG #4', word: 'SVG #4', ipa: '', vietnamese_meaning: 'Tranh SVG số 4', line_art_url: '/uploads/images/svg_4_5882fea2.svg', stars: 0 },
-          { id: 23, vocabulary_id: 23, category_id: 6, title: 'SVG #5', word: 'SVG #5', ipa: '', vietnamese_meaning: 'Tranh SVG số 5', line_art_url: '/uploads/images/svg_5_85292bda.svg', stars: 0 },
-          { id: 24, vocabulary_id: 24, category_id: 6, title: 'SVG #6', word: 'SVG #6', ipa: '', vietnamese_meaning: 'Tranh SVG số 6', line_art_url: '/uploads/images/svg_6_501e59ff.svg', stars: 0 },
-          { id: 25, vocabulary_id: 25, category_id: 6, title: 'SVG #7', word: 'SVG #7', ipa: '', vietnamese_meaning: 'Tranh SVG số 7', line_art_url: '/uploads/images/svg_7_932d6a45.svg', stars: 0 },
-          { id: 26, vocabulary_id: 26, category_id: 6, title: 'SVG #8', word: 'SVG #8', ipa: '', vietnamese_meaning: 'Tranh SVG số 8', line_art_url: '/uploads/images/svg_8_31f19b48.svg', stars: 0 },
-          { id: 27, vocabulary_id: 27, category_id: 6, title: 'SVG #9', word: 'SVG #9', ipa: '', vietnamese_meaning: 'Tranh SVG số 9', line_art_url: '/uploads/images/svg_9_b18ba7b6.svg', stars: 0 },
-          { id: 28, vocabulary_id: 28, category_id: 6, title: 'SVG #10', word: 'SVG #10', ipa: '', vietnamese_meaning: 'Tranh SVG số 10', line_art_url: '/uploads/images/svg_10_947b70a7.svg', stars: 0 }
+          { id: 20, vocabulary_id: 20, category_id: 6, title: 'SVG #2', word: 'SVG #2', ipa: '', vietnamese_meaning: 'Tranh SVG số 2', line_art_url: '/uploads/images/svg_2_d0fdb466.svg', preview_url: '', stars: 0, completed: false },
+          { id: 21, vocabulary_id: 21, category_id: 6, title: 'SVG #3', word: 'SVG #3', ipa: '', vietnamese_meaning: 'Tranh SVG số 3', line_art_url: '/uploads/images/svg_3_7a887387.svg', preview_url: '', stars: 0, completed: false },
+          { id: 22, vocabulary_id: 22, category_id: 6, title: 'SVG #4', word: 'SVG #4', ipa: '', vietnamese_meaning: 'Tranh SVG số 4', line_art_url: '/uploads/images/svg_4_5882fea2.svg', preview_url: '', stars: 0, completed: false },
+          { id: 23, vocabulary_id: 23, category_id: 6, title: 'SVG #5', word: 'SVG #5', ipa: '', vietnamese_meaning: 'Tranh SVG số 5', line_art_url: '/uploads/images/svg_5_85292bda.svg', preview_url: '', stars: 0, completed: false },
+          { id: 24, vocabulary_id: 24, category_id: 6, title: 'SVG #6', word: 'SVG #6', ipa: '', vietnamese_meaning: 'Tranh SVG số 6', line_art_url: '/uploads/images/svg_6_501e59ff.svg', preview_url: '', stars: 0, completed: false },
+          { id: 25, vocabulary_id: 25, category_id: 6, title: 'SVG #7', word: 'SVG #7', ipa: '', vietnamese_meaning: 'Tranh SVG số 7', line_art_url: '/uploads/images/svg_7_932d6a45.svg', preview_url: '', stars: 0, completed: false },
+          { id: 26, vocabulary_id: 26, category_id: 6, title: 'SVG #8', word: 'SVG #8', ipa: '', vietnamese_meaning: 'Tranh SVG số 8', line_art_url: '/uploads/images/svg_8_31f19b48.svg', preview_url: '', stars: 0, completed: false },
+          { id: 27, vocabulary_id: 27, category_id: 6, title: 'SVG #9', word: 'SVG #9', ipa: '', vietnamese_meaning: 'Tranh SVG số 9', line_art_url: '/uploads/images/svg_9_b18ba7b6.svg', preview_url: '', stars: 0, completed: false },
+          { id: 28, vocabulary_id: 28, category_id: 6, title: 'SVG #10', word: 'SVG #10', ipa: '', vietnamese_meaning: 'Tranh SVG số 10', line_art_url: '/uploads/images/svg_10_947b70a7.svg', preview_url: '', stars: 0, completed: false }
         ]
       }
     ];
@@ -1140,10 +1448,17 @@
       learnerId: getLearnerId(),
       categories: [],
       settings: {},
-      currentScreen: 0,
-      onboardStep: 0,
+      currentScreen: 1,
+      guideOpen: false,
+      guideStep: 0,
+      menuPage: 0,
+      libPage: 0,
       activeCatIndex: 0,
       activeItemIndex: 0,
+      lastOpenedCatId: null,
+      lastOpenedItemId: null,
+      loadError: false,
+      syncError: false,
       libFilter: 'all',
       libSearch: '',
       tool: 'pencil',
@@ -1163,7 +1478,7 @@
     };
 
     const $ = (id) => document.getElementById(id);
-    const screens = { 0: $('screen0'), 1: $('screen1'), 2: $('screen2'), 3: $('screen3'), 4: $('screen4') };
+    const screens = { 1: $('screen1'), 2: $('screen2'), 3: $('screen3'), 4: $('screen4') };
     const colorCanvas = $('colorCanvas');
     const lineArtCanvas = $('lineArtCanvas');
     const fxCanvas = $('fxCanvas');
@@ -1175,7 +1490,7 @@
     }
 
     // =====================================================
-    // AUDIO & SPEECH
+    // AUDIO, SPEECH & TOAST
     // =====================================================
     let audioCtx = null;
     function playTone(freq, duration = 0.08, type = 'sine', vol = 0.07) {
@@ -1195,13 +1510,11 @@
         osc.stop(audioCtx.currentTime + duration);
       } catch (e) {}
     }
-
     function playPop() { playTone(520, 0.07, 'sine', 0.08); }
+    function playWarn() { playTone(280, 0.14, 'triangle', 0.08); }
     function playCelebrate() {
       if (!state.soundEnabled) return;
-      [523, 659, 784, 1046].forEach((f, idx) => {
-        setTimeout(() => playTone(f, 0.16, 'triangle', 0.09), idx * 90);
-      });
+      [523, 659, 784, 1046].forEach((f, idx) => setTimeout(() => playTone(f, 0.16, 'triangle', 0.09), idx * 90));
     }
 
     function speakText(text, lang = 'en-US') {
@@ -1233,23 +1546,56 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove('show'), 2200);
+      el._t = setTimeout(() => el.classList.remove('show'), 2400);
     }
 
     // =====================================================
-    // SCREEN ROUTING
+    // 3-STATE PROGRESS MODEL (05/02 & 06/02)
+    // Status is independent of stars: 'unstarted' | 'progress' | 'done'
+    // =====================================================
+    function getItemProgressState(it) {
+      if (!it) return 'unstarted';
+      if (it.completed === true || Number(it.stars || 0) >= 3) return 'done';
+      if (it.rawColorLayerUrl || it.savedDataUrl || Number(it.stars || 0) > 0) return 'progress';
+      return 'unstarted';
+    }
+
+    function applyStatusBadge(el, st) {
+      el.className = 'status-badge ' + (st === 'done' ? 'status-done' : (st === 'progress' ? 'status-progress' : 'status-unstarted'));
+      el.textContent = st === 'done' ? '✓ Hoàn tất' : (st === 'progress' ? '• Đang tô' : '○ Chưa tô');
+    }
+
+    // =====================================================
+    // NAVIGATION & FOCUS RESTORATION
     // =====================================================
     function showScreen(num) {
       state.currentScreen = num;
+      $('studioPopover').classList.add('hidden');
       Object.entries(screens).forEach(([k, el]) => {
         el.classList.toggle('hidden-screen', Number(k) !== num);
       });
-      if (num === 0) {
-        renderOnboardStep(state.onboardStep);
-      } else if (num === 1) {
+      if (num === 1) {
         renderMenuGrid();
+        if (state.lastOpenedCatId != null) {
+          requestAnimationFrame(() => {
+            const btn = document.querySelector(`[data-cat-id="${state.lastOpenedCatId}"]`);
+            if (btn && !state.guideOpen) {
+              btn.focus({ preventScroll: false });
+              btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+          });
+        }
       } else if (num === 2) {
         renderLibrary();
+        if (state.lastOpenedItemId != null) {
+          requestAnimationFrame(() => {
+            const card = document.querySelector(`[data-item-id="${state.lastOpenedItemId}"]`);
+            if (card) {
+              card.focus({ preventScroll: false });
+              card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+          });
+        }
       } else if (num === 3) {
         requestAnimationFrame(() => resizeStudioCanvases());
       }
@@ -1260,7 +1606,7 @@
     // =====================================================
     function readLocalProgress() {
       try {
-        return JSON.parse(localStorage.getItem('cl_local_progress_v2') || '{}');
+        return JSON.parse(localStorage.getItem('cl_local_progress_v3') || localStorage.getItem('cl_local_progress_v2') || '{}');
       } catch (e) {
         return {};
       }
@@ -1268,30 +1614,39 @@
 
     function writeLocalProgress(map) {
       try {
-        localStorage.setItem('cl_local_progress_v2', JSON.stringify(map));
+        localStorage.setItem('cl_local_progress_v3', JSON.stringify(map));
       } catch (e) {}
     }
 
-    function applyLocalFallback(cats) {
+    function applyLocalProgress(cats) {
       const pMap = readLocalProgress();
       return cats.map((c) => ({
         ...c,
         totalCount: (c.items || []).length,
         items: (c.items || []).map((it) => {
-          const p = pMap[it.id];
-          return p ? { ...it, ...p } : it;
+          const lp = pMap[it.id];
+          if (!lp) return it;
+          // Server is source of truth if available, fallback merges missing local draft
+          return {
+            ...it,
+            stars: Math.max(Number(it.stars || 0), Number(lp.stars || 0)),
+            completed: !!(it.completed || lp.completed || Number(it.stars || 0) >= 3 || Number(lp.stars || 0) >= 3),
+            savedDataUrl: it.savedDataUrl || lp.savedDataUrl || null,
+            rawColorLayerUrl: it.rawColorLayerUrl || lp.rawColorLayerUrl || null
+          };
         })
       }));
     }
 
     async function loadData(preserveView = false) {
+      state.loadError = false;
       let loadedCats = null;
       if (!isFileMode) {
         try {
           const res = await fetch(`/api/public/data?learner_id=${encodeURIComponent(state.learnerId)}`);
           if (res.ok) {
             const data = await res.json();
-            if (Array.isArray(data.categories) && data.categories.length) {
+            if (Array.isArray(data.categories)) {
               loadedCats = data.categories;
             }
             if (data.settings) {
@@ -1300,13 +1655,25 @@
               state.gridEnabled = data.settings.default_grid !== 'false';
               updateStudioSettingButtons();
             }
+          } else {
+            state.loadError = true;
           }
-        } catch (e) {}
+        } catch (e) {
+          state.loadError = true;
+        }
       }
 
       if (!loadedCats) {
-        loadedCats = applyLocalFallback(JSON.parse(JSON.stringify(OFFLINE_DEFAULT_CATEGORIES)));
+        if (isFileMode) {
+          loadedCats = applyLocalProgress(JSON.parse(JSON.stringify(OFFLINE_DEFAULT_CATEGORIES)));
+        } else {
+          // Only fall back on offline; surface explicit loadError in UI when server unreachable
+          loadedCats = applyLocalProgress(JSON.parse(JSON.stringify(OFFLINE_DEFAULT_CATEGORIES)));
+        }
+      } else {
+        loadedCats = applyLocalProgress(loadedCats);
       }
+
       state.categories = loadedCats;
       if (state.activeCatIndex >= state.categories.length) state.activeCatIndex = 0;
 
@@ -1315,108 +1682,93 @@
     }
 
     // =====================================================
-    // SCREEN 0: ONBOARDING GUIDE (01.1, 01.2, 01.3)
+    // INTERACTIVE SPOTLIGHT GUIDE (1.Chao_mung & 2.1..2.6)
+    // Never modifies coloring progress; locks un-highlighted cards
     // =====================================================
-    function renderOnboardStep(idx) {
-      state.onboardStep = Math.max(0, Math.min(ONBOARD_STEPS.length - 1, idx));
-      const step = ONBOARD_STEPS[state.onboardStep];
-      $('onboardTopStep').textContent = step.topStep;
-      $('onboardBox').style.background = step.bg;
-      $('onboardTag').style.color = step.tagColor;
-      $('onboardTag').textContent = step.tag;
-      $('onboardTitle').textContent = step.title;
-      $('onboardDesc').textContent = step.desc;
-      $('onboardRightCard').innerHTML = step.renderRight(resolveAssetUrl);
-      $('onboardFooterCount').textContent = step.footerCount;
-      $('onboardNextBtn').textContent = step.nextText;
-      $('onboardBackBtn').classList.toggle('hidden', !step.showBack);
+    function openGuide(startStep = 0) {
+      state.guideOpen = true;
+      state.guideStep = startStep;
+      document.body.classList.add('guide-active');
+      $('guideScrim').classList.remove('hidden');
+      $('guideDockWrap').classList.remove('hidden');
+      renderGuideStep();
+      const s = GUIDE_STEPS[state.guideStep];
+      speakText(s.text, 'vi-VN');
     }
 
-    $('onboardSkipBtn').addEventListener('click', () => {
-      playPop();
-      localStorage.setItem('cl_v2_intro_done', '1');
-      showScreen(1);
-    });
-
-    $('onboardBackBtn').addEventListener('click', () => {
-      playPop();
-      if (state.onboardStep > 0) {
-        renderOnboardStep(state.onboardStep - 1);
-      }
-    });
-
-    $('onboardNextBtn').addEventListener('click', () => {
-      playPop();
-      if (state.onboardStep < ONBOARD_STEPS.length - 1) {
-        renderOnboardStep(state.onboardStep + 1);
-        speakText(ONBOARD_STEPS[state.onboardStep].speech, 'vi-VN');
-      } else {
-        localStorage.setItem('cl_v2_intro_done', '1');
-        showScreen(1);
-      }
-    });
-
-    $('replayIntroBtn').addEventListener('click', () => {
-      playPop();
-      state.onboardStep = 0;
-      showScreen(0);
-      speakText(ONBOARD_STEPS[0].speech, 'vi-VN');
-    });
-
-    // =====================================================
-    // SCREEN 1: MAIN MENU ("CÁC HOẠT ĐỘNG" - C&L v2 / 02)
-    // =====================================================
-    function buildActivityCard(cat, origIdx, fallbackMeta) {
-      const items = cat.items || [];
-      const doneCount = items.filter((it) => Number(it.stars || 0) > 0 || it.savedDataUrl).length;
-      const meta = CATEGORY_META[String(cat.letter)] || fallbackMeta;
-      const bg = meta.bg || '#ffe2d1';
-      const sub = meta.subtitle || `${items.length} bức tranh`;
-      const thumbUrl = cat.avatar_url || meta.thumb;
-
-      const card = document.createElement('button');
-      card.className = 'activity-card-v2';
-      card.style.background = bg;
-
-      const thumbDiv = document.createElement('div');
-      thumbDiv.className = 'activity-thumb';
-      if (thumbUrl) {
-        const img = document.createElement('img');
-        img.src = resolveAssetUrl(thumbUrl);
-        img.alt = cat.name;
-        thumbDiv.appendChild(img);
-      } else {
-        thumbDiv.innerHTML = `<span class="font-bold text-3xl text-[#392416]">${cat.letter || (origIdx + 1)}</span>`;
-      }
-
-      const info = document.createElement('div');
-      info.className = 'flex-1 min-w-0 flex flex-col gap-0.5';
-      const countLabel = doneCount > 0 ? `✓ ${doneCount}/${items.length}` : `${items.length} tranh`;
-      info.innerHTML = `
-        <div class="font-bold text-xl lg:text-[26px] leading-tight text-[#392416] truncate">${cat.name}</div>
-        <div class="text-xs lg:text-[15px] text-[#695647] truncate">${sub}</div>
-        <div class="flex items-center justify-between gap-1.5 mt-1">
-          <span class="font-bold text-xs lg:text-[13px] text-[#392416] whitespace-nowrap">Mở bộ tranh →</span>
-          <span class="px-2 py-0.5 rounded-full bg-white/75 text-[11px] font-bold text-[#695647] whitespace-nowrap">${countLabel}</span>
-        </div>
-      `;
-
-      card.appendChild(thumbDiv);
-      card.appendChild(info);
-
-      card.addEventListener('click', () => {
-        playPop();
-        state.activeCatIndex = origIdx;
-        state.libFilter = 'all';
-        state.libSearch = '';
-        $('libSearchInput').value = '';
-        showScreen(2);
+    function closeGuide() {
+      state.guideOpen = false;
+      document.body.classList.remove('guide-active');
+      $('guideScrim').classList.add('hidden');
+      $('guideDockWrap').classList.add('hidden');
+      localStorage.setItem('cl_v3_guide_done', '1');
+      document.querySelectorAll('.activity-card-svg').forEach((el) => {
+        el.classList.remove('guide-spotlight');
+        el.removeAttribute('disabled');
+        el.removeAttribute('tabindex');
       });
-      return card;
+      // Return focus to Menu cleanly
+      const firstCard = document.querySelector('#menuGrid .activity-card-svg');
+      if (firstCard) firstCard.focus({ preventScroll: true });
     }
 
+    function renderGuideStep() {
+      const s = GUIDE_STEPS[state.guideStep] || GUIDE_STEPS[0];
+      $('guideStepBadge').textContent = `Bước ${state.guideStep + 1} / ${GUIDE_STEPS.length}`;
+      $('guideSpeechText').textContent = s.text;
+      $('guideNextBtn').textContent = s.cta;
+      $('guidePrevBtn').style.visibility = state.guideStep > 0 ? 'visible' : 'hidden';
+
+      const mascotEl = $('guideMascotImg');
+      mascotEl.src = resolveAssetUrl(s.mascot);
+      $('guideCharacterStage').classList.toggle('align-right', !!s.alignRight);
+
+      // Update spotlight on Menu cards & lock background cards
+      const cards = document.querySelectorAll('#menuGrid .activity-card-svg');
+      cards.forEach((c, idx) => {
+        const isLit = s.spotlightCard === 'all' || s.spotlightCard === idx;
+        c.classList.toggle('guide-spotlight', isLit);
+        c.disabled = true; // All Menu cards stay locked while Guide overlay is active (Design System 01/05)
+      });
+    }
+
+    $('guidePrevBtn').addEventListener('click', () => {
+      playPop();
+      if (state.guideStep > 0) {
+        state.guideStep--;
+        renderGuideStep();
+        speakText(GUIDE_STEPS[state.guideStep].text, 'vi-VN');
+      }
+    });
+
+    $('guideNextBtn').addEventListener('click', () => {
+      playPop();
+      if (state.guideStep < GUIDE_STEPS.length - 1) {
+        state.guideStep++;
+        renderGuideStep();
+        speakText(GUIDE_STEPS[state.guideStep].text, 'vi-VN');
+      } else {
+        closeGuide();
+      }
+    });
+
+    $('guideSkipBtn').addEventListener('click', () => {
+      playPop();
+      closeGuide();
+    });
+
+    $('replayGuideBtn').addEventListener('click', () => {
+      playPop();
+      state.menuPage = 0;
+      renderMenuGrid();
+      openGuide(0);
+    });
+
+    // =====================================================
+    // SCREEN 1: RENDER 3x2 ILLUSTRATED ACTIVITY CARDS
+    // =====================================================
     function renderMenuGrid() {
-      const container = $('menuScrollArea');
+      const container = $('menuGrid');
       container.innerHTML = '';
 
       let totalStars = 0;
@@ -1424,102 +1776,176 @@
         (c.items || []).forEach((it) => { totalStars += Number(it.stars || 0); });
       });
       $('totalStarsPill').textContent = `⭐ ${totalStars}`;
-      $('menuCatCountBadge').textContent = `${state.categories.length} bộ tranh`;
 
-      const indexed = state.categories.map((cat, idx) => ({ cat, idx }));
-      const row1List = indexed.filter(({ cat }, pos) => ['1', '2', '3'].includes(String(cat.letter)) || (pos < 3 && !CATEGORY_META[String(cat.letter)]));
-      const actItem = indexed.find(({ cat }) => String(cat.letter) === '4');
-      const fmtList = indexed.filter(({ cat }) => ['5', '6'].includes(String(cat.letter)));
-      const usedIdx = new Set([...row1List, ...(actItem ? [actItem] : []), ...fmtList].map((x) => x.idx));
-      const extraList = indexed.filter((x) => !usedIdx.has(x.idx));
+      const pageSize = 6;
+      const totalPages = Math.max(1, Math.ceil(state.categories.length / pageSize));
+      if (state.menuPage >= totalPages) state.menuPage = totalPages - 1;
+      const slice = state.categories.slice(state.menuPage * pageSize, (state.menuPage + 1) * pageSize);
 
-      // Section 01 / CHỦ ĐỀ
-      if (row1List.length) {
-        const sec1 = document.createElement('section');
-        sec1.innerHTML = `<div class="menu-section-label">01 / CHỦ ĐỀ</div>`;
-        const grid1 = document.createElement('div');
-        grid1.className = 'menu-cards-row-3';
-        const fallbackBgs = ['#ffe2d1', '#ddf5ff', '#e3f3d8'];
-        row1List.forEach(({ cat, idx }, i) => {
-          grid1.appendChild(buildActivityCard(cat, idx, { bg: fallbackBgs[i % 3], subtitle: `${(cat.items || []).length} bức tranh` }));
+      $('menuPagerWrap').classList.toggle('hidden', totalPages <= 1);
+      $('menuPagerWrap').classList.toggle('flex', totalPages > 1);
+      $('menuPageLabel').textContent = `${state.menuPage + 1} / ${totalPages}`;
+      $('menuPrevPageBtn').disabled = state.menuPage <= 0;
+      $('menuNextPageBtn').disabled = state.menuPage >= totalPages - 1;
+
+      const fallbackThemes = [
+        { cardBg: 'static/figma_assets/cards_svg/card_1_dong_vat.svg', numColor: '#6B3910', titleColor: '#6B3910', pillColor: '#392416', classLabel: 'Chủ đề bổ sung' },
+        { cardBg: 'static/figma_assets/cards_svg/card_2_keo_ngot.svg', numColor: '#10426B', titleColor: '#10426B', pillColor: '#10426B', classLabel: 'Chủ đề bổ sung' },
+        { cardBg: 'static/figma_assets/cards_svg/card_3_loai_bay.svg', numColor: '#146139', titleColor: '#146139', pillColor: '#146139', classLabel: 'Chủ đề bổ sung' }
+      ];
+
+      slice.forEach((cat, localIdx) => {
+        const origIdx = state.menuPage * pageSize + localIdx;
+        const theme = CATEGORY_THEME[String(cat.letter)] || fallbackThemes[localIdx % fallbackThemes.length];
+        const items = cat.items || [];
+        const doneCnt = items.filter((it) => getItemProgressState(it) === 'done').length;
+
+        const btn = document.createElement('button');
+        btn.className = 'activity-card-svg';
+        btn.dataset.catId = String(cat.id);
+        btn.setAttribute('aria-label', `${cat.letter || (origIdx + 1)}. ${cat.name} (${items.length} tranh)`);
+
+        const bgUrl = (cat.avatar_url && !cat.avatar_url.includes('v2/')) ? cat.avatar_url : theme.cardBg;
+        const countLabel = doneCnt > 0 ? `✓ ${doneCnt}/${items.length} tranh` : `${items.length} tranh`;
+
+        btn.innerHTML = `
+          <img src="${resolveAssetUrl(bgUrl)}" alt="" class="activity-card-bg-img" />
+          <div class="activity-card-overlay">
+            <div class="act-num" style="color:${theme.numColor}">${cat.letter || (origIdx + 1)}</div>
+            <div class="act-title" style="color:${theme.titleColor}">${cat.name}</div>
+            <div class="act-class-pill" style="color:${theme.pillColor}">${theme.classLabel}</div>
+            <div class="act-live-count">${countLabel}</div>
+          </div>
+        `;
+
+        btn.addEventListener('click', () => {
+          if (state.guideOpen) return;
+          playPop();
+          state.activeCatIndex = origIdx;
+          state.lastOpenedCatId = cat.id;
+          state.lastOpenedItemId = null;
+          state.libPage = 0;
+          state.libFilter = 'all';
+          state.libSearch = '';
+          $('libSearchInput').value = '';
+          showScreen(2);
         });
-        sec1.appendChild(grid1);
-        container.appendChild(sec1);
-      }
 
-      // Section 02 / HOẠT ĐỘNG + 03 / ĐỊNH DẠNG ẢNH
-      if (actItem || fmtList.length) {
-        const split = document.createElement('div');
-        split.className = 'menu-bottom-split';
+        container.appendChild(btn);
+      });
 
-        if (actItem) {
-          const sec2 = document.createElement('section');
-          sec2.innerHTML = `<div class="menu-section-label">02 / HOẠT ĐỘNG</div>`;
-          const grid2 = document.createElement('div');
-          grid2.className = 'grid grid-cols-1 gap-4';
-          grid2.appendChild(buildActivityCard(actItem.cat, actItem.idx, { bg: '#ffe2d1', subtitle: 'Luyện chọn màu' }));
-          sec2.appendChild(grid2);
-          split.appendChild(sec2);
-        }
-
-        if (fmtList.length) {
-          const sec3 = document.createElement('section');
-          sec3.innerHTML = `<div class="menu-section-label">03 / ĐỊNH DẠNG ẢNH</div>`;
-          const grid3 = document.createElement('div');
-          grid3.className = 'menu-cards-row-2';
-          const bgs = ['#ddf5ff', '#e3f3d8'];
-          fmtList.forEach(({ cat, idx }, i) => {
-            grid3.appendChild(buildActivityCard(cat, idx, { bg: bgs[i % 2], subtitle: `Mở bộ tranh ${cat.name}` }));
-          });
-          sec3.appendChild(grid3);
-          split.appendChild(sec3);
-        }
-
-        container.appendChild(split);
-      }
-
-      // Any newly added Admin categories beyond 1..6
-      if (extraList.length) {
-        const secExtra = document.createElement('section');
-        secExtra.innerHTML = `<div class="menu-section-label">04 / BỔ SUNG TỪ QUẢN TRỊ</div>`;
-        const gridExtra = document.createElement('div');
-        gridExtra.className = 'menu-cards-row-3';
-        const fallbackBgs = ['#ffe2d1', '#ddf5ff', '#e3f3d8'];
-        extraList.forEach(({ cat, idx }, i) => {
-          gridExtra.appendChild(buildActivityCard(cat, idx, { bg: fallbackBgs[i % 3], subtitle: `${(cat.items || []).length} bức tranh` }));
-        });
-        secExtra.appendChild(gridExtra);
-        container.appendChild(secExtra);
-      }
+      if (state.guideOpen) renderGuideStep();
     }
 
+    $('menuPrevPageBtn').addEventListener('click', () => {
+      if (state.menuPage > 0) { state.menuPage--; playPop(); renderMenuGrid(); }
+    });
+    $('menuNextPageBtn').addEventListener('click', () => {
+      const totalPages = Math.ceil(state.categories.length / 6);
+      if (state.menuPage < totalPages - 1) { state.menuPage++; playPop(); renderMenuGrid(); }
+    });
+
     // =====================================================
-    // SCREEN 2: THEME LIBRARY (C&L v2 / 1.1-6.1)
+    // SCREEN 2: CATEGORY LIBRARY
     // =====================================================
     function renderLibrary() {
       const cat = state.categories[state.activeCatIndex];
-      if (!cat) return;
+      const grid = $('libGrid');
+      grid.innerHTML = '';
 
-      const meta = CATEGORY_META[String(cat.letter)] || { bg: '#ffe2d1', tag: 'CHỦ ĐỀ' };
-      $('libBanner').style.background = meta.bg;
-      $('s2GroupTag').textContent = meta.tag;
-      $('s2Title').textContent = cat.name;
+      if (!cat) {
+        grid.innerHTML = `
+          <div class="col-span-full max-w-md mx-auto bg-[#e3f3d8] border-2 border-[#b7dfb0] rounded-3xl p-6 text-center flex flex-col items-center gap-3 shadow-sm">
+            <div class="text-4xl">🎨</div>
+            <div class="font-bold text-lg text-[#146139]">Bộ này chưa có tranh</div>
+            <button class="ui-primary-btn" onclick="showScreen(1)">Chọn bộ khác</button>
+          </div>`;
+        return;
+      }
+
+      const theme = CATEGORY_THEME[String(cat.letter)] || CATEGORY_THEME['1'];
+      $('libScreenRoot').style.background = theme.libBg;
+      $('s2Title').style.color = theme.libTitleColor;
+      $('s2Title').textContent = theme.libTitle || `VẼ TRANH ${cat.name.toUpperCase()}`;
+
+      // Corner & Strip Decorations
+      $('libTopRightDeco').src = resolveAssetUrl(theme.topDeco);
+      const bottomStrip = $('libBottomStrip');
+      if (theme.bottomMode === 'candy') {
+        bottomStrip.innerHTML = `
+          <img src="${resolveAssetUrl('static/figma_assets/ui/candy_bottom_tile.svg')}" alt="" class="h-full w-auto object-cover flex-shrink-0" />
+          <img src="${resolveAssetUrl('static/figma_assets/ui/candy_bottom_tile.svg')}" alt="" class="h-full w-auto object-cover flex-shrink-0" />
+          <img src="${resolveAssetUrl('static/figma_assets/ui/candy_bottom_tile.svg')}" alt="" class="h-full w-auto object-cover flex-shrink-0" />
+        `;
+      } else if (theme.bottomMode === 'mountains') {
+        bottomStrip.innerHTML = `
+          <img src="${resolveAssetUrl('static/figma_assets/ui/mountains_bg.svg')}" alt="" class="w-full h-28 object-cover object-bottom absolute inset-x-0 bottom-0 opacity-85" />
+          <img src="${resolveAssetUrl('static/figma_assets/ui/grass_daisy_strip.svg')}" alt="" class="w-full h-16 object-cover object-bottom relative z-10" />
+        `;
+      } else if (theme.bottomMode === 'lion') {
+        bottomStrip.innerHTML = `
+          <img src="${resolveAssetUrl('static/figma_assets/ui/grass_daisy_strip.svg')}" alt="" class="w-full h-20 object-cover object-bottom" />
+          <img src="${resolveAssetUrl('static/figma_assets/ui/lion_meadow.svg')}" alt="" class="h-28 w-auto object-contain absolute left-[26%] bottom-0" />
+        `;
+      } else {
+        bottomStrip.innerHTML = `<img src="${resolveAssetUrl('static/figma_assets/ui/grass_daisy_strip.svg')}" alt="" class="w-full h-20 object-cover object-bottom" />`;
+      }
+
+      // Bottom-right mini category badge (`layout`)
+      const badgeCardBg = (cat.avatar_url && !cat.avatar_url.includes('v2/')) ? cat.avatar_url : theme.cardBg;
+      $('libCornerBadge').innerHTML = `
+        <img src="${resolveAssetUrl(badgeCardBg)}" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 p-2 flex flex-col justify-start">
+          <div class="font-extrabold text-xl leading-none" style="color:${theme.numColor}">${cat.letter}</div>
+          <div class="font-bold text-[10px] leading-tight" style="color:${theme.titleColor}">${cat.name}</div>
+          <span class="mt-1 self-start bg-white/95 rounded-md px-1.5 py-0.5 text-[8px] font-black" style="color:${theme.pillColor}">${theme.classLabel}</span>
+        </div>
+      `;
 
       const allItems = cat.items || [];
       $('s2CountBadge').textContent = `${allItems.length} tranh`;
 
+      const hasAnyProgress = allItems.some((it) => getItemProgressState(it) !== 'unstarted');
+      $('resetCategoryBtn').style.display = hasAnyProgress ? 'inline-flex' : 'none';
+
       document.querySelectorAll('.lib-filter-btn').forEach((btn) => {
-        const isActive = btn.dataset.filter === state.libFilter;
-        btn.className = isActive
-          ? 'lib-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#392416] text-white cursor-pointer'
-          : 'lib-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#695647] border border-[#e8d9c9] cursor-pointer';
+        const active = btn.dataset.filter === state.libFilter;
+        btn.style.background = active ? '#392416' : 'rgba(255,255,255,0.92)';
+        btn.style.color = active ? '#ffffff' : '#392416';
       });
+
+      // Explicit API Error banner if server fetch failed & category empty
+      if (state.loadError && !allItems.length) {
+        grid.innerHTML = `
+          <div class="col-span-full max-w-md mx-auto bg-[#ffe2d1] border-2 border-[#f2b38f] rounded-3xl p-6 text-center flex flex-col items-center gap-3 shadow-sm">
+            <div class="text-4xl">⚠️</div>
+            <div class="font-bold text-lg text-[#6b3910]">Chưa tải được tranh</div>
+            <div class="flex gap-2">
+              <button class="ui-primary-btn" id="libRetryBtn">Thử lại</button>
+              <button class="ui-pill-btn" onclick="showScreen(1)">Chọn bộ khác</button>
+            </div>
+          </div>`;
+        $('libRetryBtn').addEventListener('click', () => loadData(true));
+        return;
+      }
+
+      // Empty State (`05/04`: never substitute pictures from another category!)
+      if (!allItems.length) {
+        grid.innerHTML = `
+          <div class="col-span-full max-w-md mx-auto bg-[#e3f3d8] border-2 border-[#b7dfb0] rounded-3xl p-6 text-center flex flex-col items-center gap-3 shadow-sm">
+            <div class="text-4xl">🖼️</div>
+            <div class="font-bold text-lg text-[#146139]">Bộ này chưa có tranh</div>
+            <p class="text-sm text-[#392416] m-0">Hãy quay lại menu để chọn một bộ tranh khác nhé.</p>
+            <button class="ui-primary-btn" id="libEmptyBackBtn">Chọn bộ khác</button>
+          </div>`;
+        $('libEmptyBackBtn').addEventListener('click', () => { playPop(); showScreen(1); });
+        return;
+      }
 
       const q = (state.libSearch || '').trim().toLowerCase();
       const filtered = allItems.map((it, origIdx) => ({ it, origIdx })).filter(({ it }) => {
-        const isDone = Number(it.stars || 0) > 0 || !!it.savedDataUrl;
-        if (state.libFilter === 'done' && !isDone) return false;
-        if (state.libFilter === 'todo' && isDone) return false;
+        const st = getItemProgressState(it);
+        if (state.libFilter !== 'all' && st !== state.libFilter) return false;
         if (q) {
           const hay = `${it.title || ''} ${it.word || ''} ${it.vietnamese_meaning || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -1527,105 +1953,149 @@
         return true;
       });
 
-      const hasAnyProgress = allItems.some((it) => Number(it.stars || 0) > 0 || !!it.savedDataUrl);
-      $('resetCategoryBtn').style.display = hasAnyProgress ? 'inline-flex' : 'none';
-
-      const grid = $('libGrid');
-      grid.innerHTML = '';
-
       if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-3xl border border-[#ede2d4] text-[#695647] font-semibold">Không tìm thấy bức tranh phù hợp.</div>`;
+        $('libPagerWrap').classList.add('hidden');
+        grid.innerHTML = `
+          <div class="col-span-full max-w-md mx-auto bg-white/95 border border-[#e8d9c9] rounded-3xl p-6 text-center flex flex-col items-center gap-3 shadow-sm">
+            <div class="font-bold text-base text-[#392416]">Không tìm thấy tranh phù hợp</div>
+            <button class="ui-pill-btn" id="libResetFilterBtn">Xem tất cả tranh</button>
+          </div>`;
+        $('libResetFilterBtn').addEventListener('click', () => {
+          state.libFilter = 'all';
+          state.libSearch = '';
+          $('libSearchInput').value = '';
+          renderLibrary();
+        });
         return;
       }
 
-      filtered.forEach(({ it, origIdx }) => {
-        const isDone = Number(it.stars || 0) > 0 || !!it.savedDataUrl;
+      const perPage = 10; // Exact 5x2 Figma showcase grid per page
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (state.libPage >= totalPages) state.libPage = totalPages - 1;
+      const pageItems = filtered.slice(state.libPage * perPage, (state.libPage + 1) * perPage);
+
+      $('libPagerWrap').classList.toggle('hidden', totalPages <= 1);
+      $('libPagerWrap').classList.toggle('flex', totalPages > 1);
+      $('libPageLabel').textContent = `${state.libPage + 1} / ${totalPages}`;
+      $('libPrevPageBtn').disabled = state.libPage <= 0;
+      $('libNextPageBtn').disabled = state.libPage >= totalPages - 1;
+
+      pageItems.forEach(({ it, origIdx }) => {
+        const st = getItemProgressState(it);
+        const isDone = st === 'done';
+        const isProgress = st === 'progress';
+
         const card = document.createElement('div');
-        card.className = `lib-card ${isDone ? 'is-done' : ''}`;
+        card.className = `pic-lib-card ${isDone ? 'is-done' : (isProgress ? 'is-progress' : '')}`;
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.dataset.itemId = String(it.id);
+        card.setAttribute('aria-label', `${it.title || it.word}, ${isDone ? 'Đã hoàn tất 3 sao' : (isProgress ? 'Đang tô' : 'Chưa tô')}`);
 
-        const previewBox = document.createElement('div');
-        previewBox.className = 'lib-preview-box';
+        // Top row: 3-state status pill + 3 SVG stars (separated per 05/02!)
+        const topRow = document.createElement('div');
+        topRow.className = 'w-full flex items-center justify-between gap-1';
 
+        const statusPill = document.createElement('span');
+        applyStatusBadge(statusPill, st);
+        topRow.appendChild(statusPill);
+
+        const starsBox = document.createElement('div');
+        starsBox.className = 'flex items-center gap-0.5 flex-shrink-0';
+        const starUrl = resolveAssetUrl(isDone ? 'static/figma_assets/ui/star_filled.svg' : 'static/figma_assets/ui/star_empty.svg');
+        starsBox.innerHTML = `
+          <img src="${starUrl}" alt="" class="w-4 h-4" />
+          <img src="${starUrl}" alt="" class="w-5 h-5 -mt-0.5" />
+          <img src="${starUrl}" alt="" class="w-4 h-4" />
+        `;
+        topRow.appendChild(starsBox);
+        card.appendChild(topRow);
+
+        // Artwork preview box
+        const artBox = document.createElement('div');
+        artBox.className = 'pic-lib-art-box';
         if (it.savedDataUrl) {
-          const img = document.createElement('img');
-          img.src = resolveAssetUrl(it.savedDataUrl);
-          img.alt = it.title || it.word;
-          previewBox.appendChild(img);
+          artBox.innerHTML = `<img src="${resolveAssetUrl(it.savedDataUrl)}" alt="${it.title || it.word}" />`;
         } else if (it.line_art_url) {
-          const img = document.createElement('img');
-          img.src = resolveAssetUrl(it.line_art_url);
-          img.alt = it.title || it.word;
-          previewBox.appendChild(img);
+          artBox.innerHTML = `<img src="${resolveAssetUrl(it.line_art_url)}" alt="${it.title || it.word}" />`;
         } else if (it.svg_content) {
           const blob = new Blob([it.svg_content], { type: 'image/svg+xml' });
-          const img = document.createElement('img');
-          img.src = URL.createObjectURL(blob);
-          img.alt = it.title || it.word;
-          previewBox.appendChild(img);
+          artBox.innerHTML = `<img src="${URL.createObjectURL(blob)}" alt="${it.title || it.word}" />`;
         } else {
-          previewBox.innerHTML = `<div class="text-4xl font-bold text-[#695647]">🎨</div>`;
+          artBox.innerHTML = `<span class="text-4xl">🎨</span>`;
         }
+        card.appendChild(artBox);
 
-        if (isDone) {
-          const resetBtn = document.createElement('button');
-          resetBtn.className = 'lib-card-reset';
-          resetBtn.title = 'Xóa màu đã tô, đưa về tranh trắng';
-          resetBtn.textContent = '🗑️';
-          resetBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            resetItemProgress(it);
-          });
-          card.appendChild(resetBtn);
-        }
+        // Title + English Word + IPA + Speaker + Optional Reset button
+        const footer = document.createElement('div');
+        footer.className = 'w-full flex items-center justify-between gap-1 pt-0.5';
 
-        card.appendChild(previewBox);
-
-        const titleEl = document.createElement('div');
-        titleEl.className = 'font-bold text-base sm:text-lg text-[#392416] text-center truncate w-full';
-        titleEl.textContent = it.title || it.vietnamese_meaning || it.word;
-        card.appendChild(titleEl);
-
-        const wordRow = document.createElement('div');
-        wordRow.className = 'flex items-center justify-center gap-1.5 text-xs text-[#695647] font-semibold';
+        const textWrap = document.createElement('div');
+        textWrap.className = 'min-w-0 flex-1';
         const showEng = it.word && it.word.toLowerCase() !== (it.title || '').toLowerCase();
-        wordRow.innerHTML = showEng ? `<span>${it.word}</span>` : '';
+        textWrap.innerHTML = `
+          <div class="font-extrabold text-sm sm:text-base text-[#392416] truncate">${it.title || it.vietnamese_meaning || it.word}</div>
+          <div class="text-[11px] font-semibold text-[#695647] truncate">${showEng ? `${it.word} ${it.ipa || ''}` : (it.vietnamese_meaning || '')}</div>
+        `;
+        footer.appendChild(textWrap);
+
+        const btnGroup = document.createElement('div');
+        btnGroup.className = 'flex items-center gap-1 flex-shrink-0';
+
         const spk = document.createElement('button');
-        spk.className = 'bg-[#faf5ec] border border-[#e8d9c9] rounded-full px-2 py-0.5 text-xs cursor-pointer hover:bg-amber-100';
+        spk.className = 'w-9 h-9 rounded-full bg-[#faf5ec] border border-[#e8d9c9] flex items-center justify-center text-sm cursor-pointer hover:bg-amber-100';
         spk.textContent = '🔊';
         spk.title = 'Nghe phát âm';
-        spk.addEventListener('click', (e) => {
-          e.stopPropagation();
-          speakItem(it);
-        });
-        wordRow.appendChild(spk);
-        card.appendChild(wordRow);
+        spk.addEventListener('click', (e) => { e.stopPropagation(); speakItem(it); });
+        btnGroup.appendChild(spk);
 
-        const statusEl = document.createElement('div');
-        statusEl.className = isDone
-          ? 'text-xs font-extrabold text-[#1e5e32] bg-[#dff3d8] px-3 py-0.5 rounded-full'
-          : 'text-xs font-bold text-[#695647]';
-        statusEl.textContent = isDone ? '⭐ Đã tô' : 'Chưa tô';
-        card.appendChild(statusEl);
+        if (st !== 'unstarted') {
+          const del = document.createElement('button');
+          del.className = 'w-9 h-9 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center text-sm cursor-pointer hover:bg-rose-100';
+          del.textContent = '🗑️';
+          del.title = 'Xóa màu đã tô, đưa về tranh trắng';
+          del.addEventListener('click', (e) => { e.stopPropagation(); resetItemProgress(it); });
+          btnGroup.appendChild(del);
+        }
 
-        card.addEventListener('click', () => {
+        footer.appendChild(btnGroup);
+        card.appendChild(footer);
+
+        const triggerOpen = () => {
           playPop();
+          state.lastOpenedItemId = it.id;
           openStudio(origIdx);
+        };
+        card.addEventListener('click', triggerOpen);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerOpen(); }
         });
 
         grid.appendChild(card);
       });
     }
 
+    $('libPrevPageBtn').addEventListener('click', () => {
+      if (state.libPage > 0) { state.libPage--; playPop(); renderLibrary(); }
+    });
+    $('libNextPageBtn').addEventListener('click', () => {
+      state.libPage++;
+      playPop();
+      renderLibrary();
+    });
+
     document.querySelectorAll('.lib-filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         playPop();
         state.libFilter = btn.dataset.filter;
+        state.libPage = 0;
         renderLibrary();
       });
     });
 
     $('libSearchInput').addEventListener('input', (e) => {
       state.libSearch = e.target.value;
+      state.libPage = 0;
       renderLibrary();
     });
 
@@ -1635,13 +2105,12 @@
     });
 
     // =====================================================
-    // RESET PROGRESS
+    // RESET PROGRESS (PER PICTURE / PER CATEGORY)
     // =====================================================
-    async function resetItemProgress(item) {
+    async function clearItemServerAndLocal(item) {
       if (!item) return;
-      if (!confirm(`Xóa toàn bộ nét đã tô của "${item.title || item.word}" và đưa về tranh trắng ban đầu?`)) return;
-
       item.stars = 0;
+      item.completed = false;
       item.savedDataUrl = null;
       item.rawColorLayerUrl = null;
 
@@ -1654,9 +2123,14 @@
           await fetch(`/api/public/progress/${item.id}?learner_id=${encodeURIComponent(state.learnerId)}`, { method: 'DELETE' });
         } catch (e) {}
       }
+    }
 
+    async function resetItemProgress(item) {
+      if (!item) return;
+      if (!confirm(`Xóa toàn bộ màu đã tô của "${item.title || item.word}" và đưa về Chưa tô?`)) return;
+      await clearItemServerAndLocal(item);
       playPop();
-      showToast('Đã đưa tranh về trạng thái ban đầu!');
+      showToast('Đã đưa tranh về trạng thái Chưa tô!');
       renderLibrary();
       renderMenuGrid();
     }
@@ -1669,6 +2143,7 @@
       const pMap = readLocalProgress();
       (cat.items || []).forEach((it) => {
         it.stars = 0;
+        it.completed = false;
         it.savedDataUrl = null;
         it.rawColorLayerUrl = null;
         delete pMap[it.id];
@@ -1682,81 +2157,97 @@
       }
 
       playPop();
-      showToast(`Đã xóa nét tô của chủ đề ${cat.name}!`);
+      showToast(`Đã xóa màu toàn bộ bộ ${cat.name}!`);
       renderLibrary();
       renderMenuGrid();
     });
 
     // =====================================================
-    // SCREEN 3: COLORING STUDIO
+    // SCREEN 3: COLORING CANVAS + PAINT TOKENS + FLOOD FILL
     // =====================================================
     function buildPaletteUI() {
-      const grid = $('paletteGrid');
-      grid.innerHTML = '';
+      const bar = $('paletteBar');
+      bar.innerHTML = '';
 
-      FIGMA_SWATCHES.forEach((sw) => {
+      PAINT_TOKENS.forEach((sw) => {
+        const isActive = state.color.toUpperCase() === sw.hex.toUpperCase();
         const btn = document.createElement('button');
-        btn.className = `swatch-tile ${state.color.toUpperCase() === sw.hex.toUpperCase() ? 'active' : ''}`;
+        btn.type = 'button';
+        btn.className = `swatch-btn ${isActive ? 'active' : ''}`;
         btn.dataset.hex = sw.hex;
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', String(isActive));
+        btn.setAttribute('aria-label', `Chọn màu ${sw.name}`);
         btn.innerHTML = `
-          <div class="swatch-dot" style="background:${sw.hex};"></div>
-          <span class="font-bold text-[11px] leading-tight text-[#392416] whitespace-nowrap">${sw.name}</span>
+          <div class="swatch-circle" style="background:${sw.hex}; color:${sw.darkText ? '#392416' : '#ffffff'};">
+            <span class="swatch-tick" aria-hidden="true">✓</span>
+          </div>
+          <span class="swatch-label">${sw.name}</span>
         `;
         btn.addEventListener('click', () => {
           playPop();
           selectColor(sw.hex, sw.name);
         });
-        grid.appendChild(btn);
+        bar.appendChild(btn);
       });
 
-      const customBtn = document.createElement('div');
-      customBtn.className = 'swatch-tile';
-      customBtn.id = 'rainbowSwatchTile';
-      customBtn.title = 'Tự chọn màu bất kỳ';
-      customBtn.innerHTML = `
-        <div class="swatch-dot rainbow-dot"></div>
-        <span class="font-bold text-[11px] leading-tight text-[#392416] whitespace-nowrap">Tùy chọn</span>
-        <input type="color" id="customColorInput" value="#FF8800" aria-label="Chọn màu bất kỳ" />
+      const customWrap = document.createElement('div');
+      customWrap.className = 'swatch-btn';
+      customWrap.id = 'customSwatchBtn';
+      customWrap.title = 'Tự chọn màu khác';
+      customWrap.innerHTML = `
+        <div class="swatch-circle rainbow-circle" style="color:#ffffff;">
+          <span class="swatch-tick" aria-hidden="true">✓</span>
+          <input type="color" id="customColorInput" value="#FF8800" class="rainbow-input" aria-label="Tự chọn màu bất kỳ" />
+        </div>
+        <span class="swatch-label">Tùy chọn</span>
       `;
-      customBtn.querySelector('#customColorInput').addEventListener('input', (e) => {
-        selectColor(e.target.value, 'Màu tự chọn');
+      customWrap.querySelector('#customColorInput').addEventListener('input', (e) => {
+        selectColor(e.target.value, 'Tùy chọn');
       });
-      grid.appendChild(customBtn);
+      bar.appendChild(customWrap);
     }
 
     function selectColor(hex, name) {
       state.color = hex;
       state.colorName = name || hex;
       if (state.tool === 'eraser') setTool('pencil');
-      $('activeColorCircle').style.background = hex;
-      $('activeColorName').textContent = state.colorName;
 
-      document.querySelectorAll('.swatch-tile[data-hex]').forEach((el) => {
-        el.classList.toggle('active', el.dataset.hex.toUpperCase() === hex.toUpperCase());
+      let matchedPreset = false;
+      document.querySelectorAll('.swatch-btn[data-hex]').forEach((el) => {
+        const match = el.dataset.hex.toUpperCase() === hex.toUpperCase();
+        if (match) matchedPreset = true;
+        el.classList.toggle('active', match);
+        el.setAttribute('aria-checked', String(match));
       });
+      const customEl = $('customSwatchBtn');
+      if (customEl) customEl.classList.toggle('active', !matchedPreset);
     }
 
     function setTool(tool) {
       state.tool = tool;
-      document.querySelectorAll('.tool-chip').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.tool === tool);
-      });
-      $('modeBadgeToggle').textContent = tool === 'fill'
-        ? '🎨 CHẠM NỀN ĐỂ TÔ'
-        : (tool === 'eraser' ? '🧽 ĐANG TẨY' : '✏️ VẼ NÉT BÚT');
+      $('brushFillToolBtn').classList.toggle('active', tool === 'fill');
+      $('pencilDrawToolBtn').classList.toggle('active', tool === 'pencil');
+      $('softBrushBtn').classList.toggle('active', tool === 'brush');
+      $('eraserToolBtn').classList.toggle('active', tool === 'eraser');
       colorCanvas.style.cursor = tool === 'fill' ? 'cell' : 'crosshair';
     }
 
-    document.querySelectorAll('.tool-chip').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        playPop();
-        setTool(btn.dataset.tool);
-      });
-    });
+    $('brushFillToolBtn').addEventListener('click', () => { playPop(); setTool('fill'); showToast('Đã bật Cọ tô vùng (chạm vào hình để đổ màu)'); });
+    $('pencilDrawToolBtn').addEventListener('click', () => { playPop(); setTool('pencil'); showToast('Đã bật Bút chì vẽ nét'); });
+    $('softBrushBtn').addEventListener('click', () => { playPop(); setTool('brush'); showToast('Đã bật Cọ vẽ mềm'); });
+    $('eraserToolBtn').addEventListener('click', () => { playPop(); setTool('eraser'); showToast('Đã bật Tẩy'); });
 
-    $('modeBadgeToggle').addEventListener('click', () => {
+    $('settingsPopoverBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
       playPop();
-      setTool(state.tool === 'fill' ? 'pencil' : 'fill');
+      $('studioPopover').classList.toggle('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      const pop = $('studioPopover');
+      if (!pop.classList.contains('hidden') && !pop.contains(e.target) && e.target !== $('settingsPopoverBtn')) {
+        pop.classList.add('hidden');
+      }
     });
 
     document.querySelectorAll('.size-dot').forEach((btn) => {
@@ -1765,8 +2256,8 @@
         state.brushSize = Number(btn.dataset.size || 18);
         document.querySelectorAll('.size-dot').forEach((d) => {
           d.className = d === btn
-            ? 'size-dot w-7 h-7 rounded-full bg-sky-100 ring-2 ring-[#10426b] flex items-center justify-center cursor-pointer'
-            : 'size-dot w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center cursor-pointer';
+            ? 'size-dot w-11 h-11 rounded-full bg-[#ddf5ff] ring-2 ring-[#10426b] flex items-center justify-center cursor-pointer'
+            : 'size-dot w-11 h-11 rounded-full bg-[#faf5ec] border border-[#e2d5c4] flex items-center justify-center cursor-pointer';
         });
       });
     });
@@ -1774,20 +2265,10 @@
     function updateStudioSettingButtons() {
       $('toggleGridBtn').textContent = `Lưới: ${state.gridEnabled ? 'Bật' : 'Tắt'}`;
       $('toggleSoundBtn').textContent = `Âm thanh: ${state.soundEnabled ? 'Bật' : 'Tắt'}`;
-      $('canvasStage').classList.toggle('grid-bg', state.gridEnabled);
+      $('coloringBoard').classList.toggle('grid-bg', state.gridEnabled);
     }
-
-    $('toggleGridBtn').addEventListener('click', () => {
-      state.gridEnabled = !state.gridEnabled;
-      updateStudioSettingButtons();
-      playPop();
-    });
-
-    $('toggleSoundBtn').addEventListener('click', () => {
-      state.soundEnabled = !state.soundEnabled;
-      updateStudioSettingButtons();
-      playPop();
-    });
+    $('toggleGridBtn').addEventListener('click', () => { state.gridEnabled = !state.gridEnabled; updateStudioSettingButtons(); playPop(); });
+    $('toggleSoundBtn').addEventListener('click', () => { state.soundEnabled = !state.soundEnabled; updateStudioSettingButtons(); playPop(); });
 
     function applyZoom() {
       const tr = `scale(${state.zoomLevel})`;
@@ -1796,10 +2277,15 @@
       fxCanvas.style.transform = tr;
       $('zoomResetBtn').textContent = `${Math.round(state.zoomLevel * 100)}%`;
     }
-
     $('zoomInBtn').addEventListener('click', () => { state.zoomLevel = Math.min(2.2, +(state.zoomLevel + 0.2).toFixed(1)); applyZoom(); });
     $('zoomOutBtn').addEventListener('click', () => { state.zoomLevel = Math.max(0.8, +(state.zoomLevel - 0.2).toFixed(1)); applyZoom(); });
     $('zoomResetBtn').addEventListener('click', () => { state.zoomLevel = 1; applyZoom(); });
+
+    function updateStudioStatusUI(item) {
+      let st = getItemProgressState(item);
+      if (state.hasPaintedSinceOpen && st === 'unstarted') st = 'progress';
+      applyStatusBadge($('studioStatusBadge'), st);
+    }
 
     function openStudio(itemIdx) {
       state.activeItemIndex = itemIdx;
@@ -1807,16 +2293,23 @@
       state.undoStack = [];
       state.redoStack = [];
       state.hasPaintedSinceOpen = false;
+      state.syncError = false;
+      $('syncErrorBanner').classList.add('hidden');
       updateHistoryBtns();
 
       const cat = state.categories[state.activeCatIndex];
       const item = (cat && cat.items) ? cat.items[itemIdx] : null;
       if (!item) return;
 
-      $('s3TopCatTitle').textContent = `Tô màu · ${cat.name}`;
-      $('studioArtTitle').textContent = item.title || item.vietnamese_meaning || item.word;
-      $('studioEngWord').textContent = item.word || '';
-      $('studioIpa').textContent = item.ipa || '';
+      $('studioTitleText').textContent = item.title || item.vietnamese_meaning || item.word;
+      $('studioEngText').textContent = item.word || '';
+      $('studioIpaText').textContent = item.ipa || '';
+      $('studioViText').textContent = item.vietnamese_meaning || `${cat.name}`;
+      updateStudioStatusUI(item);
+
+      // Hanging Wooden Board Sample Preview (`96:41601`)
+      const sampleUrl = item.preview_url || item.savedDataUrl || item.line_art_url || 'static/figma_assets/art/dino_colored.svg';
+      $('canvasSampleImg').src = resolveAssetUrl(sampleUrl);
 
       showScreen(3);
       applyZoom();
@@ -1855,8 +2348,7 @@
       state.canvasSize = { w: rect.width, h: rect.height, dpr };
 
       colorCtx.setTransform(1, 0, 0, 1, 0, 0);
-      colorCtx.fillStyle = '#ffffff';
-      colorCtx.fillRect(0, 0, pw, ph);
+      colorCtx.clearRect(0, 0, pw, ph);
       if (prevImg) colorCtx.drawImage(prevImg, 0, 0, pw, ph);
 
       renderActiveArtwork(!!prevImg);
@@ -1869,9 +2361,28 @@
       }
     });
 
+    function knockoutWhiteFromLineArt(pw, ph) {
+      try {
+        const imgData = lineCtx.getImageData(0, 0, pw, ph);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const a = d[i + 3];
+          if (a === 0) continue;
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          const lum = r * 0.299 + g * 0.587 + b * 0.114;
+          if (r > 236 && g > 236 && b > 236) {
+            d[i + 3] = 0; // Transparent interior fill so coloring below is 100% visible
+          } else if (lum > 140) {
+            d[i + 3] = Math.round(a * Math.max(0.24, (255 - lum) / 145));
+          }
+        }
+        lineCtx.putImageData(imgData, 0, 0);
+      } catch (e) {}
+    }
+
     function renderActiveArtwork(skipColorReset = false) {
       const cat = state.categories[state.activeCatIndex];
-      const item = cat && cat.items[state.activeItemIndex];
+      const item = cat && cat.items ? cat.items[state.activeItemIndex] : null;
       if (!item) return;
 
       const { w, h, dpr } = state.canvasSize;
@@ -1883,20 +2394,19 @@
 
       if (!skipColorReset) {
         colorCtx.setTransform(1, 0, 0, 1, 0, 0);
-        colorCtx.fillStyle = '#ffffff';
-        colorCtx.fillRect(0, 0, pw, ph);
+        colorCtx.clearRect(0, 0, pw, ph);
       }
 
       const drawCenteredImage = (url) => {
         const resolved = resolveAssetUrl(url);
         const img = new Image();
-        if (resolved.startsWith('http://') || resolved.startsWith('https://')) {
-          img.crossOrigin = 'anonymous';
-        }
+        if (resolved.startsWith('http://') || resolved.startsWith('https://')) img.crossOrigin = 'anonymous';
         img.onload = () => {
-          const pad = Math.min(w, h) * 0.08;
-          const availW = (w - pad * 2) * dpr;
-          const availH = (h - pad * 2) * dpr;
+          // Leave safe space for top bar, bottom palette, and mobile right tool dock
+          const padH = w < 640 ? Math.max(138, h * 0.21) : Math.max(88, h * 0.14);
+          const padW = w < 640 ? 74 : Math.max(60, w * 0.13);
+          const availW = Math.max(120, (w - padW * 2)) * dpr;
+          const availH = Math.max(120, (h - padH * 2)) * dpr;
           const nw = img.naturalWidth || 400;
           const nh = img.naturalHeight || 400;
           const scale = Math.min(availW / nw, availH / nh);
@@ -1907,6 +2417,7 @@
           lineCtx.setTransform(1, 0, 0, 1, 0, 0);
           lineCtx.clearRect(0, 0, pw, ph);
           lineCtx.drawImage(img, dx, dy, dw, dh);
+          knockoutWhiteFromLineArt(pw, ph);
         };
         img.src = resolved;
       };
@@ -1921,9 +2432,7 @@
       if (!skipColorReset && (item.rawColorLayerUrl || item.savedDataUrl)) {
         const resolvedRestore = resolveAssetUrl(item.rawColorLayerUrl || item.savedDataUrl);
         const restoreImg = new Image();
-        if (resolvedRestore.startsWith('http://') || resolvedRestore.startsWith('https://')) {
-          restoreImg.crossOrigin = 'anonymous';
-        }
+        if (resolvedRestore.startsWith('http://') || resolvedRestore.startsWith('https://')) restoreImg.crossOrigin = 'anonymous';
         restoreImg.onload = () => {
           colorCtx.setTransform(1, 0, 0, 1, 0, 0);
           colorCtx.drawImage(restoreImg, 0, 0, pw, ph);
@@ -1974,49 +2483,46 @@
       return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
     }
 
-    function floodFillAt(px, py, hexColor) {
+    function floodFillAt(px, py, hex) {
       const w = colorCanvas.width;
       const h = colorCanvas.height;
       const sx = Math.floor(px);
       const sy = Math.floor(py);
-      if (sx < 0 || sx >= w || sy < 0 || sy >= h) return false;
+      if (sx < 0 || sy < 0 || sx >= w || sy >= h) return false;
 
-      let lineData;
-      try {
-        lineData = lineCtx.getImageData(0, 0, w, h).data;
-      } catch (e) {
-        colorCtx.fillStyle = hexColor;
-        colorCtx.fillRect(0, 0, w, h);
-        return true;
-      }
+      const cImg = colorCtx.getImageData(0, 0, w, h);
+      const lImg = lineCtx.getImageData(0, 0, w, h);
+      const cData = cImg.data;
+      const lData = lImg.data;
 
-      const isWall = (idx) => {
-        const a = lineData[idx + 3];
-        if (a < 48) return false;
-        const lum = 0.299 * lineData[idx] + 0.587 * lineData[idx + 1] + 0.114 * lineData[idx + 2];
-        return lum < 175;
+      const isWall = (idx4) => {
+        const a = lData[idx4 + 3];
+        if (a < 110) return false;
+        const lum = lData[idx4] * 0.299 + lData[idx4 + 1] * 0.587 + lData[idx4 + 2] * 0.114;
+        return lum < 145;
       };
 
       const startPos = sy * w + sx;
-      if (isWall(startPos * 4)) return false;
+      const startIdx4 = startPos * 4;
+      if (isWall(startIdx4)) return false;
 
-      const cImg = colorCtx.getImageData(0, 0, w, h);
-      const cData = cImg.data;
-      const tr = cData[startPos * 4];
-      const tg = cData[startPos * 4 + 1];
-      const tb = cData[startPos * 4 + 2];
-      const [fr, fg, fb] = hexToRgb(hexColor);
+      const [fr, fg, fb] = hexToRgb(hex);
+      const sa = cData[startIdx4 + 3];
+      const sr = sa < 25 ? 255 : cData[startIdx4];
+      const sg = sa < 25 ? 255 : cData[startIdx4 + 1];
+      const sb = sa < 25 ? 255 : cData[startIdx4 + 2];
+      if (sa >= 200 && Math.abs(sr - fr) < 10 && Math.abs(sg - fg) < 10 && Math.abs(sb - fb) < 10) return false;
 
-      if (Math.abs(tr - fr) < 4 && Math.abs(tg - fg) < 4 && Math.abs(tb - fb) < 4) return false;
-
-      const tol = 36;
-      const matchColor = (p) => {
-        const i = p * 4;
-        return (
-          Math.abs(cData[i] - tr) <= tol &&
-          Math.abs(cData[i + 1] - tg) <= tol &&
-          Math.abs(cData[i + 2] - tb) <= tol
-        );
+      const tol = 42;
+      const matchColor = (pos) => {
+        const idx4 = pos * 4;
+        if (isWall(idx4)) return false;
+        const a = cData[idx4 + 3];
+        if (sa < 25) return a < 25;
+        if (a < 25) return false;
+        return Math.abs(cData[idx4] - sr) <= tol &&
+               Math.abs(cData[idx4 + 1] - sg) <= tol &&
+               Math.abs(cData[idx4 + 2] - sb) <= tol;
       };
 
       const visited = new Uint8Array(w * h);
@@ -2048,10 +2554,7 @@
           visited[nb] = 1;
           const ni = nb * 4;
           if (isWall(ni)) {
-            cData[ni] = fr;
-            cData[ni + 1] = fg;
-            cData[ni + 2] = fb;
-            cData[ni + 3] = 255;
+            cData[ni] = fr; cData[ni + 1] = fg; cData[ni + 2] = fb; cData[ni + 3] = 255;
             continue;
           }
           if (matchColor(nb)) stack[top++] = nb;
@@ -2079,8 +2582,15 @@
       colorCtx.lineCap = 'round';
       colorCtx.lineJoin = 'round';
       colorCtx.lineWidth = strokeW;
-      colorCtx.strokeStyle = isEraser ? '#ffffff' : state.color;
-      colorCtx.globalAlpha = state.tool === 'brush' ? 0.92 : 1.0;
+      if (isEraser) {
+        colorCtx.globalCompositeOperation = 'destination-out';
+        colorCtx.strokeStyle = 'rgba(0,0,0,1)';
+        colorCtx.globalAlpha = 1.0;
+      } else {
+        colorCtx.globalCompositeOperation = 'source-over';
+        colorCtx.strokeStyle = state.color;
+        colorCtx.globalAlpha = state.tool === 'brush' ? 0.92 : 1.0;
+      }
 
       colorCtx.beginPath();
       colorCtx.moveTo(p1.x, p1.y);
@@ -2094,6 +2604,9 @@
       if (state.activePointerId !== null && state.activePointerId !== e.pointerId) return;
       e.preventDefault();
 
+      const cat = state.categories[state.activeCatIndex];
+      const item = cat && cat.items[state.activeItemIndex];
+
       state.activePointerId = e.pointerId;
       try { colorCanvas.setPointerCapture(e.pointerId); } catch (err) {}
 
@@ -2102,6 +2615,7 @@
         const changed = floodFillAt(pt.x, pt.y, state.color);
         if (changed) {
           state.hasPaintedSinceOpen = true;
+          updateStudioStatusUI(item);
           pushHistorySnapshot();
           playPop();
         }
@@ -2113,7 +2627,10 @@
       state.lastPoint = pt;
       document.body.classList.add('is-drawing-active');
       drawSegment(pt, { x: pt.x + 0.01, y: pt.y + 0.01 });
-      state.hasPaintedSinceOpen = true;
+      if (state.tool !== 'eraser') {
+        state.hasPaintedSinceOpen = true;
+        updateStudioStatusUI(item);
+      }
     });
 
     colorCanvas.addEventListener('pointermove', (e) => {
@@ -2134,19 +2651,28 @@
         pushHistorySnapshot();
       }
     }
-
     colorCanvas.addEventListener('pointerup', finishStroke);
     colorCanvas.addEventListener('pointercancel', finishStroke);
 
-    $('clearColorBtn').addEventListener('click', () => {
-      if (!confirm('Xóa toàn bộ màu đã tô trên tranh này?')) return;
+    // Clear canvas & reset progress state back to ○ Chưa tô (`06/02 D`)
+    $('clearColorBtn').addEventListener('click', async () => {
+      if (!confirm('Xóa toàn bộ màu đã tô và đưa tranh về trạng thái Chưa tô ban đầu?')) return;
+      const cat = state.categories[state.activeCatIndex];
+      const item = cat && cat.items[state.activeItemIndex];
+
       colorCtx.setTransform(1, 0, 0, 1, 0, 0);
-      colorCtx.fillStyle = '#ffffff';
-      colorCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
+      colorCtx.clearRect(0, 0, colorCanvas.width, colorCanvas.height);
       state.hasPaintedSinceOpen = false;
+      state.undoStack = [];
+      state.redoStack = [];
       pushHistorySnapshot();
+
+      if (item) {
+        await clearItemServerAndLocal(item);
+        updateStudioStatusUI(item);
+      }
       playPop();
-      showToast('Đã xóa màu về nền trắng!');
+      showToast('Đã xóa màu về trạng thái Chưa tô!');
     });
 
     function exportCompositedDataUrl() {
@@ -2181,10 +2707,11 @@
     $('cameraBtn').addEventListener('click', downloadArtworkPng);
     $('s4DownloadBtn').addEventListener('click', downloadArtworkPng);
 
+    // Persists progress explicitly; reports exact ok vs network failure (never lies when API fails)
     async function persistCurrentWork(stars = 3, markCompleted = true) {
       const cat = state.categories[state.activeCatIndex];
       const item = cat && cat.items[state.activeItemIndex];
-      if (!item) return null;
+      if (!item) return { ok: false };
 
       let compositeUrl = '';
       let rawUrl = '';
@@ -2193,21 +2720,9 @@
         rawUrl = colorCanvas.toDataURL('image/png');
       } catch (e) {}
 
-      item.stars = Math.max(Number(item.stars || 0), stars);
-      if (compositeUrl) item.savedDataUrl = compositeUrl;
-      if (rawUrl) item.rawColorLayerUrl = rawUrl;
-
-      const pMap = readLocalProgress();
-      pMap[item.id] = {
-        stars: item.stars,
-        savedDataUrl: item.savedDataUrl,
-        rawColorLayerUrl: item.rawColorLayerUrl
-      };
-      writeLocalProgress(pMap);
-
       if (!isFileMode) {
         try {
-          await fetch('/api/public/progress', {
+          const res = await fetch('/api/public/progress', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -2215,47 +2730,92 @@
               image_id: item.id,
               vocabulary_id: item.vocabulary_id || item.id,
               category_id: cat.id,
-              stars: item.stars,
+              stars: markCompleted ? Math.max(Number(item.stars || 0), stars) : Number(item.stars || 0),
               completed: markCompleted,
               completed_image_data_url: compositeUrl || null,
               raw_color_data_url: rawUrl || null
             })
           });
-        } catch (e) {}
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const body = await res.json();
+          if (!body || !body.ok) throw new Error('Save rejected');
+        } catch (e) {
+          state.syncError = true;
+          $('syncErrorBanner').classList.remove('hidden');
+          playWarn();
+          return { ok: false, url: compositeUrl };
+        }
       }
 
-      return compositeUrl;
+      state.syncError = false;
+      $('syncErrorBanner').classList.add('hidden');
+
+      item.stars = markCompleted ? Math.max(Number(item.stars || 0), stars) : Number(item.stars || 0);
+      item.completed = !!(item.completed || markCompleted);
+      if (compositeUrl) item.savedDataUrl = compositeUrl;
+      if (rawUrl) item.rawColorLayerUrl = rawUrl;
+
+      const pMap = readLocalProgress();
+      pMap[item.id] = {
+        stars: item.stars,
+        completed: item.completed,
+        savedDataUrl: item.savedDataUrl,
+        rawColorLayerUrl: item.rawColorLayerUrl
+      };
+      writeLocalProgress(pMap);
+
+      return { ok: true, url: compositeUrl };
     }
 
+    $('retrySyncBtn').addEventListener('click', async () => {
+      playPop();
+      const res = await persistCurrentWork(3, true);
+      if (res.ok) showToast('Đã đồng bộ tiến độ thành công!');
+    });
+
+    // Back from Canvas -> saves Draft (`Đang tô`) if painted without finishing, then returns to EXACT opened Library
     $('s3BackBtn').addEventListener('click', async () => {
       playPop();
-      if (state.hasPaintedSinceOpen) {
-        const cat = state.categories[state.activeCatIndex];
-        const item = cat && cat.items[state.activeItemIndex];
-        const prevStars = item ? Number(item.stars || 0) : 0;
-        await persistCurrentWork(Math.max(prevStars, 1), prevStars >= 3);
+      const cat = state.categories[state.activeCatIndex];
+      const item = cat && cat.items[state.activeItemIndex];
+      if (state.hasPaintedSinceOpen && item) {
+        const alreadyDone = getItemProgressState(item) === 'done';
+        await persistCurrentWork(alreadyDone ? 3 : 0, alreadyDone);
       }
       showScreen(2);
     });
 
+    // Finish Guard (`06/02 A`): block Hoàn tất if canvas is completely uncolored!
     $('finishBtn').addEventListener('click', async () => {
       const cat = state.categories[state.activeCatIndex];
       const item = cat && cat.items[state.activeItemIndex];
       if (!item) return;
 
-      const resultUrl = await persistCurrentWork(3, true);
-      $('s4TopTitle').textContent = `Hoàn tất · ${item.title || item.word}`;
+      const hasExistingWork = getItemProgressState(item) !== 'unstarted';
+      if (!state.hasPaintedSinceOpen && !hasExistingWork) {
+        playWarn();
+        showToast('Bé hãy tô màu trước khi nhấn Hoàn tất nhé!');
+        return;
+      }
+
+      const res = await persistCurrentWork(3, true);
+      if (!res.ok) {
+        showToast('Chưa lưu được tiến độ, hãy nhấn Thử lại!');
+        return;
+      }
+
+      updateStudioStatusUI(item);
       $('s4CardTitle').textContent = `${item.title || item.word}${item.word ? ' · ' + item.word : ''}`;
-      $('s4ResultImg').src = resultUrl || resolveAssetUrl(item.line_art_url || '');
+      $('s4WordDetails').textContent = [item.ipa, item.vietnamese_meaning].filter(Boolean).join(' — ');
+      $('s4ResultImg').src = res.url || resolveAssetUrl(item.line_art_url || '');
 
       playCelebrate();
       showScreen(4);
       speakItem(item);
     });
 
-    $('s4BackBtn').addEventListener('click', () => { playPop(); showScreen(2); });
-    $('chooseAnotherBtn').addEventListener('click', () => { playPop(); showScreen(2); });
-    $('backHomeBtn').addEventListener('click', () => { playPop(); showScreen(1); });
+    $('s4BackLibraryBtn').addEventListener('click', () => { playPop(); showScreen(2); });
+    $('s4BackMenuBtn').addEventListener('click', () => { playPop(); showScreen(1); });
     $('s4SpeakBtn').addEventListener('click', () => {
       const cat = state.categories[state.activeCatIndex];
       const item = cat && cat.items[state.activeItemIndex];
@@ -2284,12 +2844,10 @@
       updateStudioSettingButtons();
       await loadData(false);
       initRealtimeSync();
+      showScreen(1);
 
-      if (!localStorage.getItem('cl_v2_intro_done')) {
-        state.onboardStep = 0;
-        showScreen(0);
-      } else {
-        showScreen(1);
+      if (!localStorage.getItem('cl_v3_guide_done')) {
+        openGuide(0);
       }
     })();
   </script>

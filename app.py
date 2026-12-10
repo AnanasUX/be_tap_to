@@ -235,6 +235,7 @@ async def get_public_data(learner_id: str = ""):
             "svg_content": img["svg_content"],
             "is_featured_sample": bool(img["is_featured_sample"]),
             "stars": p.get("stars", 0),
+            "completed": bool(p.get("completed", 0)),
             "savedDataUrl": p.get("completed_image_url") or None,
             "rawColorLayerUrl": p.get("raw_color_url") or None,
         }
