@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <script src="static/vendor/tailwind.js"></script>
+  <script src="vendor/tailwind.js"></script>
   <style>
     :root {
       /* Semantic Surface Tokens (Figma Design System 125:46320) */
@@ -722,7 +722,7 @@
       bottom: 0;
       width: 100%;
       height: clamp(64px, 12.6vh, 106px);
-      background-image: url('static/figma_assets/ui/candy_bottom_wide.svg');
+      background-image: url('figma_assets/ui/candy_bottom_wide.svg');
       background-repeat: no-repeat;
       background-position: center bottom;
       background-size: max(100%, 1180px) 100%;
@@ -1440,7 +1440,7 @@
          SCREEN 1: MAIN MENU (3.Man_hinh_chinh)
          ===================================================== -->
     <section class="screen" id="screen1">
-      <img src="static/figma_assets/bg_main.svg" alt="" class="home-bg-layer" />
+      <img src="figma_assets/bg_main.svg" alt="" class="home-bg-layer" />
 
       <div class="home-content-wrap" id="homeContentWrap">
         <header class="home-topbar">
@@ -1490,11 +1490,11 @@
         </div>
 
         <div class="guide-stage-inner" id="guideStageInner">
-          <img id="guideGrassImg" src="static/figma_assets/ui/guide_grass.svg" alt="" class="guide-grass-deco" />
-          <img id="guideMascotImg" src="static/figma_assets/mascot_girl.svg" alt="Bạn nhỏ hướng dẫn" class="guide-mascot-img" />
+          <img id="guideGrassImg" src="figma_assets/ui/guide_grass.svg" alt="" class="guide-grass-deco" />
+          <img id="guideMascotImg" src="figma_assets/mascot_girl.svg" alt="Bạn nhỏ hướng dẫn" class="guide-mascot-img" />
 
           <div class="guide-cloud-wrap" id="guideCloudWrap" role="button" tabindex="0" title="Chạm để sang bước tiếp theo">
-            <img src="static/figma_assets/speech_bubble.svg" alt="" class="guide-cloud-bg" />
+            <img src="figma_assets/speech_bubble.svg" alt="" class="guide-cloud-bg" />
             <div class="guide-cloud-text-box">
               <p class="guide-cloud-text" id="guideSpeechText"></p>
             </div>
@@ -1517,7 +1517,7 @@
           <header class="lib-top-safe-pad flex flex-wrap items-center justify-between gap-2 sm:gap-3 pr-[76px] sm:pr-0">
             <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 max-w-full">
               <button class="btn-back-orange" id="s2BackBtn" title="Quay lại menu chính" aria-label="Quay lại menu chính">
-                <img src="static/figma_assets/ui/btn_back.svg" alt="Quay lại" />
+                <img src="figma_assets/ui/btn_back.svg" alt="Quay lại" />
               </button>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
@@ -1582,7 +1582,7 @@
         <header class="s3-topbar !items-center !flex-wrap lg:!flex-nowrap">
           <div class="flex items-center gap-2 flex-nowrap min-w-0">
             <button class="btn-back-orange" id="s3BackBtn" title="Lưu tiến độ và về thư viện" aria-label="Quay lại thư viện">
-              <img src="static/figma_assets/ui/btn_back.svg" alt="Quay lại" />
+              <img src="figma_assets/ui/btn_back.svg" alt="Quay lại" />
             </button>
 
             <div class="bg-white/95 border border-[#ecdcc8] rounded-2xl px-2.5 sm:px-3 py-1 shadow-sm flex items-center gap-2 min-w-0">
@@ -1616,25 +1616,25 @@
 
         <!-- Top-Right Tree Branch, Decorative Leaves & Wooden Reference Sample Board (96:41601) -->
         <div class="wooden-sample-wrap">
-          <img src="static/figma_assets/ui/tree_branch_canvas.svg" alt="" class="wooden-tree-svg" />
-          <img src="static/figma_assets/ui/canvas_leaf1.svg" alt="" class="canvas-leaf-1" />
-          <img src="static/figma_assets/ui/canvas_leaf2.svg" alt="" class="canvas-leaf-2" />
+          <img src="figma_assets/ui/tree_branch_canvas.svg" alt="" class="wooden-tree-svg" />
+          <img src="figma_assets/ui/canvas_leaf1.svg" alt="" class="canvas-leaf-1" />
+          <img src="figma_assets/ui/canvas_leaf2.svg" alt="" class="canvas-leaf-2" />
           <div class="wooden-board-slot-wrap" id="sampleBoardBtn" title="Hình màu gợi ý">
             <div class="wooden-board-preview">
-              <img id="canvasSampleImg" src="static/figma_assets/art/dino_colored.svg" alt="Hình mẫu tham khảo" />
+              <img id="canvasSampleImg" src="figma_assets/art/dino_colored.svg" alt="Hình mẫu tham khảo" />
             </div>
-            <img src="static/figma_assets/ui/hanging_board.svg" alt="" class="wooden-board-svg" />
+            <img src="figma_assets/ui/hanging_board.svg" alt="" class="wooden-board-svg" />
           </div>
         </div>
 
         <!-- Right-Edge Tool Dock (Full Figma Coral Brush / Yellow Pencil + Vector Eraser & Tune) -->
         <aside class="right-tool-dock">
           <button class="docked-figma-tool docked-brush" id="brushFillToolBtn" data-tool="brush" title="Cọ tô màu (chạm để đổ vùng, kéo để tô cọ)" aria-label="Cọ tô màu">
-            <img src="static/figma_assets/ui/tool_brush.svg" alt="Cọ tô màu" />
+            <img src="figma_assets/ui/tool_brush.svg" alt="Cọ tô màu" />
           </button>
 
           <button class="docked-figma-tool docked-pencil active" id="pencilDrawToolBtn" data-tool="pencil" title="Bút chì vẽ nét tự do" aria-label="Bút chì vẽ nét">
-            <img src="static/figma_assets/ui/tool_pencil.svg" alt="Bút chì vẽ nét" />
+            <img src="figma_assets/ui/tool_pencil.svg" alt="Bút chì vẽ nét" />
           </button>
 
           <div class="mini-dock-pill">
@@ -1698,7 +1698,7 @@
     <!-- Custom Themed Modal Popup (Confirm & Sample Image Preview) -->
     <div class="cl-modal-backdrop hidden" id="clModalOverlay" role="dialog" aria-modal="true" aria-labelledby="clModalTitle">
       <div class="cl-modal-box">
-        <img id="clModalMascot" src="static/figma_assets/mascot_girl_cat.svg" alt="" class="w-16 h-16 object-contain" />
+        <img id="clModalMascot" src="figma_assets/mascot_girl_cat.svg" alt="" class="w-16 h-16 object-contain" />
         <h3 id="clModalTitle" class="font-extrabold text-lg sm:text-xl text-[#392416] m-0">Xác nhận</h3>
         <img id="clModalPreviewImg" src="" alt="Hình mẫu tham khảo" class="hidden max-w-full max-h-[42vh] object-contain rounded-2xl border-2 border-[#ecdcc8] bg-white p-2" />
         <p id="clModalMessage" class="text-sm sm:text-base font-semibold text-[#695647] m-0 leading-relaxed"></p>
@@ -1714,7 +1714,7 @@
          ===================================================== -->
     <section class="screen hidden-screen" id="screen4">
       <div class="relative w-full h-full flex items-center justify-center p-4 sm:p-8 overflow-hidden" style="background: linear-gradient(155deg, #d9f6ff 0%, #faf5ec 52%, #e3f3d8 100%);">
-        <img src="static/figma_assets/ui/grass_daisy_strip.svg" alt="" class="pointer-events-none select-none fixed bottom-0 left-0 w-full max-h-[16vh] object-cover object-bottom opacity-85 z-0" />
+        <img src="figma_assets/ui/grass_daisy_strip.svg" alt="" class="pointer-events-none select-none fixed bottom-0 left-0 w-full max-h-[16vh] object-cover object-bottom opacity-85 z-0" />
         <div class="relative z-10 max-w-4xl w-full bg-white/95 border-4 border-white rounded-[36px] shadow-2xl p-5 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center overflow-hidden">
           <!-- Left: Mascot & Artwork -->
           <div class="flex flex-col items-center gap-4">
@@ -1732,9 +1732,9 @@
             <div class="flex items-center justify-between gap-2">
               <span class="status-badge status-done text-xs font-extrabold">✓ ĐÃ HOÀN TẤT</span>
               <div class="flex items-center gap-1">
-                <img src="static/figma_assets/ui/star_filled.svg" alt="" class="w-7 h-7" />
-                <img src="static/figma_assets/ui/star_filled.svg" alt="" class="w-8 h-8 -mt-1" />
-                <img src="static/figma_assets/ui/star_filled.svg" alt="" class="w-7 h-7" />
+                <img src="figma_assets/ui/star_filled.svg" alt="" class="w-7 h-7" />
+                <img src="figma_assets/ui/star_filled.svg" alt="" class="w-8 h-8 -mt-1" />
+                <img src="figma_assets/ui/star_filled.svg" alt="" class="w-7 h-7" />
               </div>
             </div>
 
@@ -1745,7 +1745,7 @@
             </div>
 
             <div class="flex items-center gap-3 bg-white/85 rounded-2xl p-3">
-              <img src="static/figma_assets/mascot_girl_cat.svg" alt="Bé và mèo chúc mừng" class="w-20 h-20 object-contain flex-shrink-0" />
+              <img src="figma_assets/mascot_girl_cat.svg" alt="Bé và mèo chúc mừng" class="w-20 h-20 object-contain flex-shrink-0" />
               <div class="text-xs sm:text-sm font-semibold text-[#6b3910] leading-snug">
                 Tranh đã được lưu lại và mở khóa <strong>3 ngôi sao vàng</strong> trong thư viện của bé!
               </div>
@@ -1783,7 +1783,7 @@
     /* Per-category theme styling matching exact Figma 0:1 library backgrounds & Design System 01/05 */
     const CATEGORY_THEME = {
       '1': {
-        cardBg: 'static/figma_assets/cards_svg/card_1_dong_vat.svg',
+        cardBg: 'figma_assets/cards_svg/card_1_dong_vat.svg',
         numColor: '#6B3910',
         titleColor: '#6B3910',
         pillColor: '#392416',
@@ -1795,7 +1795,7 @@
         decoMode: 'lib1'
       },
       '2': {
-        cardBg: 'static/figma_assets/cards_svg/card_2_keo_ngot.svg',
+        cardBg: 'figma_assets/cards_svg/card_2_keo_ngot.svg',
         numColor: '#10426B',
         titleColor: '#10426B',
         pillColor: '#10426B',
@@ -1807,7 +1807,7 @@
         decoMode: 'candy'
       },
       '3': {
-        cardBg: 'static/figma_assets/cards_svg/card_3_loai_bay.svg',
+        cardBg: 'figma_assets/cards_svg/card_3_loai_bay.svg',
         numColor: '#146139',
         titleColor: '#146139',
         pillColor: '#146139',
@@ -1819,7 +1819,7 @@
         decoMode: 'fly'
       },
       '4': {
-        cardBg: 'static/figma_assets/cards_svg/card_4_tap_to.svg',
+        cardBg: 'figma_assets/cards_svg/card_4_tap_to.svg',
         numColor: '#10426B',
         titleColor: '#10426B',
         pillColor: '#392416',
@@ -1831,7 +1831,7 @@
         decoMode: 'tapto'
       },
       '5': {
-        cardBg: 'static/figma_assets/cards_svg/card_5_png.svg',
+        cardBg: 'figma_assets/cards_svg/card_5_png.svg',
         numColor: '#10426B',
         titleColor: '#10426B',
         pillColor: '#392416',
@@ -1843,7 +1843,7 @@
         decoMode: 'candy'
       },
       '6': {
-        cardBg: 'static/figma_assets/cards_svg/card_6_svg.svg',
+        cardBg: 'figma_assets/cards_svg/card_6_svg.svg',
         numColor: '#6B3910',
         titleColor: '#6B3910',
         pillColor: '#392416',
@@ -1862,7 +1862,7 @@
         introClear: true,
         spotlightCard: -1,
         bubblePos: 'high',
-        mascot: 'static/figma_assets/mascot_girl.svg',
+        mascot: 'figma_assets/mascot_girl.svg',
         text: '',
         delayMs: 800,
         cta: 'Tiếp theo →'
@@ -1870,7 +1870,7 @@
       {
         spotlightCard: -1,
         bubblePos: 'high',
-        mascot: 'static/figma_assets/mascot_girl.svg',
+        mascot: 'figma_assets/mascot_girl.svg',
         text: 'XIN CHÀO!\nCÁC BẠN ĐẾN VỚI\nTRÒ CHƠI VUI HỌC.',
         delayMs: 2600,
         cta: 'Tiếp theo →'
@@ -1878,7 +1878,7 @@
       {
         spotlightCard: -1,
         bubblePos: 'high',
-        mascot: 'static/figma_assets/mascot_girl.svg',
+        mascot: 'figma_assets/mascot_girl.svg',
         text: 'HÃY CÙNG\nTHAM GIA VỚI\nCHÚNG MÌNH NHÉ!',
         delayMs: 2600,
         cta: 'Khám phá →'
@@ -1886,7 +1886,7 @@
       {
         spotlightCard: 0,
         bubblePos: 'side',
-        mascot: 'static/figma_assets/mascot_girl.svg',
+        mascot: 'figma_assets/mascot_girl.svg',
         text: 'Mục này bé lựa chọn\n“Động vật” để tô màu.',
         highlight: '“Động vật”',
         delayMs: 3000,
@@ -1895,7 +1895,7 @@
       {
         spotlightCard: 1,
         bubblePos: 'side',
-        mascot: 'static/figma_assets/mascot_girl.svg',
+        mascot: 'figma_assets/mascot_girl.svg',
         text: 'Thế giới “Kẹo ngọt”\nbé chọn các kẹo để tô nhé!',
         highlight: '“Kẹo ngọt”',
         delayMs: 3000,
@@ -1904,7 +1904,7 @@
       {
         spotlightCard: 2,
         bubblePos: 'side',
-        mascot: 'static/figma_assets/mascot_girl.svg',
+        mascot: 'figma_assets/mascot_girl.svg',
         text: 'Các “Loài bay” động vật\nbiết bay cùng khám phá nhé!',
         highlight: '“Loài bay”',
         delayMs: 3000,
@@ -1914,7 +1914,7 @@
         spotlightCard: 3,
         bubblePos: 'right',
         alignRight: true,
-        mascot: 'static/figma_assets/mascot_girl.svg',
+        mascot: 'figma_assets/mascot_girl.svg',
         text: 'Chủ đề “Tập tô” giúp bé\nchọn khung cảnh để tô màu.',
         highlight: '“Tập tô”',
         delayMs: 3000,
@@ -1923,7 +1923,7 @@
       {
         spotlightCard: 4,
         bubblePos: 'high',
-        mascot: 'static/figma_assets/mascot_girl.svg',
+        mascot: 'figma_assets/mascot_girl.svg',
         text: 'Con vật “PNG” bé\ntô trên ảnh nét rõ.',
         highlight: '“PNG”',
         delayMs: 3000,
@@ -1932,7 +1932,7 @@
       {
         spotlightCard: 5,
         bubblePos: 'high',
-        mascot: 'static/figma_assets/mascot_girl.svg',
+        mascot: 'figma_assets/mascot_girl.svg',
         text: 'Con vật “SVG” bé\ntô trên thư viện vector có.',
         highlight: '“SVG”',
         delayMs: 3000,
@@ -1942,7 +1942,7 @@
         isFinale: true,
         spotlightCard: -1,
         bubblePos: 'finale',
-        mascot: 'static/figma_assets/mascot_girl_cat.svg',
+        mascot: 'figma_assets/mascot_girl_cat.svg',
         text: 'Siêu quá bạn\nđã học hết rồi.\nNào cùng chơi nhé!',
         highlight: 'cùng chơi',
         delayMs: 3600,
@@ -2419,7 +2419,7 @@
       box.innerHTML = '';
       const cats = (state.categories || []).slice(0, 6);
       const fallbackThemes = [
-        { cardBg: 'static/figma_assets/cards_svg/card_1_dong_vat.svg', numColor: '#6B3910', titleColor: '#6B3910', pillColor: '#392416', classLabel: 'Chủ đề' }
+        { cardBg: 'figma_assets/cards_svg/card_1_dong_vat.svg', numColor: '#6B3910', titleColor: '#6B3910', pillColor: '#392416', classLabel: 'Chủ đề' }
       ];
       cats.forEach((cat, i) => {
         const theme = CATEGORY_THEME[String(cat.letter)] || fallbackThemes[0];
@@ -2467,7 +2467,7 @@
       stage.classList.toggle('pos-right', !!s.alignRight);
 
       const mascotEl = $('guideMascotImg');
-      mascotEl.src = resolveAssetUrl(s.mascot || 'static/figma_assets/mascot_girl.svg');
+      mascotEl.src = resolveAssetUrl(s.mascot || 'figma_assets/mascot_girl.svg');
       mascotEl.classList.toggle('is-finale', !!s.isFinale);
 
       const cloud = $('guideCloudWrap');
@@ -2574,9 +2574,9 @@
       $('menuNextPageBtn').disabled = state.menuPage >= totalPages - 1;
 
       const fallbackThemes = [
-        { cardBg: 'static/figma_assets/cards_svg/card_1_dong_vat.svg', numColor: '#6B3910', titleColor: '#6B3910', pillColor: '#392416', classLabel: 'Chủ đề bổ sung' },
-        { cardBg: 'static/figma_assets/cards_svg/card_2_keo_ngot.svg', numColor: '#10426B', titleColor: '#10426B', pillColor: '#10426B', classLabel: 'Chủ đề bổ sung' },
-        { cardBg: 'static/figma_assets/cards_svg/card_3_loai_bay.svg', numColor: '#146139', titleColor: '#146139', pillColor: '#146139', classLabel: 'Chủ đề bổ sung' }
+        { cardBg: 'figma_assets/cards_svg/card_1_dong_vat.svg', numColor: '#6B3910', titleColor: '#6B3910', pillColor: '#392416', classLabel: 'Chủ đề bổ sung' },
+        { cardBg: 'figma_assets/cards_svg/card_2_keo_ngot.svg', numColor: '#10426B', titleColor: '#10426B', pillColor: '#10426B', classLabel: 'Chủ đề bổ sung' },
+        { cardBg: 'figma_assets/cards_svg/card_3_loai_bay.svg', numColor: '#146139', titleColor: '#146139', pillColor: '#146139', classLabel: 'Chủ đề bổ sung' }
       ];
 
       slice.forEach((cat, localIdx) => {
@@ -2657,7 +2657,7 @@
 
       const starsBox = document.createElement('div');
       starsBox.className = 'flex items-center gap-0 sm:gap-0.5 flex-shrink-0';
-      const starUrl = resolveAssetUrl(isDone ? 'static/figma_assets/ui/star_filled.svg' : 'static/figma_assets/ui/star_empty.svg');
+      const starUrl = resolveAssetUrl(isDone ? 'figma_assets/ui/star_filled.svg' : 'figma_assets/ui/star_empty.svg');
       starsBox.innerHTML = `
         <img src="${starUrl}" alt="" class="w-2.5 h-2.5 sm:w-4 sm:h-4" />
         <img src="${starUrl}" alt="" class="w-3 h-3 sm:w-5 sm:h-5 -mt-0.5" />
@@ -2793,34 +2793,34 @@
       }
       if (theme.decoMode === 'lib1') {
         stageHtml += `
-          <img src="${resolveAssetUrl('static/figma_assets/ui/tree_branch_lib.svg')}" alt="" class="lib-deco-branch" />
-          <img src="${resolveAssetUrl('static/figma_assets/ui/lib1_grass.svg')}" alt="" class="lib-deco-grass-full" />
+          <img src="${resolveAssetUrl('figma_assets/ui/tree_branch_lib.svg')}" alt="" class="lib-deco-branch" />
+          <img src="${resolveAssetUrl('figma_assets/ui/lib1_grass.svg')}" alt="" class="lib-deco-grass-full" />
         `;
       } else if (theme.decoMode === 'candy') {
         stageHtml += `
-          <img src="${resolveAssetUrl('static/figma_assets/ui/candy_cluster.svg')}" alt="" class="lib-deco-candy-top" />
-          <div class="lib-deco-candy-bottom" style="background-image:url('${resolveAssetUrl('static/figma_assets/ui/candy_bottom_wide.svg')}')"></div>
+          <img src="${resolveAssetUrl('figma_assets/ui/candy_cluster.svg')}" alt="" class="lib-deco-candy-top" />
+          <div class="lib-deco-candy-bottom" style="background-image:url('${resolveAssetUrl('figma_assets/ui/candy_bottom_wide.svg')}')"></div>
         `;
       } else if (theme.decoMode === 'fly') {
         stageHtml += `
-          <img src="${resolveAssetUrl('static/figma_assets/ui/butterfly_deco.svg')}" alt="" class="lib-deco-butterfly" />
-          <img src="${resolveAssetUrl('static/figma_assets/ui/lib3_grass_left.svg')}" alt="" class="lib-deco-grass-left" />
-          <img src="${resolveAssetUrl('static/figma_assets/ui/lib3_grass_right.svg')}" alt="" class="lib-deco-grass-right" />
+          <img src="${resolveAssetUrl('figma_assets/ui/butterfly_deco.svg')}" alt="" class="lib-deco-butterfly" />
+          <img src="${resolveAssetUrl('figma_assets/ui/lib3_grass_left.svg')}" alt="" class="lib-deco-grass-left" />
+          <img src="${resolveAssetUrl('figma_assets/ui/lib3_grass_right.svg')}" alt="" class="lib-deco-grass-right" />
         `;
       } else if (theme.decoMode === 'tapto') {
         stageHtml += `
-          <img src="${resolveAssetUrl('static/figma_assets/ui/sun_deco.svg')}" alt="" class="lib-deco-sun" />
-          <img src="${resolveAssetUrl('static/figma_assets/ui/lib4_mountains.svg')}" alt="" class="lib-deco-mountains" />
-          <img src="${resolveAssetUrl('static/figma_assets/ui/lib4_grass.svg')}" alt="" class="lib-deco-tapto-grass" />
+          <img src="${resolveAssetUrl('figma_assets/ui/sun_deco.svg')}" alt="" class="lib-deco-sun" />
+          <img src="${resolveAssetUrl('figma_assets/ui/lib4_mountains.svg')}" alt="" class="lib-deco-mountains" />
+          <img src="${resolveAssetUrl('figma_assets/ui/lib4_grass.svg')}" alt="" class="lib-deco-tapto-grass" />
         `;
       } else if (theme.decoMode === 'svgcat') {
         stageHtml += `
-          <img src="${resolveAssetUrl('static/figma_assets/ui/lib3_grass_left.svg')}" alt="" class="lib-deco-grass-left" />
-          <img src="${resolveAssetUrl('static/figma_assets/ui/lib3_grass_right.svg')}" alt="" class="lib-deco-grass-right" />
-          <img src="${resolveAssetUrl('static/figma_assets/ui/lib6_lion_only.svg')}" alt="" class="lib-deco-lion" />
+          <img src="${resolveAssetUrl('figma_assets/ui/lib3_grass_left.svg')}" alt="" class="lib-deco-grass-left" />
+          <img src="${resolveAssetUrl('figma_assets/ui/lib3_grass_right.svg')}" alt="" class="lib-deco-grass-right" />
+          <img src="${resolveAssetUrl('figma_assets/ui/lib6_lion_only.svg')}" alt="" class="lib-deco-lion" />
         `;
       } else {
-        stageHtml += `<img src="${resolveAssetUrl('static/figma_assets/ui/lib1_grass.svg')}" alt="" class="lib-deco-grass-full" />`;
+        stageHtml += `<img src="${resolveAssetUrl('figma_assets/ui/lib1_grass.svg')}" alt="" class="lib-deco-grass-full" />`;
       }
       bgStage.innerHTML = stageHtml;
 
@@ -3235,7 +3235,7 @@
       updateStudioStatusUI(item);
 
       // Hanging Wooden Board Sample Preview (`96:41601`)
-      const sampleUrl = item.preview_url || item.savedDataUrl || item.line_art_url || 'static/figma_assets/art/dino_colored.svg';
+      const sampleUrl = item.preview_url || item.savedDataUrl || item.line_art_url || 'figma_assets/art/dino_colored.svg';
       $('canvasSampleImg').src = resolveAssetUrl(sampleUrl);
 
       showScreen(3);
