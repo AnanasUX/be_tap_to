@@ -4015,6 +4015,26 @@
       };
       window.addEventListener('pointerdown', tryFs, { capture: true, passive: true });
     })();
+      // Fixed 1280x720 PC stage scaling so layout never reflows on resize
+    (function applyFixedStageScale() {
+      const DESIGN_W = 1280, DESIGN_H = 720;
+      const shell = document.getElementById('appShell');
+      if (!shell) return;
+      function updateScale() {
+        const vw = window.innerWidth, vh = window.innerHeight;
+        const scale = Math.min(vw / DESIGN_W, vh / DESIGN_H);
+        shell.style.width = DESIGN_W + 'px';
+        shell.style.height = DESIGN_H + 'px';
+        shell.style.left = '50%';
+        shell.style.top = '50%';
+        shell.style.right = 'auto';
+        shell.style.bottom = 'auto';
+        shell.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+        shell.style.transformOrigin = 'center center';
+      }
+      updateScale();
+      window.addEventListener('resize', updateScale);
+    })();
   </script>
 </body>
 </html>
