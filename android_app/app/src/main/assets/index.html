@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <script src="vendor/tailwind.js"></script>
+  <script src="static/vendor/tailwind.js"></script>
   <style>
     :root {
       /* Semantic Surface Tokens (Figma Design System 125:46320) */
@@ -296,7 +296,6 @@
       position: relative;
       width: 100%;
       aspect-ratio: 327 / 277;
-      max-height: calc((100dvh - 160px) / 2);
       border-radius: clamp(22px, 3vw, 40px);
       border: 5px solid #ffffff;
       background: #ffffff;
@@ -586,7 +585,6 @@
     .guide-finale-mini-card {
       position: relative;
       aspect-ratio: 327 / 277;
-      max-height: calc((100dvh - 160px) / 2);
       border-radius: clamp(14px, 1.8vw, 24px);
       border: 3px solid #ffffff;
       overflow: hidden;
@@ -724,7 +722,7 @@
       bottom: 0;
       width: 100%;
       height: clamp(64px, 12.6vh, 106px);
-      background-image: url('figma_assets/ui/candy_bottom_wide.svg');
+      background-image: url('static/figma_assets/ui/candy_bottom_wide.svg');
       background-repeat: no-repeat;
       background-position: center bottom;
       background-size: max(100%, 1180px) 100%;
@@ -795,7 +793,6 @@
       bottom: calc(var(--safe-bottom) + 14px);
       width: clamp(110px, 11.7vw, 150px);
       aspect-ratio: 327 / 277;
-      max-height: calc((100dvh - 160px) / 2);
       border-radius: 20px;
       border: 3px solid #ffffff;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
@@ -1459,7 +1456,7 @@
   <div id="canvasWelcomeOverlay" style="display:none; position:fixed; inset:0; z-index:9998; background:rgba(15,23,42,0.52); align-items:center; justify-content:center; padding:16px;" role="dialog" aria-modal="true">
     <div style="position:relative; width:min(420px, 90vw); background:linear-gradient(180deg, #9ef7e6 0%, #ffffff 42%, #f3ffe9 100%); border-radius:32px; padding:54px 24px 28px; box-shadow:0 20px 50px rgba(15,23,42,0.32); text-align:center; border:4px solid #ffffff;">
       <div style="position:absolute; top:-34px; left:50%; transform:translateX(-50%); width:84px; height:84px; border-radius:50%; background:#9ef7e6; display:flex; align-items:center; justify-content:center; border:4px solid #ffffff; box-shadow:0 6px 16px rgba(0,0,0,0.12);">
-        <img src="figma_assets/mascot_girl.svg" alt="Mascot" style="width:68px; height:68px; object-fit:contain;" />
+        <img src="static/figma_assets/mascot_girl.svg" alt="Mascot" style="width:68px; height:68px; object-fit:contain;" />
       </div>
       <button type="button" onclick="document.getElementById('canvasWelcomeOverlay').style.display='none'" aria-label="Đóng" style="position:absolute; top:-12px; right:-12px; width:40px; height:40px; border-radius:50%; border:3px solid #ffffff; background:#ff4d38; color:#ffffff; font-weight:900; font-size:1.1rem; cursor:pointer; box-shadow:0 4px 10px rgba(255,77,56,0.4);">✕</button>
       <div style="background:#ffffff; border-radius:20px; padding:18px 16px; box-shadow:inset 0 2px 6px rgba(0,0,0,0.04);">
@@ -1476,7 +1473,7 @@
          SCREEN 1: MAIN MENU (3.Man_hinh_chinh)
          ===================================================== -->
     <section class="screen" id="screen1">
-      <img src="figma_assets/bg_main.svg" alt="" class="home-bg-layer" />
+      <img src="static/figma_assets/bg_main.svg" alt="" class="home-bg-layer" />
 
       <div class="home-content-wrap" id="homeContentWrap">
         <header class="home-topbar" style="display:none;">
@@ -1490,7 +1487,7 @@
 
           <div class="flex items-center gap-2">
             <button class="ui-pill-btn" id="replayGuideBtn" title="Xem lại hướng dẫn">
-              <img src="figma_assets/mascot_girl.svg" alt="" style="width:20px;height:20px;object-fit:contain;" />
+              <img src="static/figma_assets/mascot_girl.svg" alt="" style="width:20px;height:20px;object-fit:contain;" />
               <span>Hướng dẫn</span>
             </button>
             <a href="/admin" id="adminLinkBtn" class="ui-pill-btn" title="Trang quản trị nội dung">
@@ -1511,7 +1508,7 @@
           <button class="ui-pill-btn" id="menuNextPageBtn">Trang sau →</button>
         </div>
         <button type="button" onclick="document.getElementById('replayGuideBtn')?.click()" title="Hướng dẫn" aria-label="Hướng dẫn" style="position:absolute; left:22px; bottom:18px; z-index:20; width:64px; height:64px; border-radius:50%; background:#ffffff; border:3px solid rgba(255,255,255,0.9); box-shadow:0 8px 20px rgba(0,0,0,0.16); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:6px;">
-          <img src="figma_assets/mascot_girl.svg" alt="Hướng dẫn" style="width:100%; height:100%; object-fit:contain;" />
+          <img src="static/figma_assets/mascot_girl.svg" alt="Hướng dẫn" style="width:100%; height:100%; object-fit:contain;" />
         </button>
         <a href="/admin" title="Cài đặt / Admin" aria-label="Cài đặt / Admin" style="position:absolute; right:22px; bottom:18px; z-index:20; width:64px; height:64px; border-radius:50%; background:#ffffff; border:3px solid rgba(255,255,255,0.9); box-shadow:0 8px 20px rgba(0,0,0,0.16); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:12px;">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="#64748b" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="#64748b" stroke-width="1.8"/></svg>
@@ -1532,11 +1529,11 @@
         </div>
 
         <div class="guide-stage-inner" id="guideStageInner">
-          <img id="guideGrassImg" src="figma_assets/ui/guide_grass.svg" alt="" class="guide-grass-deco" />
-          <img id="guideMascotImg" src="figma_assets/mascot_girl.svg" alt="Bạn nhỏ hướng dẫn" class="guide-mascot-img" />
+          <img id="guideGrassImg" src="static/figma_assets/ui/guide_grass.svg" alt="" class="guide-grass-deco" />
+          <img id="guideMascotImg" src="static/figma_assets/mascot_girl.svg" alt="Bạn nhỏ hướng dẫn" class="guide-mascot-img" />
 
           <div class="guide-cloud-wrap" id="guideCloudWrap" role="button" tabindex="0" title="Chạm để sang bước tiếp theo">
-            <img src="figma_assets/speech_bubble.svg" alt="" class="guide-cloud-bg" />
+            <img src="static/figma_assets/speech_bubble.svg" alt="" class="guide-cloud-bg" />
             <div class="guide-cloud-text-box">
               <p class="guide-cloud-text" id="guideSpeechText"></p>
             </div>
@@ -1559,7 +1556,7 @@
           <header class="lib-top-safe-pad flex flex-wrap items-center justify-between gap-2 sm:gap-3 pr-[76px] sm:pr-0">
             <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 max-w-full">
               <button class="btn-back-orange" id="s2BackBtn" title="Quay lại menu chính" aria-label="Quay lại menu chính">
-                <img src="figma_assets/ui/btn_back.svg" alt="Quay lại" />
+                <img src="static/figma_assets/ui/btn_back.svg" alt="Quay lại" />
               </button>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
@@ -1624,7 +1621,7 @@
         <header class="s3-topbar !items-center !flex-wrap lg:!flex-nowrap">
           <div class="flex items-center gap-2 flex-nowrap min-w-0">
             <button class="btn-back-orange" id="s3BackBtn" title="Lưu tiến độ và về thư viện" aria-label="Quay lại thư viện">
-              <img src="figma_assets/ui/btn_back.svg" alt="Quay lại" />
+              <img src="static/figma_assets/ui/btn_back.svg" alt="Quay lại" />
             </button>
 
             <div class="bg-white/95 border border-[#ecdcc8] rounded-2xl px-2.5 sm:px-3 py-1 shadow-sm flex items-center gap-2 min-w-0">
@@ -1658,25 +1655,25 @@
 
         <!-- Top-Right Tree Branch, Decorative Leaves & Wooden Reference Sample Board (96:41601) -->
         <div class="wooden-sample-wrap">
-          <img src="figma_assets/ui/tree_branch_canvas.svg" alt="" class="wooden-tree-svg" />
-          <img src="figma_assets/ui/canvas_leaf1.svg" alt="" class="canvas-leaf-1" />
-          <img src="figma_assets/ui/canvas_leaf2.svg" alt="" class="canvas-leaf-2" />
+          <img src="static/figma_assets/ui/tree_branch_canvas.svg" alt="" class="wooden-tree-svg" />
+          <img src="static/figma_assets/ui/canvas_leaf1.svg" alt="" class="canvas-leaf-1" />
+          <img src="static/figma_assets/ui/canvas_leaf2.svg" alt="" class="canvas-leaf-2" />
           <div class="wooden-board-slot-wrap" id="sampleBoardBtn" title="Hình màu gợi ý">
             <div class="wooden-board-preview">
-              <img id="canvasSampleImg" src="figma_assets/art/dino_colored.svg" alt="Hình mẫu tham khảo" />
+              <img id="canvasSampleImg" src="static/figma_assets/art/dino_colored.svg" alt="Hình mẫu tham khảo" />
             </div>
-            <img src="figma_assets/ui/hanging_board.svg" alt="" class="wooden-board-svg" />
+            <img src="static/figma_assets/ui/hanging_board.svg" alt="" class="wooden-board-svg" />
           </div>
         </div>
 
         <!-- Right-Edge Tool Dock (Full Figma Coral Brush / Yellow Pencil + Vector Eraser & Tune) -->
         <aside class="right-tool-dock">
           <button class="docked-figma-tool docked-brush" id="brushFillToolBtn" data-tool="brush" title="Cọ tô màu (chạm để đổ vùng, kéo để tô cọ)" aria-label="Cọ tô màu">
-            <img src="figma_assets/ui/tool_brush.svg" alt="Cọ tô màu" />
+            <img src="static/figma_assets/ui/tool_brush.svg" alt="Cọ tô màu" />
           </button>
 
           <button class="docked-figma-tool docked-pencil active" id="pencilDrawToolBtn" data-tool="pencil" title="Bút chì vẽ nét tự do" aria-label="Bút chì vẽ nét">
-            <img src="figma_assets/ui/tool_pencil.svg" alt="Bút chì vẽ nét" />
+            <img src="static/figma_assets/ui/tool_pencil.svg" alt="Bút chì vẽ nét" />
           </button>
 
           <div class="mini-dock-pill">
@@ -1740,7 +1737,7 @@
     <!-- Custom Themed Modal Popup (Confirm & Sample Image Preview) -->
     <div class="cl-modal-backdrop hidden" id="clModalOverlay" role="dialog" aria-modal="true" aria-labelledby="clModalTitle">
       <div class="cl-modal-box">
-        <img id="clModalMascot" src="figma_assets/mascot_girl_cat.svg" alt="" class="w-16 h-16 object-contain" />
+        <img id="clModalMascot" src="static/figma_assets/mascot_girl_cat.svg" alt="" class="w-16 h-16 object-contain" />
         <h3 id="clModalTitle" class="font-extrabold text-lg sm:text-xl text-[#392416] m-0">Xác nhận</h3>
         <img id="clModalPreviewImg" src="" alt="Hình mẫu tham khảo" class="hidden max-w-full max-h-[42vh] object-contain rounded-2xl border-2 border-[#ecdcc8] bg-white p-2" />
         <p id="clModalMessage" class="text-sm sm:text-base font-semibold text-[#695647] m-0 leading-relaxed"></p>
@@ -1756,7 +1753,7 @@
          ===================================================== -->
     <section class="screen hidden-screen" id="screen4">
       <div class="relative w-full h-full flex items-center justify-center p-4 sm:p-8 overflow-hidden" style="background: linear-gradient(155deg, #d9f6ff 0%, #faf5ec 52%, #e3f3d8 100%);">
-        <img src="figma_assets/ui/grass_daisy_strip.svg" alt="" class="pointer-events-none select-none fixed bottom-0 left-0 w-full max-h-[16vh] object-cover object-bottom opacity-85 z-0" />
+        <img src="static/figma_assets/ui/grass_daisy_strip.svg" alt="" class="pointer-events-none select-none fixed bottom-0 left-0 w-full max-h-[16vh] object-cover object-bottom opacity-85 z-0" />
         <div class="relative z-10 max-w-4xl w-full bg-white/95 border-4 border-white rounded-[36px] shadow-2xl p-5 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center overflow-hidden">
           <!-- Left: Mascot & Artwork -->
           <div class="flex flex-col items-center gap-4">
@@ -1774,9 +1771,9 @@
             <div class="flex items-center justify-between gap-2">
               <span class="status-badge status-done text-xs font-extrabold">✓ ĐÃ HOÀN TẤT</span>
               <div class="flex items-center gap-1">
-                <img src="figma_assets/ui/star_filled.svg" alt="" class="w-7 h-7" />
-                <img src="figma_assets/ui/star_filled.svg" alt="" class="w-8 h-8 -mt-1" />
-                <img src="figma_assets/ui/star_filled.svg" alt="" class="w-7 h-7" />
+                <img src="static/figma_assets/ui/star_filled.svg" alt="" class="w-7 h-7" />
+                <img src="static/figma_assets/ui/star_filled.svg" alt="" class="w-8 h-8 -mt-1" />
+                <img src="static/figma_assets/ui/star_filled.svg" alt="" class="w-7 h-7" />
               </div>
             </div>
 
@@ -1787,7 +1784,7 @@
             </div>
 
             <div class="flex items-center gap-3 bg-white/85 rounded-2xl p-3">
-              <img src="figma_assets/mascot_girl_cat.svg" alt="Bé và mèo chúc mừng" class="w-20 h-20 object-contain flex-shrink-0" />
+              <img src="static/figma_assets/mascot_girl_cat.svg" alt="Bé và mèo chúc mừng" class="w-20 h-20 object-contain flex-shrink-0" />
               <div class="text-xs sm:text-sm font-semibold text-[#6b3910] leading-snug">
                 Tranh đã được lưu lại và mở khóa <strong>3 ngôi sao vàng</strong> trong thư viện của bé!
               </div>
@@ -1825,7 +1822,7 @@
     /* Per-category theme styling matching exact Figma 0:1 library backgrounds & Design System 01/05 */
     const CATEGORY_THEME = {
       '1': {
-        cardBg: 'figma_assets/cards_svg/card_1_dong_vat.svg',
+        cardBg: 'static/figma_assets/cards_svg/card_1_dong_vat.svg',
         numColor: '#6B3910',
         titleColor: '#6B3910',
         pillColor: '#392416',
@@ -1837,7 +1834,7 @@
         decoMode: 'lib1'
       },
       '2': {
-        cardBg: 'figma_assets/cards_svg/card_2_keo_ngot.svg',
+        cardBg: 'static/figma_assets/cards_svg/card_2_keo_ngot.svg',
         numColor: '#10426B',
         titleColor: '#10426B',
         pillColor: '#10426B',
@@ -1849,7 +1846,7 @@
         decoMode: 'candy'
       },
       '3': {
-        cardBg: 'figma_assets/cards_svg/card_3_loai_bay.svg',
+        cardBg: 'static/figma_assets/cards_svg/card_3_loai_bay.svg',
         numColor: '#146139',
         titleColor: '#146139',
         pillColor: '#146139',
@@ -1861,7 +1858,7 @@
         decoMode: 'fly'
       },
       '4': {
-        cardBg: 'figma_assets/cards_svg/card_4_tap_to.svg',
+        cardBg: 'static/figma_assets/cards_svg/card_4_tap_to.svg',
         numColor: '#10426B',
         titleColor: '#10426B',
         pillColor: '#392416',
@@ -1873,7 +1870,7 @@
         decoMode: 'tapto'
       },
       '5': {
-        cardBg: 'figma_assets/cards_svg/card_5_png.svg',
+        cardBg: 'static/figma_assets/cards_svg/card_5_png.svg',
         numColor: '#10426B',
         titleColor: '#10426B',
         pillColor: '#392416',
@@ -1885,7 +1882,7 @@
         decoMode: 'candy'
       },
       '6': {
-        cardBg: 'figma_assets/cards_svg/card_6_svg.svg',
+        cardBg: 'static/figma_assets/cards_svg/card_6_svg.svg',
         numColor: '#6B3910',
         titleColor: '#6B3910',
         pillColor: '#392416',
@@ -1904,7 +1901,7 @@
         introClear: true,
         spotlightCard: -1,
         bubblePos: 'high',
-        mascot: 'figma_assets/mascot_girl.svg',
+        mascot: 'static/figma_assets/mascot_girl.svg',
         text: '',
         delayMs: 800,
         cta: 'Tiếp theo →'
@@ -1912,7 +1909,7 @@
       {
         spotlightCard: -1,
         bubblePos: 'high',
-        mascot: 'figma_assets/mascot_girl.svg',
+        mascot: 'static/figma_assets/mascot_girl.svg',
         text: 'XIN CHÀO!\nCÁC BẠN ĐẾN VỚI\nTRÒ CHƠI VUI HỌC.',
         delayMs: 2600,
         cta: 'Tiếp theo →'
@@ -1920,7 +1917,7 @@
       {
         spotlightCard: -1,
         bubblePos: 'high',
-        mascot: 'figma_assets/mascot_girl.svg',
+        mascot: 'static/figma_assets/mascot_girl.svg',
         text: 'HÃY CÙNG\nTHAM GIA VỚI\nCHÚNG MÌNH NHÉ!',
         delayMs: 2600,
         cta: 'Khám phá →'
@@ -1928,7 +1925,7 @@
       {
         spotlightCard: 0,
         bubblePos: 'side',
-        mascot: 'figma_assets/mascot_girl.svg',
+        mascot: 'static/figma_assets/mascot_girl.svg',
         text: 'Mục này bé lựa chọn\n“Động vật” để tô màu.',
         highlight: '“Động vật”',
         delayMs: 3000,
@@ -1937,7 +1934,7 @@
       {
         spotlightCard: 1,
         bubblePos: 'side',
-        mascot: 'figma_assets/mascot_girl.svg',
+        mascot: 'static/figma_assets/mascot_girl.svg',
         text: 'Thế giới “Kẹo ngọt”\nbé chọn các kẹo để tô nhé!',
         highlight: '“Kẹo ngọt”',
         delayMs: 3000,
@@ -1946,7 +1943,7 @@
       {
         spotlightCard: 2,
         bubblePos: 'side',
-        mascot: 'figma_assets/mascot_girl.svg',
+        mascot: 'static/figma_assets/mascot_girl.svg',
         text: 'Các “Loài bay” động vật\nbiết bay cùng khám phá nhé!',
         highlight: '“Loài bay”',
         delayMs: 3000,
@@ -1956,7 +1953,7 @@
         spotlightCard: 3,
         bubblePos: 'right',
         alignRight: true,
-        mascot: 'figma_assets/mascot_girl.svg',
+        mascot: 'static/figma_assets/mascot_girl.svg',
         text: 'Chủ đề “Tập tô” giúp bé\nchọn khung cảnh để tô màu.',
         highlight: '“Tập tô”',
         delayMs: 3000,
@@ -1965,7 +1962,7 @@
       {
         spotlightCard: 4,
         bubblePos: 'high',
-        mascot: 'figma_assets/mascot_girl.svg',
+        mascot: 'static/figma_assets/mascot_girl.svg',
         text: 'Con vật “PNG” bé\ntô trên ảnh nét rõ.',
         highlight: '“PNG”',
         delayMs: 3000,
@@ -1974,7 +1971,7 @@
       {
         spotlightCard: 5,
         bubblePos: 'high',
-        mascot: 'figma_assets/mascot_girl.svg',
+        mascot: 'static/figma_assets/mascot_girl.svg',
         text: 'Con vật “SVG” bé\ntô trên thư viện vector có.',
         highlight: '“SVG”',
         delayMs: 3000,
@@ -1984,7 +1981,7 @@
         isFinale: true,
         spotlightCard: -1,
         bubblePos: 'finale',
-        mascot: 'figma_assets/mascot_girl_cat.svg',
+        mascot: 'static/figma_assets/mascot_girl_cat.svg',
         text: 'Siêu quá bạn\nđã học hết rồi.\nNào cùng chơi nhé!',
         highlight: 'cùng chơi',
         delayMs: 3600,
@@ -1994,64 +1991,64 @@
 
     const OFFLINE_DEFAULT_CATEGORIES = [
       {
-        id: 1, letter: '1', name: 'Động vật', avatar_url: 'figma_assets/cards_svg/card_1_dong_vat.svg',
+        id: 1, letter: '1', name: 'Động vật', avatar_url: 'static/figma_assets/cards_svg/card_1_dong_vat.svg',
         items: [
-          { id: 101, vocabulary_id: 101, category_id: 1, title: 'Nhím', word: 'hedgehog', ipa: '/ˈhedʒ.hɒɡ/', vietnamese_meaning: 'Con nhím', line_art_url: 'figma_assets/art/nhim.svg', preview_url: '', stars: 0, completed: false },
-          { id: 102, vocabulary_id: 102, category_id: 1, title: 'Gà', word: 'rooster', ipa: '/ˈruː.stər/', vietnamese_meaning: 'Con gà', line_art_url: 'figma_assets/art/ga.svg', preview_url: '', stars: 0, completed: false },
-          { id: 103, vocabulary_id: 103, category_id: 1, title: 'Thỏ', word: 'rabbit', ipa: '/ˈræb.ɪt/', vietnamese_meaning: 'Con thỏ', line_art_url: 'figma_assets/art/tho.svg', preview_url: '', stars: 0, completed: false },
-          { id: 104, vocabulary_id: 104, category_id: 1, title: 'Vịt', word: 'duck', ipa: '/dʌk/', vietnamese_meaning: 'Con vịt', line_art_url: 'figma_assets/art/vit.svg', preview_url: '', stars: 0, completed: false },
-          { id: 105, vocabulary_id: 105, category_id: 1, title: 'Cừu', word: 'sheep', ipa: '/ʃiːp/', vietnamese_meaning: 'Con cừu', line_art_url: 'figma_assets/art/cuu.svg', preview_url: '', stars: 0, completed: false },
-          { id: 106, vocabulary_id: 106, category_id: 1, title: 'Chó', word: 'dog', ipa: '/dɒɡ/', vietnamese_meaning: 'Con chó', line_art_url: 'figma_assets/art/cho.svg', preview_url: '', stars: 0, completed: false },
-          { id: 107, vocabulary_id: 107, category_id: 1, title: 'Cáo', word: 'fox', ipa: '/fɒks/', vietnamese_meaning: 'Con cáo', line_art_url: 'figma_assets/art/soi.svg', preview_url: '', stars: 0, completed: false },
-          { id: 108, vocabulary_id: 108, category_id: 1, title: 'Rùa', word: 'turtle', ipa: '/ˈtɜːr.təl/', vietnamese_meaning: 'Con rùa', line_art_url: 'figma_assets/art/rua.svg', preview_url: '', stars: 0, completed: false },
-          { id: 109, vocabulary_id: 109, category_id: 1, title: 'Hươu cao cổ', word: 'giraffe', ipa: '/dʒəˈræf/', vietnamese_meaning: 'Hươu cao cổ', line_art_url: 'figma_assets/art/huou.svg', preview_url: '', stars: 0, completed: false },
-          { id: 110, vocabulary_id: 110, category_id: 1, title: 'Nai', word: 'deer', ipa: '/dɪr/', vietnamese_meaning: 'Con nai', line_art_url: 'figma_assets/art/nai.svg', preview_url: '', stars: 0, completed: false }
+          { id: 101, vocabulary_id: 101, category_id: 1, title: 'Nhím', word: 'hedgehog', ipa: '/ˈhedʒ.hɒɡ/', vietnamese_meaning: 'Con nhím', line_art_url: 'static/figma_assets/art/nhim.svg', preview_url: '', stars: 0, completed: false },
+          { id: 102, vocabulary_id: 102, category_id: 1, title: 'Gà', word: 'rooster', ipa: '/ˈruː.stər/', vietnamese_meaning: 'Con gà', line_art_url: 'static/figma_assets/art/ga.svg', preview_url: '', stars: 0, completed: false },
+          { id: 103, vocabulary_id: 103, category_id: 1, title: 'Thỏ', word: 'rabbit', ipa: '/ˈræb.ɪt/', vietnamese_meaning: 'Con thỏ', line_art_url: 'static/figma_assets/art/tho.svg', preview_url: '', stars: 0, completed: false },
+          { id: 104, vocabulary_id: 104, category_id: 1, title: 'Vịt', word: 'duck', ipa: '/dʌk/', vietnamese_meaning: 'Con vịt', line_art_url: 'static/figma_assets/art/vit.svg', preview_url: '', stars: 0, completed: false },
+          { id: 105, vocabulary_id: 105, category_id: 1, title: 'Cừu', word: 'sheep', ipa: '/ʃiːp/', vietnamese_meaning: 'Con cừu', line_art_url: 'static/figma_assets/art/cuu.svg', preview_url: '', stars: 0, completed: false },
+          { id: 106, vocabulary_id: 106, category_id: 1, title: 'Chó', word: 'dog', ipa: '/dɒɡ/', vietnamese_meaning: 'Con chó', line_art_url: 'static/figma_assets/art/cho.svg', preview_url: '', stars: 0, completed: false },
+          { id: 107, vocabulary_id: 107, category_id: 1, title: 'Cáo', word: 'fox', ipa: '/fɒks/', vietnamese_meaning: 'Con cáo', line_art_url: 'static/figma_assets/art/soi.svg', preview_url: '', stars: 0, completed: false },
+          { id: 108, vocabulary_id: 108, category_id: 1, title: 'Rùa', word: 'turtle', ipa: '/ˈtɜːr.təl/', vietnamese_meaning: 'Con rùa', line_art_url: 'static/figma_assets/art/rua.svg', preview_url: '', stars: 0, completed: false },
+          { id: 109, vocabulary_id: 109, category_id: 1, title: 'Hươu cao cổ', word: 'giraffe', ipa: '/dʒəˈræf/', vietnamese_meaning: 'Hươu cao cổ', line_art_url: 'static/figma_assets/art/huou.svg', preview_url: '', stars: 0, completed: false },
+          { id: 110, vocabulary_id: 110, category_id: 1, title: 'Nai', word: 'deer', ipa: '/dɪr/', vietnamese_meaning: 'Con nai', line_art_url: 'static/figma_assets/art/nai.svg', preview_url: '', stars: 0, completed: false }
         ]
       },
       {
-        id: 2, letter: '2', name: 'Kẹo ngọt', avatar_url: 'figma_assets/cards_svg/card_2_keo_ngot.svg',
+        id: 2, letter: '2', name: 'Kẹo ngọt', avatar_url: 'static/figma_assets/cards_svg/card_2_keo_ngot.svg',
         items: [
-          { id: 201, vocabulary_id: 201, category_id: 2, title: 'Kẹo xoắn', word: 'candy', ipa: '/ˈkæn.di/', vietnamese_meaning: 'Kẹo xoắn', line_art_url: 'figma_assets/art/keo_xoan.svg', preview_url: '', stars: 0, completed: false },
-          { id: 202, vocabulary_id: 202, category_id: 2, title: 'Bánh ngọt', word: 'cupcake', ipa: '/ˈkʌp.keɪk/', vietnamese_meaning: 'Bánh ngọt', line_art_url: 'figma_assets/art/banh_ngot.svg', preview_url: '', stars: 0, completed: false },
-          { id: 203, vocabulary_id: 203, category_id: 2, title: 'Kỳ lân', word: 'unicorn', ipa: '/ˈjuː.nɪ.kɔːrn/', vietnamese_meaning: 'Kỳ lân kẹo', line_art_url: 'figma_assets/art/ngua_keo.svg', preview_url: '', stars: 0, completed: false },
-          { id: 204, vocabulary_id: 204, category_id: 2, title: 'Trái tim', word: 'heart', ipa: '/hɑːrt/', vietnamese_meaning: 'Trái tim', line_art_url: 'figma_assets/art/trai_tim.svg', preview_url: '', stars: 0, completed: false },
-          { id: 205, vocabulary_id: 205, category_id: 2, title: 'Ngôi sao', word: 'star', ipa: '/stɑːr/', vietnamese_meaning: 'Ngôi sao', line_art_url: 'figma_assets/art/sao.svg', preview_url: '', stars: 0, completed: false },
-          { id: 206, vocabulary_id: 206, category_id: 2, title: 'Kim cương', word: 'diamond', ipa: '/ˈdaɪ.mənd/', vietnamese_meaning: 'Kẹo kim cương', line_art_url: 'figma_assets/art/keo_kim_cuong.svg', preview_url: '', stars: 0, completed: false },
-          { id: 207, vocabulary_id: 207, category_id: 2, title: 'Vương miện', word: 'crown', ipa: '/kraʊn/', vietnamese_meaning: 'Vương miện kẹo', line_art_url: 'figma_assets/art/vuong_mien.svg', preview_url: '', stars: 0, completed: false },
-          { id: 208, vocabulary_id: 208, category_id: 2, title: 'Vỏ sò', word: 'seashell', ipa: '/ˈsiː.ʃel/', vietnamese_meaning: 'Vỏ sò ngọt', line_art_url: 'figma_assets/art/vo_so.svg', preview_url: '', stars: 0, completed: false },
-          { id: 209, vocabulary_id: 209, category_id: 2, title: 'Kẹo bông', word: 'cotton candy', ipa: '/ˈkɒt.ən ˈkæn.di/', vietnamese_meaning: 'Kẹo bông gòn', line_art_url: 'figma_assets/art/cay_kem.svg', preview_url: '', stars: 0, completed: false }
+          { id: 201, vocabulary_id: 201, category_id: 2, title: 'Kẹo xoắn', word: 'candy', ipa: '/ˈkæn.di/', vietnamese_meaning: 'Kẹo xoắn', line_art_url: 'static/figma_assets/art/keo_xoan.svg', preview_url: '', stars: 0, completed: false },
+          { id: 202, vocabulary_id: 202, category_id: 2, title: 'Bánh ngọt', word: 'cupcake', ipa: '/ˈkʌp.keɪk/', vietnamese_meaning: 'Bánh ngọt', line_art_url: 'static/figma_assets/art/banh_ngot.svg', preview_url: '', stars: 0, completed: false },
+          { id: 203, vocabulary_id: 203, category_id: 2, title: 'Kỳ lân', word: 'unicorn', ipa: '/ˈjuː.nɪ.kɔːrn/', vietnamese_meaning: 'Kỳ lân kẹo', line_art_url: 'static/figma_assets/art/ngua_keo.svg', preview_url: '', stars: 0, completed: false },
+          { id: 204, vocabulary_id: 204, category_id: 2, title: 'Trái tim', word: 'heart', ipa: '/hɑːrt/', vietnamese_meaning: 'Trái tim', line_art_url: 'static/figma_assets/art/trai_tim.svg', preview_url: '', stars: 0, completed: false },
+          { id: 205, vocabulary_id: 205, category_id: 2, title: 'Ngôi sao', word: 'star', ipa: '/stɑːr/', vietnamese_meaning: 'Ngôi sao', line_art_url: 'static/figma_assets/art/sao.svg', preview_url: '', stars: 0, completed: false },
+          { id: 206, vocabulary_id: 206, category_id: 2, title: 'Kim cương', word: 'diamond', ipa: '/ˈdaɪ.mənd/', vietnamese_meaning: 'Kẹo kim cương', line_art_url: 'static/figma_assets/art/keo_kim_cuong.svg', preview_url: '', stars: 0, completed: false },
+          { id: 207, vocabulary_id: 207, category_id: 2, title: 'Vương miện', word: 'crown', ipa: '/kraʊn/', vietnamese_meaning: 'Vương miện kẹo', line_art_url: 'static/figma_assets/art/vuong_mien.svg', preview_url: '', stars: 0, completed: false },
+          { id: 208, vocabulary_id: 208, category_id: 2, title: 'Vỏ sò', word: 'seashell', ipa: '/ˈsiː.ʃel/', vietnamese_meaning: 'Vỏ sò ngọt', line_art_url: 'static/figma_assets/art/vo_so.svg', preview_url: '', stars: 0, completed: false },
+          { id: 209, vocabulary_id: 209, category_id: 2, title: 'Kẹo bông', word: 'cotton candy', ipa: '/ˈkɒt.ən ˈkæn.di/', vietnamese_meaning: 'Kẹo bông gòn', line_art_url: 'static/figma_assets/art/cay_kem.svg', preview_url: '', stars: 0, completed: false }
         ]
       },
       {
-        id: 3, letter: '3', name: 'Loài bay', avatar_url: 'figma_assets/cards_svg/card_3_loai_bay.svg',
+        id: 3, letter: '3', name: 'Loài bay', avatar_url: 'static/figma_assets/cards_svg/card_3_loai_bay.svg',
         items: [
-          { id: 301, vocabulary_id: 301, category_id: 3, title: 'Chim bay', word: 'bird', ipa: '/bɜːrd/', vietnamese_meaning: 'Chim bay', line_art_url: 'figma_assets/art/chim_bay.svg', preview_url: '', stars: 0, completed: false },
-          { id: 302, vocabulary_id: 302, category_id: 3, title: 'Chim sẻ', word: 'sparrow', ipa: '/ˈsper.oʊ/', vietnamese_meaning: 'Chim sẻ', line_art_url: 'figma_assets/art/bay_01.svg', preview_url: '', stars: 0, completed: false },
-          { id: 303, vocabulary_id: 303, category_id: 3, title: 'Chim Toucan', word: 'toucan', ipa: '/ˈtuː.kæn/', vietnamese_meaning: 'Chim Toucan', line_art_url: 'figma_assets/art/bay_02.svg', preview_url: '', stars: 0, completed: false },
-          { id: 304, vocabulary_id: 304, category_id: 3, title: 'Chim én', word: 'swallow', ipa: '/ˈswɒl.oʊ/', vietnamese_meaning: 'Chim én', line_art_url: 'figma_assets/art/bay_03.svg', preview_url: '', stars: 0, completed: false },
-          { id: 305, vocabulary_id: 305, category_id: 3, title: 'Chim non', word: 'chick', ipa: '/tʃɪk/', vietnamese_meaning: 'Chim non', line_art_url: 'figma_assets/art/bay_04.svg', preview_url: '', stars: 0, completed: false },
-          { id: 306, vocabulary_id: 306, category_id: 3, title: 'Trứng chim', word: 'egg', ipa: '/eɡ/', vietnamese_meaning: 'Trứng chim', line_art_url: 'figma_assets/art/bay_05.svg', preview_url: '', stars: 0, completed: false },
-          { id: 307, vocabulary_id: 307, category_id: 3, title: 'Tổ chim', word: 'nest', ipa: '/nest/', vietnamese_meaning: 'Tổ chim', line_art_url: 'figma_assets/art/bay_06.svg', preview_url: '', stars: 0, completed: false },
-          { id: 308, vocabulary_id: 308, category_id: 3, title: 'Bồ nông', word: 'pelican', ipa: '/ˈpel.ɪ.kən/', vietnamese_meaning: 'Chim bồ nông', line_art_url: 'figma_assets/art/bay_07.svg', preview_url: '', stars: 0, completed: false },
-          { id: 309, vocabulary_id: 309, category_id: 3, title: 'Quạ đen', word: 'crow', ipa: '/kroʊ/', vietnamese_meaning: 'Con quạ', line_art_url: 'figma_assets/art/bay_08.svg', preview_url: '', stars: 0, completed: false },
-          { id: 310, vocabulary_id: 310, category_id: 3, title: 'Cú mèo', word: 'owl', ipa: '/aʊl/', vietnamese_meaning: 'Chim cú mèo', line_art_url: 'figma_assets/art/bay_09.svg', preview_url: '', stars: 0, completed: false },
-          { id: 311, vocabulary_id: 311, category_id: 3, title: 'Hồng hạc', word: 'flamingo', ipa: '/fləˈmɪŋ.ɡoʊ/', vietnamese_meaning: 'Chim hồng hạc', line_art_url: 'figma_assets/art/bay_10.svg', preview_url: '', stars: 0, completed: false }
+          { id: 301, vocabulary_id: 301, category_id: 3, title: 'Chim bay', word: 'bird', ipa: '/bɜːrd/', vietnamese_meaning: 'Chim bay', line_art_url: 'static/figma_assets/art/chim_bay.svg', preview_url: '', stars: 0, completed: false },
+          { id: 302, vocabulary_id: 302, category_id: 3, title: 'Chim sẻ', word: 'sparrow', ipa: '/ˈsper.oʊ/', vietnamese_meaning: 'Chim sẻ', line_art_url: 'static/figma_assets/art/bay_01.svg', preview_url: '', stars: 0, completed: false },
+          { id: 303, vocabulary_id: 303, category_id: 3, title: 'Chim Toucan', word: 'toucan', ipa: '/ˈtuː.kæn/', vietnamese_meaning: 'Chim Toucan', line_art_url: 'static/figma_assets/art/bay_02.svg', preview_url: '', stars: 0, completed: false },
+          { id: 304, vocabulary_id: 304, category_id: 3, title: 'Chim én', word: 'swallow', ipa: '/ˈswɒl.oʊ/', vietnamese_meaning: 'Chim én', line_art_url: 'static/figma_assets/art/bay_03.svg', preview_url: '', stars: 0, completed: false },
+          { id: 305, vocabulary_id: 305, category_id: 3, title: 'Chim non', word: 'chick', ipa: '/tʃɪk/', vietnamese_meaning: 'Chim non', line_art_url: 'static/figma_assets/art/bay_04.svg', preview_url: '', stars: 0, completed: false },
+          { id: 306, vocabulary_id: 306, category_id: 3, title: 'Trứng chim', word: 'egg', ipa: '/eɡ/', vietnamese_meaning: 'Trứng chim', line_art_url: 'static/figma_assets/art/bay_05.svg', preview_url: '', stars: 0, completed: false },
+          { id: 307, vocabulary_id: 307, category_id: 3, title: 'Tổ chim', word: 'nest', ipa: '/nest/', vietnamese_meaning: 'Tổ chim', line_art_url: 'static/figma_assets/art/bay_06.svg', preview_url: '', stars: 0, completed: false },
+          { id: 308, vocabulary_id: 308, category_id: 3, title: 'Bồ nông', word: 'pelican', ipa: '/ˈpel.ɪ.kən/', vietnamese_meaning: 'Chim bồ nông', line_art_url: 'static/figma_assets/art/bay_07.svg', preview_url: '', stars: 0, completed: false },
+          { id: 309, vocabulary_id: 309, category_id: 3, title: 'Quạ đen', word: 'crow', ipa: '/kroʊ/', vietnamese_meaning: 'Con quạ', line_art_url: 'static/figma_assets/art/bay_08.svg', preview_url: '', stars: 0, completed: false },
+          { id: 310, vocabulary_id: 310, category_id: 3, title: 'Cú mèo', word: 'owl', ipa: '/aʊl/', vietnamese_meaning: 'Chim cú mèo', line_art_url: 'static/figma_assets/art/bay_09.svg', preview_url: '', stars: 0, completed: false },
+          { id: 311, vocabulary_id: 311, category_id: 3, title: 'Hồng hạc', word: 'flamingo', ipa: '/fləˈmɪŋ.ɡoʊ/', vietnamese_meaning: 'Chim hồng hạc', line_art_url: 'static/figma_assets/art/bay_10.svg', preview_url: '', stars: 0, completed: false }
         ]
       },
       {
-        id: 4, letter: '4', name: 'Tập tô', avatar_url: 'figma_assets/cards_svg/card_4_tap_to.svg',
+        id: 4, letter: '4', name: 'Tập tô', avatar_url: 'static/figma_assets/cards_svg/card_4_tap_to.svg',
         items: [
-          { id: 400, vocabulary_id: 400, category_id: 4, title: 'Khủng long', word: 'dinosaur', ipa: '/ˈdaɪ.nə.sɔːr/', vietnamese_meaning: 'Chú khủng long', line_art_url: 'figma_assets/art/dino.svg', preview_url: 'figma_assets/art/dino_colored.svg', stars: 0, completed: false },
-          { id: 401, vocabulary_id: 401, category_id: 4, title: 'Thỏ vườn', word: 'rabbit', ipa: '/ˈræb.ɪt/', vietnamese_meaning: 'Thỏ trong vườn', line_art_url: 'figma_assets/art/gau.svg', preview_url: '', stars: 0, completed: false },
-          { id: 402, vocabulary_id: 402, category_id: 4, title: 'Hươu cao cổ', word: 'giraffe', ipa: '/dʒəˈræf/', vietnamese_meaning: 'Hươu trong rừng', line_art_url: 'figma_assets/art/huou_canh.svg', preview_url: '', stars: 0, completed: false },
-          { id: 403, vocabulary_id: 403, category_id: 4, title: 'Gấu yêu', word: 'panda', ipa: '/ˈpæn.də/', vietnamese_meaning: 'Gấu yêu', line_art_url: 'figma_assets/art/gau_yeu.svg', preview_url: '', stars: 0, completed: false },
-          { id: 404, vocabulary_id: 404, category_id: 4, title: 'Chim bay', word: 'bird', ipa: '/bɜːrd/', vietnamese_meaning: 'Chim bay', line_art_url: 'figma_assets/art/chim_bay.svg', preview_url: '', stars: 0, completed: false },
-          { id: 405, vocabulary_id: 405, category_id: 4, title: 'Ếch xanh', word: 'frog', ipa: '/frɒɡ/', vietnamese_meaning: 'Con ếch', line_art_url: 'figma_assets/art/ech.svg', preview_url: '', stars: 0, completed: false },
-          { id: 406, vocabulary_id: 406, category_id: 4, title: 'Ngựa con', word: 'horse', ipa: '/hɔːrs/', vietnamese_meaning: 'Chú ngựa nhỏ', line_art_url: 'figma_assets/art/ngua.svg', preview_url: '', stars: 0, completed: false }
+          { id: 400, vocabulary_id: 400, category_id: 4, title: 'Khủng long', word: 'dinosaur', ipa: '/ˈdaɪ.nə.sɔːr/', vietnamese_meaning: 'Chú khủng long', line_art_url: 'static/figma_assets/art/dino.svg', preview_url: 'static/figma_assets/art/dino_colored.svg', stars: 0, completed: false },
+          { id: 401, vocabulary_id: 401, category_id: 4, title: 'Thỏ vườn', word: 'rabbit', ipa: '/ˈræb.ɪt/', vietnamese_meaning: 'Thỏ trong vườn', line_art_url: 'static/figma_assets/art/gau.svg', preview_url: '', stars: 0, completed: false },
+          { id: 402, vocabulary_id: 402, category_id: 4, title: 'Hươu cao cổ', word: 'giraffe', ipa: '/dʒəˈræf/', vietnamese_meaning: 'Hươu trong rừng', line_art_url: 'static/figma_assets/art/huou_canh.svg', preview_url: '', stars: 0, completed: false },
+          { id: 403, vocabulary_id: 403, category_id: 4, title: 'Gấu yêu', word: 'panda', ipa: '/ˈpæn.də/', vietnamese_meaning: 'Gấu yêu', line_art_url: 'static/figma_assets/art/gau_yeu.svg', preview_url: '', stars: 0, completed: false },
+          { id: 404, vocabulary_id: 404, category_id: 4, title: 'Chim bay', word: 'bird', ipa: '/bɜːrd/', vietnamese_meaning: 'Chim bay', line_art_url: 'static/figma_assets/art/chim_bay.svg', preview_url: '', stars: 0, completed: false },
+          { id: 405, vocabulary_id: 405, category_id: 4, title: 'Ếch xanh', word: 'frog', ipa: '/frɒɡ/', vietnamese_meaning: 'Con ếch', line_art_url: 'static/figma_assets/art/ech.svg', preview_url: '', stars: 0, completed: false },
+          { id: 406, vocabulary_id: 406, category_id: 4, title: 'Ngựa con', word: 'horse', ipa: '/hɔːrs/', vietnamese_meaning: 'Chú ngựa nhỏ', line_art_url: 'static/figma_assets/art/ngua.svg', preview_url: '', stars: 0, completed: false }
         ]
       },
       {
-        id: 5, letter: '5', name: 'PNG', avatar_url: 'figma_assets/cards_svg/card_5_png.svg',
+        id: 5, letter: '5', name: 'PNG', avatar_url: 'static/figma_assets/cards_svg/card_5_png.svg',
         items: [
           { id: 11, vocabulary_id: 11, category_id: 5, title: 'Gấu', word: 'bear', ipa: '/ber/', vietnamese_meaning: 'Con gấu', line_art_url: '/uploads/images/png_2_f5b863cb.png', preview_url: '', stars: 0, completed: false },
           { id: 12, vocabulary_id: 12, category_id: 5, title: 'Chim', word: 'bird', ipa: '/bɜːrd/', vietnamese_meaning: 'Con chim', line_art_url: '/uploads/images/png_3_8865c1c1.png', preview_url: '', stars: 0, completed: false },
@@ -2065,7 +2062,7 @@
         ]
       },
       {
-        id: 6, letter: '6', name: 'SVG', avatar_url: 'figma_assets/cards_svg/card_6_svg.svg',
+        id: 6, letter: '6', name: 'SVG', avatar_url: 'static/figma_assets/cards_svg/card_6_svg.svg',
         items: [
           { id: 20, vocabulary_id: 20, category_id: 6, title: 'Gấu', word: 'bear', ipa: '/ber/', vietnamese_meaning: 'Con gấu', line_art_url: '/uploads/images/svg_2_d0fdb466.svg', preview_url: '', stars: 0, completed: false },
           { id: 21, vocabulary_id: 21, category_id: 6, title: 'Chim', word: 'bird', ipa: '/bɜːrd/', vietnamese_meaning: 'Con chim', line_art_url: '/uploads/images/svg_3_7a887387.svg', preview_url: '', stars: 0, completed: false },
@@ -2461,7 +2458,7 @@
       box.innerHTML = '';
       const cats = (state.categories || []).slice(0, 6);
       const fallbackThemes = [
-        { cardBg: 'figma_assets/cards_svg/card_1_dong_vat.svg', numColor: '#6B3910', titleColor: '#6B3910', pillColor: '#392416', classLabel: 'Chủ đề' }
+        { cardBg: 'static/figma_assets/cards_svg/card_1_dong_vat.svg', numColor: '#6B3910', titleColor: '#6B3910', pillColor: '#392416', classLabel: 'Chủ đề' }
       ];
       cats.forEach((cat, i) => {
         const theme = CATEGORY_THEME[String(cat.letter)] || fallbackThemes[0];
@@ -2509,7 +2506,7 @@
       stage.classList.toggle('pos-right', !!s.alignRight);
 
       const mascotEl = $('guideMascotImg');
-      mascotEl.src = resolveAssetUrl(s.mascot || 'figma_assets/mascot_girl.svg');
+      mascotEl.src = resolveAssetUrl(s.mascot || 'static/figma_assets/mascot_girl.svg');
       mascotEl.classList.toggle('is-finale', !!s.isFinale);
 
       const cloud = $('guideCloudWrap');
@@ -2616,9 +2613,9 @@
       $('menuNextPageBtn').disabled = state.menuPage >= totalPages - 1;
 
       const fallbackThemes = [
-        { cardBg: 'figma_assets/cards_svg/card_1_dong_vat.svg', numColor: '#6B3910', titleColor: '#6B3910', pillColor: '#392416', classLabel: 'Chủ đề bổ sung' },
-        { cardBg: 'figma_assets/cards_svg/card_2_keo_ngot.svg', numColor: '#10426B', titleColor: '#10426B', pillColor: '#10426B', classLabel: 'Chủ đề bổ sung' },
-        { cardBg: 'figma_assets/cards_svg/card_3_loai_bay.svg', numColor: '#146139', titleColor: '#146139', pillColor: '#146139', classLabel: 'Chủ đề bổ sung' }
+        { cardBg: 'static/figma_assets/cards_svg/card_1_dong_vat.svg', numColor: '#6B3910', titleColor: '#6B3910', pillColor: '#392416', classLabel: 'Chủ đề bổ sung' },
+        { cardBg: 'static/figma_assets/cards_svg/card_2_keo_ngot.svg', numColor: '#10426B', titleColor: '#10426B', pillColor: '#10426B', classLabel: 'Chủ đề bổ sung' },
+        { cardBg: 'static/figma_assets/cards_svg/card_3_loai_bay.svg', numColor: '#146139', titleColor: '#146139', pillColor: '#146139', classLabel: 'Chủ đề bổ sung' }
       ];
 
       slice.forEach((cat, localIdx) => {
@@ -2699,7 +2696,7 @@
 
       const starsBox = document.createElement('div');
       starsBox.className = 'flex items-center gap-0 sm:gap-0.5 flex-shrink-0';
-      const starUrl = resolveAssetUrl(isDone ? 'figma_assets/ui/star_filled.svg' : 'figma_assets/ui/star_empty.svg');
+      const starUrl = resolveAssetUrl(isDone ? 'static/figma_assets/ui/star_filled.svg' : 'static/figma_assets/ui/star_empty.svg');
       starsBox.innerHTML = `
         <img src="${starUrl}" alt="" class="w-2.5 h-2.5 sm:w-4 sm:h-4" />
         <img src="${starUrl}" alt="" class="w-3 h-3 sm:w-5 sm:h-5 -mt-0.5" />
@@ -2835,34 +2832,34 @@
       }
       if (theme.decoMode === 'lib1') {
         stageHtml += `
-          <img src="${resolveAssetUrl('figma_assets/ui/tree_branch_lib.svg')}" alt="" class="lib-deco-branch" />
-          <img src="${resolveAssetUrl('figma_assets/ui/lib1_grass.svg')}" alt="" class="lib-deco-grass-full" />
+          <img src="${resolveAssetUrl('static/figma_assets/ui/tree_branch_lib.svg')}" alt="" class="lib-deco-branch" />
+          <img src="${resolveAssetUrl('static/figma_assets/ui/lib1_grass.svg')}" alt="" class="lib-deco-grass-full" />
         `;
       } else if (theme.decoMode === 'candy') {
         stageHtml += `
-          <img src="${resolveAssetUrl('figma_assets/ui/candy_cluster.svg')}" alt="" class="lib-deco-candy-top" />
-          <div class="lib-deco-candy-bottom" style="background-image:url('${resolveAssetUrl('figma_assets/ui/candy_bottom_wide.svg')}')"></div>
+          <img src="${resolveAssetUrl('static/figma_assets/ui/candy_cluster.svg')}" alt="" class="lib-deco-candy-top" />
+          <div class="lib-deco-candy-bottom" style="background-image:url('${resolveAssetUrl('static/figma_assets/ui/candy_bottom_wide.svg')}')"></div>
         `;
       } else if (theme.decoMode === 'fly') {
         stageHtml += `
-          <img src="${resolveAssetUrl('figma_assets/ui/butterfly_deco.svg')}" alt="" class="lib-deco-butterfly" />
-          <img src="${resolveAssetUrl('figma_assets/ui/lib3_grass_left.svg')}" alt="" class="lib-deco-grass-left" />
-          <img src="${resolveAssetUrl('figma_assets/ui/lib3_grass_right.svg')}" alt="" class="lib-deco-grass-right" />
+          <img src="${resolveAssetUrl('static/figma_assets/ui/butterfly_deco.svg')}" alt="" class="lib-deco-butterfly" />
+          <img src="${resolveAssetUrl('static/figma_assets/ui/lib3_grass_left.svg')}" alt="" class="lib-deco-grass-left" />
+          <img src="${resolveAssetUrl('static/figma_assets/ui/lib3_grass_right.svg')}" alt="" class="lib-deco-grass-right" />
         `;
       } else if (theme.decoMode === 'tapto') {
         stageHtml += `
-          <img src="${resolveAssetUrl('figma_assets/ui/sun_deco.svg')}" alt="" class="lib-deco-sun" />
-          <img src="${resolveAssetUrl('figma_assets/ui/lib4_mountains.svg')}" alt="" class="lib-deco-mountains" />
-          <img src="${resolveAssetUrl('figma_assets/ui/lib4_grass.svg')}" alt="" class="lib-deco-tapto-grass" />
+          <img src="${resolveAssetUrl('static/figma_assets/ui/sun_deco.svg')}" alt="" class="lib-deco-sun" />
+          <img src="${resolveAssetUrl('static/figma_assets/ui/lib4_mountains.svg')}" alt="" class="lib-deco-mountains" />
+          <img src="${resolveAssetUrl('static/figma_assets/ui/lib4_grass.svg')}" alt="" class="lib-deco-tapto-grass" />
         `;
       } else if (theme.decoMode === 'svgcat') {
         stageHtml += `
-          <img src="${resolveAssetUrl('figma_assets/ui/lib3_grass_left.svg')}" alt="" class="lib-deco-grass-left" />
-          <img src="${resolveAssetUrl('figma_assets/ui/lib3_grass_right.svg')}" alt="" class="lib-deco-grass-right" />
-          <img src="${resolveAssetUrl('figma_assets/ui/lib6_lion_only.svg')}" alt="" class="lib-deco-lion" />
+          <img src="${resolveAssetUrl('static/figma_assets/ui/lib3_grass_left.svg')}" alt="" class="lib-deco-grass-left" />
+          <img src="${resolveAssetUrl('static/figma_assets/ui/lib3_grass_right.svg')}" alt="" class="lib-deco-grass-right" />
+          <img src="${resolveAssetUrl('static/figma_assets/ui/lib6_lion_only.svg')}" alt="" class="lib-deco-lion" />
         `;
       } else {
-        stageHtml += `<img src="${resolveAssetUrl('figma_assets/ui/lib1_grass.svg')}" alt="" class="lib-deco-grass-full" />`;
+        stageHtml += `<img src="${resolveAssetUrl('static/figma_assets/ui/lib1_grass.svg')}" alt="" class="lib-deco-grass-full" />`;
       }
       bgStage.innerHTML = stageHtml;
 
@@ -3277,7 +3274,7 @@
       updateStudioStatusUI(item);
 
       // Hanging Wooden Board Sample Preview (`96:41601`)
-      const sampleUrl = item.preview_url || item.savedDataUrl || item.line_art_url || 'figma_assets/art/dino_colored.svg';
+      const sampleUrl = item.preview_url || item.savedDataUrl || item.line_art_url || 'static/figma_assets/art/dino_colored.svg';
       $('canvasSampleImg').src = resolveAssetUrl(sampleUrl);
 
       showScreen(3);
