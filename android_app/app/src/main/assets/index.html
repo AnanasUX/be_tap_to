@@ -1429,9 +1429,31 @@
       text-align: center;
       gap: 12px;
     }
+    #portraitLockOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: linear-gradient(180deg, #dff4ff 0%, #fff8eb 100%);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 14px;
+    }
+    @media (orientation: portrait) and (max-width: 900px) {
+      #portraitLockOverlay { display: flex !important; }
+    }
   </style>
 </head>
 <body>
+  <div id="portraitLockOverlay" role="dialog" aria-modal="true">
+    <div style="font-size: 3.5rem;">📱🔄</div>
+    <h2 style="font-family: 'Fredoka', sans-serif; font-size: 1.5rem; color: #3d2c1e; margin: 0;">Vui lòng xoay ngang màn hình</h2>
+    <p style="font-size: 0.95rem; color: #6b5744; max-width: 300px; margin: 0;">Color &amp; Learn được thiết kế tối ưu cho màn hình ngang.</p>
+    <button type="button" onclick="const el=document.documentElement;const req=el.requestFullscreen||el.webkitRequestFullscreen;if(req){Promise.resolve(req.call(el)).then(()=>{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});}).catch(()=>{});}" style="margin-top: 6px; padding: 12px 22px; border-radius: 999px; border: none; background: #ff7a2f; color: #fff; font-weight: 800; font-size: 0.95rem; box-shadow: 0 4px 12px rgba(255,122,47,0.35); cursor: pointer;">Bật toàn màn hình &amp; Xoay ngang</button>
+  </div>
   <div class="app-shell" id="appShell">
     <div class="flash-overlay" id="flashOverlay"></div>
     <div class="toast-pill" id="toastPill" role="status" aria-live="polite">Đã lưu!</div>
