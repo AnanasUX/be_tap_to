@@ -4035,8 +4035,8 @@
       function updateScale() {
         const vw = window.innerWidth, vh = window.innerHeight;
         const scale = Math.min(vw / DESIGN_W, vh / DESIGN_H);
-        shell.style.width = DESIGN_W + 'px';
-        shell.style.height = DESIGN_H + 'px';
+        shell.style.width = Math.ceil(vw / scale) + 'px';
+        shell.style.height = Math.ceil(vh / scale) + 'px';
         shell.style.left = '50%';
         shell.style.top = '50%';
         shell.style.right = 'auto';
