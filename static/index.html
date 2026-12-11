@@ -3971,6 +3971,26 @@
         openGuide(0);
       }
     })();
+    // Mobile/Tablet auto-fullscreen & landscape lock on first interaction
+    (function setupMobileFullscreen() {
+      const isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (!isTouch) return;
+      const tryFs = () => {
+        const el = document.documentElement;
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+          const req = el.requestFullscreen || el.webkitRequestFullscreen;
+          if (req) {
+            Promise.resolve(req.call(el)).then(() => {
+              if (screen.orientation && screen.orientation.lock) {
+                screen.orientation.lock('landscape').catch(() => {});
+              }
+            }).catch(() => {});
+          }
+        }
+        window.removeEventListener('pointerdown', tryFs, true);
+      };
+      window.addEventListener('pointerdown', tryFs, { capture: true, passive: true });
+    })();
   </script>
 </body>
 </html>
