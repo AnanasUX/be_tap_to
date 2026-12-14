@@ -4056,7 +4056,7 @@
     })();
       // Fixed 1280x720 PC stage scaling so layout never reflows on resize
     (function applyFixedStageScale() {
-      const isSmallLandscape = window.innerHeight < 520; const DESIGN_W = isSmallLandscape ? 960 : 1280, DESIGN_H = isSmallLandscape ? 540 : 720;
+      const isSmallLandscape = window.innerHeight < 520; const DESIGN_W = isSmallLandscape ? 1100 : 1280, DESIGN_H = isSmallLandscape ? 620 : 720;
       const shell = document.getElementById('appShell');
       if (!shell) return;
       function updateScale() {
