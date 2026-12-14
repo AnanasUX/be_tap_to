@@ -1444,21 +1444,23 @@
     @media (orientation: portrait) and (max-width: 900px) {
       #portraitLockOverlay { display: flex !important; }
     }
-    /* Screen 3 balanced clamp() UI & Typography */
+    /* Screen 3 balanced clamp() UI & Typography + Mobile UX Audit fixes */
     .s3-topbar { padding: clamp(10px, 1.5vh, 16px) clamp(16px, 2.2vw, 28px); }
-    .s3-topbar .btn-back-orange { width: clamp(46px, 6.2vh, 58px); height: clamp(46px, 6.2vh, 58px); }
-    .s3-topbar .btn-back-orange svg, .s3-topbar .btn-back-orange img { width: 26px !important; height: 26px !important; }
-    .s3-topbar .action-circle-btn { width: clamp(44px, 5.8vh, 56px); height: clamp(44px, 5.8vh, 56px); }
-    .s3-topbar .action-circle-btn svg { width: 24px !important; height: 24px !important; }
-    #studioDoneBtn { height: clamp(46px, 6.2vh, 58px); padding: 0 clamp(18px, 2.2vw, 26px); font-size: clamp(15px, 1.8vw, 18px); font-weight: 700; }
-    .wooden-sample-wrap { width: clamp(96px, 11vw, 130px); }
-    .docked-brush img, .docked-pencil img { height: clamp(44px, 5.8vh, 56px); }
-    .mini-dock-pill { width: clamp(52px, 6.5vh, 64px); }
-    .mini-tool-btn { min-width: 46px; min-height: 46px; }
-    .mini-tool-btn svg { width: 26px !important; height: 26px !important; }
+    .s3-topbar .btn-back-orange { width: clamp(50px, 6.5vh, 60px); height: clamp(50px, 6.5vh, 60px); }
+    .s3-topbar .btn-back-orange svg, .s3-topbar .btn-back-orange img { width: 28px !important; height: 28px !important; }
+    .s3-topbar .action-circle-btn { width: clamp(50px, 6.5vh, 58px); height: clamp(50px, 6.5vh, 58px); background: #ffffff !important; border: 2px solid #e2d5c5 !important; color: #392416 !important; box-shadow: 0 4px 10px rgba(57,36,22,0.12) !important; }
+    .s3-topbar .action-circle-btn svg { width: 26px !important; height: 26px !important; stroke: #392416 !important; }
+    #studioDoneBtn { height: clamp(50px, 6.5vh, 60px); padding: 0 clamp(20px, 2.4vw, 28px); font-size: clamp(16px, 2vw, 20px) !important; font-weight: 800 !important; background: linear-gradient(180deg, #1bb817 0%, #138D10 100%) !important; color: #ffffff !important; border: 3px solid #ffffff !important; box-shadow: 0 5px 0 #0c630a, 0 8px 16px rgba(19,141,16,0.28) !important; }
+    .wooden-sample-wrap { width: clamp(104px, 12vw, 136px); cursor: pointer; }
+    .docked-brush img, .docked-pencil img { height: clamp(48px, 6vh, 58px); }
+    .docked-brush.active, .docked-pencil.active { filter: drop-shadow(0 0 12px rgba(255, 122, 47, 0.75)) !important; }
+    .mini-dock-pill { width: clamp(58px, 7vh, 68px); margin-right: 14px !important; }
+    .mini-tool-btn { min-width: 48px; min-height: 48px; }
+    .mini-tool-btn svg { width: 28px !important; height: 28px !important; }
     .palette-pill-bar { padding: clamp(10px, 1.4vh, 14px) clamp(18px, 2.5vw, 32px); border-radius: 36px; gap: clamp(12px, 1.8vw, 24px); }
-    .swatch-circle { width: clamp(42px, 5.8vh, 58px); height: clamp(42px, 5.8vh, 58px); }
-    .swatch-label { font-size: clamp(12px, 1.35vw, 14px); font-weight: 700; white-space: nowrap; }
+    .swatch-circle { width: clamp(48px, 6.2vh, 60px); height: clamp(48px, 6.2vh, 60px); }
+    .swatch-label { font-size: clamp(14px, 1.5vw, 16px) !important; font-weight: 800 !important; white-space: nowrap; }
+    .act-class-pill, .act-live-count { font-size: 16px !important; font-weight: 800 !important; }
     /* Global balanced titles & functional icons across all screens */
     .home-title { font-size: clamp(24px, 3.2vw, 38px) !important; }
     .s2-header .btn-back-orange { width: clamp(46px, 6.2vh, 58px); height: clamp(46px, 6.2vh, 58px); }
@@ -1476,12 +1478,11 @@
     <p style="font-size: 0.95rem; color: #6b5744; max-width: 300px; margin: 0;">Color &amp; Learn được thiết kế tối ưu cho màn hình ngang.</p>
     <button type="button" onclick="const el=document.documentElement;const req=el.requestFullscreen||el.webkitRequestFullscreen;if(req){Promise.resolve(req.call(el)).then(()=>{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});}).catch(()=>{});}" style="margin-top: 6px; padding: 12px 22px; border-radius: 999px; border: none; background: #ff7a2f; color: #fff; font-weight: 800; font-size: 0.95rem; box-shadow: 0 4px 12px rgba(255,122,47,0.35); cursor: pointer;">Bật toàn màn hình &amp; Xoay ngang</button>
   </div>
-  <div id="canvasWelcomeOverlay" style="display:none; position:fixed; inset:0; z-index:9998; background:rgba(15,23,42,0.52); align-items:center; justify-content:center; padding:16px;" role="dialog" aria-modal="true">
-    <div style="position:relative; width:min(420px, 90vw); background:linear-gradient(180deg, #9ef7e6 0%, #ffffff 42%, #f3ffe9 100%); border-radius:32px; padding:54px 24px 28px; box-shadow:0 20px 50px rgba(15,23,42,0.32); text-align:center; border:4px solid #ffffff;">
+  <div id="canvasWelcomeOverlay" style="display:none; position:fixed; inset:0; z-index:9998; background:rgba(15,23,42,0.52); align-items:center; justify-content:center; padding:24px;" role="dialog" aria-modal="true">
+    <div style="position:relative; width:min(420px, 90vw); margin-top:28px; background:linear-gradient(180deg, #9ef7e6 0%, #ffffff 42%, #f3ffe9 100%); border-radius:32px; padding:54px 24px 28px; box-shadow:0 20px 50px rgba(15,23,42,0.32); text-align:center; border:4px solid #ffffff;">
       <div style="position:absolute; top:-34px; left:50%; transform:translateX(-50%); width:84px; height:84px; border-radius:50%; background:#9ef7e6; display:flex; align-items:center; justify-content:center; border:4px solid #ffffff; box-shadow:0 6px 16px rgba(0,0,0,0.12);">
         <img src="static/figma_assets/mascot_girl.svg" alt="Mascot" style="width:68px; height:68px; object-fit:contain;" />
       </div>
-      <button type="button" onclick="document.getElementById('canvasWelcomeOverlay').style.display='none'" aria-label="Đóng" style="position:absolute; top:-12px; right:-12px; width:40px; height:40px; border-radius:50%; border:3px solid #ffffff; background:#ff4d38; color:#ffffff; font-weight:900; font-size:1.1rem; cursor:pointer; box-shadow:0 4px 10px rgba(255,77,56,0.4);">✕</button>
       <div style="background:#ffffff; border-radius:20px; padding:18px 16px; box-shadow:inset 0 2px 6px rgba(0,0,0,0.04);">
         <p style="font-family:'Nunito',sans-serif; font-weight:800; font-size:1rem; color:#2d241e; line-height:1.45; margin:0;">Chào mừng bạn đến với màn chơi, cố gắng vượt qua thử thách nhé!</p>
       </div>
@@ -1530,11 +1531,11 @@
           <span class="ui-pill-btn cursor-default" id="menuPageLabel">1 / 1</span>
           <button class="ui-pill-btn" id="menuNextPageBtn">Trang sau →</button>
         </div>
-        <button type="button" onclick="document.getElementById('replayGuideBtn')?.click()" title="Hướng dẫn" aria-label="Hướng dẫn" style="position:absolute; left:22px; bottom:18px; z-index:20; width:64px; height:64px; border-radius:50%; background:#ffffff; border:3px solid rgba(255,255,255,0.9); box-shadow:0 8px 20px rgba(0,0,0,0.16); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:6px;">
+        <button type="button" onclick="document.getElementById('replayGuideBtn')?.click()" title="Hướng dẫn" aria-label="Hướng dẫn" style="position:absolute; left:28px; bottom:24px; z-index:20; width:74px; height:74px; border-radius:50%; background:#ffffff; border:3px solid rgba(255,255,255,0.95); box-shadow:0 8px 20px rgba(0,0,0,0.16); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:8px;">
           <img src="static/figma_assets/mascot_girl.svg" alt="Hướng dẫn" style="width:100%; height:100%; object-fit:contain;" />
         </button>
-        <a href="/admin" title="Cài đặt / Admin" aria-label="Cài đặt / Admin" style="position:absolute; right:22px; bottom:18px; z-index:20; width:64px; height:64px; border-radius:50%; background:#ffffff; border:3px solid rgba(255,255,255,0.9); box-shadow:0 8px 20px rgba(0,0,0,0.16); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:12px;">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="#64748b" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="#64748b" stroke-width="1.8"/></svg>
+        <a href="/admin" title="Cài đặt / Admin" aria-label="Cài đặt / Admin" style="position:absolute; right:28px; bottom:24px; z-index:20; width:74px; height:74px; border-radius:50%; background:#ffffff; border:3px solid rgba(255,255,255,0.95); box-shadow:0 8px 20px rgba(0,0,0,0.16); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:14px;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="#64748b" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="#64748b" stroke-width="1.8"/></svg>
         </a>
       </div>
 
